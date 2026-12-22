@@ -1,0 +1,650 @@
+[
+  {
+    "id": "dq-51885004063013",
+    "name": "XPG Lancer RGB 64GB 2X32GB DDR5",
+    "brand": "Adata",
+    "category": "RAM",
+    "price": 72950,
+    "watts": 10,
+    "image": "/products/dq-51885004063013.webp",
+    "source": "https://dynaquestpc.com/products/adata-xpg-lancer-rgb-64gb-2x32gb-ddr5-6000-w-heatsink-black-desktop-memory-ax5u6000c3032g-dclarbk?variant=51885004063013",
+    "model": "dq-51885004063013",
+    "specs": {
+      "DDR": 5,
+      "sticks": 2,
+      "GB": 32,
+      "speed": "6000 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54292505461029",
+    "name": "Bolt V White 32GB 2x16GB DDR5",
+    "brand": "KLEVV",
+    "category": "RAM",
+    "price": 34940,
+    "watts": 10,
+    "image": "/products/dq-54292505461029.webp",
+    "source": "https://dynaquestpc.com/products/klevv-bolt-v-white-32gb-2x16gb-ddr5-6000mts-cl30-kd5agua80-60a300i-gaming-desktop-ram?variant=54292505461029",
+    "model": "dq-54292505461029",
+    "specs": {
+      "DDR": 5,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "6000 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51509481439525",
+    "name": "Flare X5 16GB Single White CL36 DDR5 6000MTs ",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 19850,
+    "watts": 5,
+    "image": "/products/dq-51509481439525.webp",
+    "source": "https://dynaquestpc.com/products/g-skill-flare-x5-16gb-single-cl36-ddr5-6000mts-white-desktop-memory-f5-6000j3636f16gx1-fx5w?variant=51509481439525",
+    "model": "dq-51509481439525",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "6000 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51509727101221",
+    "name": "Flare X5 16GB single Black D5 6000MTs ",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 19850,
+    "watts": 5,
+    "image": "/products/dq-51509727101221.webp",
+    "source": "https://dynaquestpc.com/products/g-skill-flare-x5-16gb-single-black-d5-6000mts-desktop-memory-f5-6000j3636f16gx1-fx5?variant=51509727101221",
+    "model": "dq-51509727101221",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "6000 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51521199309093",
+    "name": "Fury Beast 32GB single DDR5 6000MT/s",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 34950,
+    "watts": 5,
+    "image": "/products/dq-51521199309093.webp",
+    "source": "https://dynaquestpc.com/products/kingston-fury-beast-32gb-single-ddr5-6000mt-s-cl30-kf560c30bbe-32-desktop-memory?variant=51521199309093",
+    "model": "dq-51521199309093",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 32,
+      "speed": "6000 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51706189807909",
+    "name": "FURY Renegade 32GB single DDR5 6400 CL32 ",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 35950,
+    "watts": 5,
+    "image": "/products/dq-51706189807909.webp",
+    "source": "https://dynaquestpc.com/products/kingston-fury-renegade-32gb-single-ddr5-6400-cl32-gaming-desktop-memory-kf564c32rs-32?variant=51706189807909",
+    "model": "dq-51706189807909",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 32,
+      "speed": "6400 MT/s"
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51706206224677",
+    "name": "FURY Renegade RGB 32GB single DDR5 6400 CL32 ",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 36950,
+    "watts": 5,
+    "image": "/products/dq-51706206224677.webp",
+    "source": "https://dynaquestpc.com/products/kingston-fury-renegade-rgb-32gb-single-ddr5-6400-cl32-gaming-desktop-memory-kf564c32rsa-32?variant=51706206224677",
+    "model": "dq-51706206224677",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 32,
+      "speed": "6400 MT/s"
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-53929622995237",
+    "name": "Future 16GB RGB Single DDR5 6000MTs",
+    "brand": "Hiksemi",
+    "category": "RAM",
+    "price": 16390,
+    "watts": 5,
+    "image": "/products/dq-53929622995237.webp",
+    "source": "https://dynaquestpc.com/products/hiksemi-future-16gb-rgb-single-ddr5-6000mts-udimm-gaming-memory-with-heatsink-hsc516u60c4?variant=53929622995237",
+    "model": "dq-53929622995237",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "6000 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-45748639760677",
+    "name": "T-Force Delta RGB 16GB 1X16GB DDR5",
+    "brand": "TeamGroup",
+    "category": "RAM",
+    "price": 18950,
+    "watts": 5,
+    "image": "/products/dq-45748639760677.webp",
+    "source": "https://dynaquestpc.com/products/teamgroup-t-force-delta-rgb-16gb-1x16gb-ddr5-6000mhz-cl38-38-38-78-1-25v-gaming-desktop-memory-black-ff3d516g6000hc38a01-white-ff4d516g6000hc38a01?variant=45748639760677",
+    "model": "dq-45748639760677",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "6000 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-45748639793445",
+    "name": "T-Force Delta RGB 16GB 1X16GB DDR5",
+    "brand": "TeamGroup",
+    "category": "RAM",
+    "price": 18950,
+    "watts": 5,
+    "image": "/products/dq-45748639793445.webp",
+    "source": "https://dynaquestpc.com/products/teamgroup-t-force-delta-rgb-16gb-1x16gb-ddr5-6000mhz-cl38-38-38-78-1-25v-gaming-desktop-memory-black-ff3d516g6000hc38a01-white-ff4d516g6000hc38a01?variant=45748639793445",
+    "model": "dq-45748639793445",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "6000 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-52503057891621",
+    "name": "16GB Single DDR5 5600MTs LoDimm Memory",
+    "brand": "Apacer",
+    "category": "RAM",
+    "price": 15870,
+    "watts": 5,
+    "image": "/products/dq-52503057891621.webp",
+    "source": "https://dynaquestpc.com/products/apacer-16gb-single-ddr5-5600mts-lodimm-memory-rp-fl-16g2c-pkh?variant=52503057891621",
+    "model": "dq-52503057891621",
+    "specs": {
+      "DDR": 5,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "5600 MT/s"
+    },
+    "color": "Green"
+  },
+  {
+    "id": "dq-1097101049861",
+    "name": "Ripjaws V 16GB Dual DDR4 3200MHz",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 8950,
+    "watts": 10,
+    "image": "/products/dq-1097101049861.webp",
+    "source": "https://dynaquestpc.com/products/ripjaws-v-16gb-2x8gb-3200mhz-f4-3200c16d-16gvkb?variant=1097101049861",
+    "model": "dq-1097101049861",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-21167743139925",
+    "name": "Trident Z RGB 16GB Dual DDR4",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 9985,
+    "watts": 10,
+    "image": "/products/dq-21167743139925.webp",
+    "source": "https://dynaquestpc.com/products/gskill-trident-z-rgb-dual-3600mhz-f4-3600c18d-16gtzrx?variant=21167743139925",
+    "model": "dq-21167743139925",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-30159045230677",
+    "name": "Trident Z Neo RGB 16GB Dual",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 10050,
+    "watts": 10,
+    "image": "/products/dq-30159045230677.webp",
+    "source": "https://dynaquestpc.com/products/gskill-trident-z-neo-rgb-16gb-2x8gb-3600mhz-cl18-f4-3600c18d-16gtzn?variant=30159045230677",
+    "model": "dq-30159045230677",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3600 MT/s"
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-31657135308885",
+    "name": "Ripjaws V 16GB Dual DDR4 3600MHz",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 8650,
+    "watts": 10,
+    "image": "/products/dq-31657135308885.webp",
+    "source": "https://dynaquestpc.com/products/gskill-ripjaws-v-16gb-2x8gb-ddr4-3600-f4-3600c18d-16gvk?variant=31657135308885",
+    "model": "dq-31657135308885",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-31657307766869",
+    "name": "Ripjaws V 32GB Dual DDR4 3600MHz",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 17380,
+    "watts": 10,
+    "image": "/products/dq-31657307766869.webp",
+    "source": "https://dynaquestpc.com/products/gskill-ripjaws-v-32gb-2x16gb-ddr4-3600-f4-3600c18d-32gvk?variant=31657307766869",
+    "model": "dq-31657307766869",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-31839333744725",
+    "name": "Trident Z Neo RGB 32GB Dual",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 18450,
+    "watts": 10,
+    "image": "/products/dq-31839333744725.webp",
+    "source": "https://dynaquestpc.com/products/gskill-trident-z-neo-rgb-32gb-2x16gb-3600-cl18-f4-3600c18d-32gtzn?variant=31839333744725",
+    "model": "dq-31839333744725",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-32058888355925",
+    "name": "Trident Z RGB 32GB Dual DDR4",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 18095,
+    "watts": 10,
+    "image": "/products/dq-32058888355925.webp",
+    "source": "https://dynaquestpc.com/products/gskill-trident-z-rgb-32gb-dual-3600mhz-cl17-f4-3600c17d-32gtzr?variant=32058888355925",
+    "model": "dq-32058888355925",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-39529982034005",
+    "name": "Delta RGB 32GB 16GBx2 DDR4 3200",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 18970,
+    "watts": 10,
+    "image": "/products/dq-39529982034005.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-black-32gb-16gx2-ddr4-3200-cl16-tf3d432g3200hc16cdc01?variant=39529982034005",
+    "model": "dq-39529982034005",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-32807800602709",
+    "name": "Delta RGB 16GB 8GBx2 DDR4 3600MHz CL18",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 9985,
+    "watts": 10,
+    "image": "/products/dq-32807800602709.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-16gb-8gbx2-ddr4-3600-cl16-black-tf3d416g3600hc18jdc01?variant=32807800602709",
+    "model": "dq-32807800602709",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-32807800635477",
+    "name": "Delta RGB 16GB 8GBx2 DDR4 3600MHz CL18",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 9985,
+    "watts": 10,
+    "image": "/products/dq-32807800635477.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-16gb-8gbx2-ddr4-3600-cl16-black-tf3d416g3600hc18jdc01?variant=32807800635477",
+    "model": "dq-32807800635477",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3600 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-32871818362965",
+    "name": "Ripjaws V 8GB single DDR4 3200MHz",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 4270,
+    "watts": 5,
+    "image": "/products/dq-32871818362965.webp",
+    "source": "https://dynaquestpc.com/products/gskill-ripjaws-v-8gb-single-ddr4-3200mhz-cl16-f4-3200c16s-8gvkb?variant=32871818362965",
+    "model": "dq-32871818362965",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-32954208714837",
+    "name": "Delta RGB 32GB dual DDR4 3600MHz",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 18730,
+    "watts": 10,
+    "image": "/products/dq-32954208714837.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-32gb-dual-ddr4-3600mhz-cl18?variant=32954208714837",
+    "model": "dq-32954208714837",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-32954208747605",
+    "name": "Delta RGB 32GB dual DDR4 3600MHz",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 18730,
+    "watts": 10,
+    "image": "/products/dq-32954208747605.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-32gb-dual-ddr4-3600mhz-cl18?variant=32954208747605",
+    "model": "dq-32954208747605",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-39483293139029",
+    "name": "Ripjaws V 16GB Single DDR4 3200MHz",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 8110,
+    "watts": 5,
+    "image": "/products/dq-39483293139029.webp",
+    "source": "https://dynaquestpc.com/products/gskill-ripjaws-v-16gb-ddr4-3200-f4-3200c16s-16gvk?variant=39483293139029",
+    "model": "dq-39483293139029",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-45277915447589",
+    "name": "Dark Za 16GB Dual DDR4 3200Mhz",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 9045,
+    "watts": 10,
+    "image": "/products/dq-45277915447589.webp",
+    "source": "https://dynaquestpc.com/products/t-force-dark-za-16gb-dual-ddr4-3200mhz-cl16-tdzad416g3200hc16cdc01-desktop-memory?variant=45277915447589",
+    "model": "dq-45277915447589",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-46267962949925",
+    "name": "Dark Za 32GB Dual DDR4 3600MHz",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 17895,
+    "watts": 10,
+    "image": "/products/dq-46267962949925.webp",
+    "source": "https://dynaquestpc.com/products/t-force-dark-za-32gb-dual-ddr4-3600mhz-cl18-tdzad432g3600hc18jdc01-desktop-memory?variant=46267962949925",
+    "model": "dq-46267962949925",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-47442876858661",
+    "name": "Ripjaws V 32GB White Dual DDR4",
+    "brand": "G.Skill",
+    "category": "RAM",
+    "price": 17380,
+    "watts": 10,
+    "image": "/products/dq-47442876858661.webp",
+    "source": "https://dynaquestpc.com/products/g-skill-ripjaws-v-32gb-white-dual-ddr4-3600mhz-cl18-f4-3600c18d-32gvw?variant=47442876858661",
+    "model": "dq-47442876858661",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50165459845413",
+    "name": "Thor 16GB Single DDR4 3200MHz ",
+    "brand": "Lexar",
+    "category": "RAM",
+    "price": 7790,
+    "watts": 5,
+    "image": "/products/dq-50165459845413.webp",
+    "source": "https://dynaquestpc.com/products/lexar-thor-16gb-16gbx1-ddr4-3200mhz-desktop-memory-ld4bu016g-r3200gsxg?variant=50165459845413",
+    "model": "dq-50165459845413",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51481838747941",
+    "name": "NOX RGB AURA2 16GB 8GBx2 DDR4",
+    "brand": "Apacer",
+    "category": "RAM",
+    "price": 8850,
+    "watts": 10,
+    "image": "/products/dq-51481838747941.webp",
+    "source": "https://dynaquestpc.com/products/apacer-nox-rgb-aura2-16gb-8gbx2-ddr4-3200mhz-ah4u16g32c28ynwaa-2-desktop-memory?variant=51481838747941",
+    "model": "dq-51481838747941",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51490896707877",
+    "name": "Armor 32GB 16GX2 DDR4 3200MHz ",
+    "brand": "Hiksemi",
+    "category": "RAM",
+    "price": 14835,
+    "watts": 10,
+    "image": "/products/dq-51490896707877.webp",
+    "source": "https://dynaquestpc.com/products/hiksemi-armor-32gb-16gx2-ddr4-3200mhz-desktop-memory-hsc432u32d3?variant=51490896707877",
+    "model": "dq-51490896707877",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51491023520037",
+    "name": "Future RGB 32GB 16GX2 DDR4 3600MHz ",
+    "brand": "Hiksemi",
+    "category": "RAM",
+    "price": 14670,
+    "watts": 10,
+    "image": "/products/dq-51491023520037.webp",
+    "source": "https://dynaquestpc.com/products/hiksemi-future-rgb-32gb-16gx2-ddr4-3200mhz-desktop-memory-hsc432u36c5?variant=51491023520037",
+    "model": "dq-51491023520037",
+    "specs": {
+      "DDR": 4,
+      "sticks": 2,
+      "GB": 16,
+      "speed": "3600 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51626989748517",
+    "name": "Armor 16GB single DDR4 3200MHz ",
+    "brand": "Hiksemi",
+    "category": "RAM",
+    "price": 6995,
+    "watts": 5,
+    "image": "/products/dq-51626989748517.webp",
+    "source": "https://dynaquestpc.com/products/hiksemi-armor-16gb-single-ddr4-3200mhz-desktop-memory-hsc416u32d2?variant=51626989748517",
+    "model": "dq-51626989748517",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51974937870629",
+    "name": "Delta RGB 16GB 16GBx1 DDR4 3200MHz CL16",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 9330,
+    "watts": 5,
+    "image": "/products/dq-51974937870629.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-16gb-16gbx1-ddr4-3200mhz-cl16-black-tf3d416g3200hc16f01-white-tf4d416g3200hc16f01?variant=51974937870629",
+    "model": "dq-51974937870629",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51974937903397",
+    "name": "Delta RGB 16GB 16GBx1 DDR4 3200MHz CL16",
+    "brand": "T-Force",
+    "category": "RAM",
+    "price": 9330,
+    "watts": 5,
+    "image": "/products/dq-51974937903397.webp",
+    "source": "https://dynaquestpc.com/products/t-force-delta-rgb-16gb-16gbx1-ddr4-3200mhz-cl16-black-tf3d416g3200hc16f01-white-tf4d416g3200hc16f01?variant=51974937903397",
+    "model": "dq-51974937903397",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-52000328679717",
+    "name": "XPG Gammix D35 16GB Black DDR4",
+    "brand": "Adata",
+    "category": "RAM",
+    "price": 8470,
+    "watts": 5,
+    "image": "/products/dq-52000328679717.webp",
+    "source": "https://dynaquestpc.com/products/adata-xpg-gammix-d35-16gb-black-ddr4-3200mhz-pc4-25600-cl16-20-20-1-35v-desktop-memory?variant=52000328679717",
+    "model": "dq-52000328679717",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 16,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  }
+]

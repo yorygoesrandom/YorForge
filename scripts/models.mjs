@@ -1,0 +1,583 @@
+import * as T from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { catalog } from "../src/catalog.ts";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import * as icons from "simple-icons";
+
+// Offline conversion. One scene unit is 100 mm. Grouping static details by finish
+// keeps screws, heatsink fins and vent patterns out of the per-frame draw loop.
+globalThis.FileReader = class {
+  async readAsArrayBuffer(blob) {
+    this.result = await blob.arrayBuffer();
+    this.onloadend?.();
+  }
+};
+const dir = "public/models/";
+mkdirSync(dir, { recursive: true });
+const markings = {};
+for (const [brand, id] of Object.entries({
+  MSI: "Msi",
+  ASUS: "Asus",
+  Corsair: "Corsair",
+  Intel: "Intel",
+  AMD: "Amd",
+  Samsung: "Samsung",
+  Kingston: "Kingstontechnology",
+  DeepCool: "Deepcool",
+  NVIDIA: "Nvidia",
+  ROG: "Republicofgamers",
+})) {
+  const { path, source } = icons["si" + id];
+  markings[brand] = { path, source };
+}
+writeFileSync("src/three/marks.json", JSON.stringify(markings, null, 2));
+const dimensions = {
+  "MPG Velox 100R": [474, 231, 490],
+  "Sky Two": [430, 215, 490],
+  "MPG Gungnir 300R": [505, 235, 510],
+  "MAG Forge 120A Airflow": [411.6, 210, 498],
+  "6500D Airflow": [481, 328, 496],
+  "3200D RS": [458, 219, 495],
+  "3200D RS ARGB": [458, 219, 495],
+  "Lancool 205M Mesh": [415, 210, 400],
+};
+const pi = Math.PI,
+  steel = 0x747c8a,
+  alu = 0xb2bac7,
+  carbon = 0x11141b,
+  dark = 0x070912,
+  alloy = 0x383f4a,
+  gold = 0xc19442;
+const finishes = {
+  White: 0xe1e4e9,
+  Silver: alu,
+  Graphite: alloy,
+  "Morocco Blue": 0x344e67,
+  Green: 0x185742,
+};
+let layers = {};
+function add(geo, c, x, y, z, rotation = [0, 0, 0], metal = 0.46) {
+  geo
+    .rotateX(rotation[0])
+    .rotateY(rotation[1])
+    .rotateZ(rotation[2])
+    .translate(x, y, z);
+  const col = new T.Color(c),
+    array = new Float32Array(geo.attributes.position.count * 3);
+  for (let i = 0; i < array.length; i += 3) col.toArray(array, i);
+  geo.setAttribute("color", new T.BufferAttribute(array, 3));
+  if (!geo.index)
+    geo.setIndex([...Array(geo.attributes.position.count).keys()]);
+  geo.deleteAttribute("uv");
+  (layers[metal] ??= []).push(geo);
+}
+const box = (c, x, y, z, w, h, d, r = 0, angle = 0) =>
+  add(
+    r ? new RoundedBoxGeometry(w, h, d, 1, r) : new T.BoxGeometry(w, h, d),
+    c,
+    x,
+    y,
+    z,
+    [0, 0, angle],
+  );
+const disc = (c, x, y, z, r, h, axis = "z", segments = 12) =>
+  add(
+    new T.CylinderGeometry(r, r, h, segments),
+    c,
+    x,
+    y,
+    z,
+    axis === "y" ? [0, 0, 0] : axis === "x" ? [0, 0, pi / 2] : [pi / 2, 0, 0],
+    0.68,
+  );
+const screw = (x, y, z, r = 0.033) => {
+  disc(steel, x, y, z, r, 0.018);
+  disc(dark, x, y, z + 0.01, r * 0.54, 0.006, "z", 6);
+};
+const each = (n, fn) => {
+  for (let i = 0; i < n; i++) fn(i);
+};
+const signs = [-1, 1];
+function chassis(p, c) {
+  const [depth, width, height] = dimensions[p.name];
+  const sky = p.brand === "Montech",
+    dual = p.name.startsWith("6500"),
+    velox = p.name.includes("Velox"),
+    compact = height === 400;
+  const w = depth / 100 - 0.46,
+    l = -w / 2,
+    r = w / 2,
+    b = width / 100,
+    mid = 1.13 - b / 2,
+    z = 1.13 - b;
+  // Main folded steel shell, rear cable chamber, base, collars and standoffs.
+  box(c, 0.2, 0, z + 0.035, w + 0.46, 4.62, 0.07, 0.024);
+  box(c, 0, 0.08, -0.985, w - 0.04, 4.27, 0.058);
+  for (const s of signs) {
+    box(c, 0.2, 2.246 * s, mid, w + 0.46, 0.162, b, 0.034);
+    box(c, 0.2, 2.129 * s, 1.054, w + 0.43, 0.07, 0.107);
+    box(carbon, 0.2, 2.177 * s, 1.12, w + 0.4, 0.018, 0.017);
+    for (const x of [l + 0.24, r + 0.12]) {
+      const fz = mid + s * (b / 2 - 0.27);
+      box(c, x, -2.374, fz, 0.38, 0.134, 0.35, 0.029);
+      box(dark, x, -2.468, fz, 0.34, 0.053, 0.31, 0.021);
+    }
+    if (!sky)
+      box(c, r + 0.185, 0, mid + s * (b / 2 - 0.1), 0.458, 4.35, 0.2, 0.024);
+    if (!sky)
+      each(27, (i) =>
+        box(
+          carbon,
+          r + 0.21,
+          -2 + i * 0.152,
+          mid + s * (b / 2 + 0.002),
+          0.26,
+          0.069,
+          0.015,
+        ),
+      );
+    if (velox || p.name.includes("Gungnir"))
+      box(alloy, r + 0.427, 0, s * 0.91, 0.044, 4.37, 0.064, 0.009);
+    box(c, l + 0.03, 0, s === 1 ? 1.036 : z + 0.1, 0.109, 4.39, 0.15, 0.018);
+  }
+  box(c, l + 0.014, 0, mid, 0.076, 4.44, b - 0.025);
+  if (!sky) box(c, r - 0.027, 0, 1.057, 0.084, 4.37, 0.096);
+  if (!dual) {
+    box(c, 0.015, -1.264, 0.01, w - 0.07, 0.092, 2.08, 0.018);
+    box(c, r - 0.043, -1.74, 0, 0.068, 0.95, 2.1);
+    box(c, 0.05, -1.386, 1.018, w - 0.15, 0.15, 0.08);
+    box(c, 0.05, -2.093, 1.018, w - 0.15, 0.164, 0.08);
+    box(c, 0.94, -1.74, 1.018, w - 1.93, 0.59, 0.08);
+    box(c, l + 0.15, -1.74, 1.018, 0.205, 0.59, 0.08);
+    each(15, (i) =>
+      box(carbon, 0.32 + i * 0.087, -1.733, 1.061, 0.032, 0.4, 0.012, 0, -0.34),
+    );
+    each(36, (i) =>
+      box(
+        dark,
+        l + 0.18 + (i * (w - 0.36)) / 35,
+        -1.214,
+        0.1,
+        0.038,
+        0.012,
+        1.27,
+      ),
+    );
+  } else {
+    each(24, (i) =>
+      box(
+        dark,
+        l + 0.2 + (i * (w - 0.4)) / 23,
+        -2.16,
+        0.09,
+        0.053,
+        0.012,
+        1.45,
+      ),
+    );
+    box(carbon, r - 0.53, 0, -0.9, 0.89, 3.89, 0.04);
+  }
+  // Lid rails and front I/O.
+  box(alloy, 0.03, 2.334, mid - 0.19, w - 0.32, 0.017, 1.53);
+  each(54, (i) =>
+    box(
+      dark,
+      l + 0.284 + (i * (w - 0.5)) / 53,
+      2.347,
+      mid - 0.19,
+      0.041,
+      0.012,
+      1.442,
+    ),
+  );
+  const ioX = r + 0.095,
+    ioZ = 0.933;
+  disc(carbon, ioX, 2.333, ioZ, 0.117, 0.028, "y", 36);
+  disc(steel, ioX, 2.356, ioZ, 0.09, 0.023, "y", 36);
+  for (const offset of [0.31, 0.56, 0.79]) {
+    box(dark, ioX - offset, 2.333, ioZ, 0.16, 0.017, 0.076);
+    box(0x224993, ioX - offset, 2.344, ioZ, 0.113, 0.01, 0.028);
+  }
+  for (const t of [1, 1.17]) disc(dark, ioX - t, 2.34, ioZ, 0.043, 0.018, "y");
+  // Rear I/O shield, expansion slots, socket and dust vents.
+  box(alloy, l - 0.033, 1.24, -0.663, 0.045, 1.5, 0.46);
+  each(7, (i) => {
+    box(dark, l - 0.06, 0.657 + i * 0.18, -0.67, 0.02, 0.112, 0.286);
+    box(
+      i % 2 ? 0x2b5798 : carbon,
+      l - 0.075,
+      0.657 + i * 0.18,
+      -0.67,
+      0.013,
+      0.052,
+      0.22,
+    );
+  });
+  each(compact ? 4 : 7, (i) => {
+    box(alloy, l - 0.028, 0.29 - i * 0.2, 0.032, 0.038, 0.17, 1.69);
+    each(9, (j) =>
+      box(
+        dark,
+        l - 0.05,
+        0.29 - i * 0.2,
+        -0.643 + j * 0.164,
+        0.01,
+        0.065,
+        0.107,
+      ),
+    );
+  });
+  disc(carbon, l - 0.031, 1.304, 0.325, 0.61, 0.03, "x", 40);
+  each(7, (i) =>
+    add(
+      new T.TorusGeometry(0.12 + i * 0.073, 0.012, 4, 32),
+      steel,
+      l - 0.056,
+      1.304,
+      0.325,
+      [0, pi / 2, 0],
+    ),
+  );
+  box(dark, l - 0.034, -1.72, dual ? -1.45 : 0.054, 0.04, 0.73, 1.28);
+  each(14, (i) =>
+    box(
+      alloy,
+      l - 0.062,
+      -1.72,
+      (dual ? -1.45 : 0.054) - 0.48 + i * 0.073,
+      0.022,
+      0.51,
+      0.022,
+    ),
+  );
+  if (velox)
+    for (const y of [-1.64, 1.64])
+      box(alloy, l + 0.048, y, 1.128, 0.12, 0.43, 0.095, 0.024);
+  if (!sky)
+    for (const sx of [l + 0.127, r - 0.105])
+      for (const sy of [-2.02, 2.02]) screw(sx, sy, 1.152, 0.05);
+}
+function motherboard(p, c) {
+  const w = p.specs.slots === 2 ? 2.02 : 2.44,
+    h = p.specs.format === "ATX" ? 3.05 : 2.44;
+  const left = -w / 2,
+    top = h / 2,
+    stone = p.color === "White" ? alu : alloy;
+  box(0x12161c, 0, 0, 0, w, h, 0.039);
+  const socket = left + (w < 2.1 ? 1.03 : 1.26);
+  box(steel, socket, top - 0.85, 0.062, 0.556, 0.58, 0.06);
+  box(stone, left + 0.188, top - 0.665, 0.141, 0.34, 1.269, 0.245, 0.028);
+  each(14, (i) =>
+    box(
+      carbon,
+      left + 0.19,
+      top - 0.17 - i * 0.075,
+      0.265,
+      0.266,
+      0.024,
+      0.012,
+      0,
+      0.19,
+    ),
+  );
+  box(stone, socket - 0.16, top - 0.16, 0.115, 0.958, 0.239, 0.163, 0.022);
+  each(12, (i) =>
+    box(
+      steel,
+      socket - 0.556 + i * 0.07,
+      top - 0.16,
+      0.203,
+      0.022,
+      0.194,
+      0.014,
+      0,
+      -0.24,
+    ),
+  );
+  each(7, (i) => {
+    disc(alu, socket - 0.407, top - 0.47 - i * 0.113, 0.089, 0.044, 0.11);
+    disc(carbon, socket - 0.407, top - 0.47 - i * 0.113, 0.147, 0.036, 0.01);
+  });
+  each(p.specs.slots, (i) => {
+    const dx = socket + 0.55 + i * 0.083;
+    box(carbon, dx, top - 0.8, 0.083, 0.072, 1.395, 0.121);
+    for (const s of signs)
+      box(steel, dx, top - 0.8 + s * 0.659, 0.15, 0.061, 0.079, 0.05);
+  });
+  each(h > 2.6 ? 3 : 2, (i) => {
+    box(
+      i ? carbon : steel,
+      left + 1.05,
+      top - 1.884 - i * 0.43,
+      0.086,
+      1.644,
+      0.109,
+      0.11,
+    );
+    box(
+      0x090b10,
+      left + 1.05,
+      top - 1.884 - i * 0.43,
+      0.145,
+      1.546,
+      0.027,
+      0.013,
+    );
+  });
+  box(stone, w / 2 - 0.333, -h / 2 + 0.345, 0.091, 0.505, 0.486, 0.122, 0.026);
+  each(5, (i) =>
+    box(
+      carbon,
+      w / 2 - 0.443 + i * 0.052,
+      -h / 2 + 0.345,
+      0.158,
+      0.019,
+      0.323,
+      0.016,
+      0,
+      -0.47,
+    ),
+  );
+  for (const x of [left + 0.08, w / 2 - 0.08])
+    for (const y of [top - 0.086, -top + 0.08]) screw(x, y, 0.053);
+  each(14, (i) => {
+    const x = left + 0.199 + i * 0.115;
+    box(carbon, x, -top + 0.093, 0.06, 0.094, 0.119, 0.08);
+    box(gold, x, -top + 0.093, 0.109, 0.026, 0.062, 0.018);
+  });
+}
+function graphics(p, c) {
+  const { length, width, thickness } = p.specs,
+    w = length / 100,
+    d = width / 100,
+    h = thickness / 100;
+  const coat = p.color === "White" ? 0xc3c8d0 : alloy;
+  box(0x12151d, 0, 0, 0, w - 0.04, h - 0.116, d - 0.044, 0.028);
+  box(c, 0, h / 2 - 0.036, 0, w, 0.06, d, 0.019);
+  box(c, 0, -h / 2 + 0.024, 0, w, 0.05, d, 0.017);
+  // The heat sink is visible through the side window.
+  const n = Math.round(w / 0.041);
+  each(n, (i) =>
+    box(
+      i % 5 === 0 ? steel : alu,
+      -w / 2 + 0.06 + (i * (w - 0.12)) / n,
+      -0.015,
+      d / 2 - 0.04,
+      0.015,
+      h - 0.17,
+      0.071,
+    ),
+  );
+  for (const s of signs) {
+    box(coat, 0, s * (h / 2 - 0.067), d / 2 - 0.038, w - 0.044, 0.048, 0.071);
+    box(c, w * s * 0.488, 0, 0, 0.065, h - 0.076, d - 0.014);
+    each(4, (i) =>
+      screw(s * (w * 0.47 - i * 0.075), h * 0.34, d / 2 + 0.01, 0.014),
+    );
+  }
+  box(c, -w * 0.36, 0, d / 2 - 0.019, w * 0.248, h * 0.73, 0.078, 0.023);
+  box(c, w * 0.241, 0, d / 2 - 0.019, w * 0.447, h * 0.73, 0.078, 0.02);
+  const bevel = p.brand === "MSI" ? 0.3 : -0.32;
+  each(3, (i) =>
+    box(
+      coat,
+      -w * 0.22 + i * 0.055,
+      0,
+      d / 2 + 0.026,
+      0.024,
+      h * 0.78,
+      0.032,
+      0,
+      bevel,
+    ),
+  );
+  each(11, (i) =>
+    box(
+      dark,
+      w * 0.168 + i * 0.062,
+      h / 2 - 0.002,
+      0,
+      0.031,
+      0.023,
+      d * 0.74,
+      0,
+      0,
+    ),
+  );
+  box(steel, -w * 0.492, 0, -0.065, 0.072, h + 0.05, d + 0.138, 0.016);
+  for (const s of signs)
+    each(4, (i) =>
+      disc(
+        steel,
+        s * (w / 2 - 0.148),
+        h / 2 + 0.002,
+        -d * 0.33 + i * 0.22,
+        0.026,
+        0.014,
+        "y",
+      ),
+    );
+  box(dark, -w * 0.078, h * 0.11, d / 2 + 0.021, 0.374, 0.169, 0.125, 0.012);
+}
+function memory(p, c) {
+  const h = p.name.includes("RGB") ? 0.42 : 0.345;
+  box(0x101215, 0, 0, -0.04, 0.044, 1.32, h - 0.078);
+  box(c, 0, 0, 0.036, 0.093, 1.304, h - 0.074, 0.019);
+  for (const s of signs)
+    each(8, (i) =>
+      box(alloy, s * 0.048, -0.56 + i * 0.16, 0.026, 0.012, 0.054, h * 0.62),
+    );
+  each(4, (i) => box(c, 0, -0.55 + i * 0.357, h / 2, 0.097, 0.048, 0.027));
+}
+function psu(p, c) {
+  box(c, 0, 0, 0, 1.4, 0.81, 1.5, 0.034);
+  box(carbon, 0, 0, 0.749, 1.23, 0.53, 0.023, 0.011);
+  for (const s of signs)
+    for (const t of signs) screw(0.603 * s, 0.31 * t, 0.76);
+  each(15, (i) => box(dark, -0.58 + i * 0.082, 0.401, 0, 0.039, 0.021, 1.18));
+}
+function cpu(p) {
+  const intel = p.brand === "Intel",
+    h = intel ? 0.525 : 0.426;
+  box(0x1e6056, 0, 0, 0, 0.48, h + 0.056, 0.047);
+  box(alu, 0, 0, 0.052, 0.423, h, 0.076, 0.022);
+  if (p.specs.socket === "AM5")
+    for (const s of signs)
+      each(3, (i) =>
+        box(0x21312d, s * 0.206, -0.14 + i * 0.14, 0.085, 0.064, 0.058, 0.016),
+      );
+  for (const s of signs)
+    each(5, (i) =>
+      box(gold, -0.16 + i * 0.08, h * 0.52 * s, 0.029, 0.035, 0.012, 0.011),
+    );
+}
+function drive() {
+  box(0x1c2226, 0, 0, 0, 0.8, 0.22, 0.035, 0.011);
+  each(4, (i) => box(carbon, -0.27 + i * 0.169, 0, 0.029, 0.158, 0.196, 0.039));
+  screw(-0.366, 0, 0.044);
+  each(7, (i) => box(gold, 0.382, -0.09 + i * 0.03, 0.019, 0.041, 0.015, 0.01));
+}
+function cooling(p, c) {
+  const s = p.specs;
+  if (s.radiator) {
+    const span = s.radiator / 100;
+    box(c, 0, 0, 0, span + 0.24, 0.25, 1.21, 0.024);
+    box(dark, 0, 0, 0.598, span - 0.08, 0.169, 0.025);
+    each(35, (i) =>
+      box(
+        alloy,
+        -span / 2 + 0.095 + (i * (span - 0.19)) / 34,
+        0,
+        0.619,
+        0.014,
+        0.142,
+        0.025,
+      ),
+    );
+    for (const side of signs)
+      for (const x of [-1, 1]) screw((x * span) / 2, 0.075 * side, 0.62, 0.019);
+  } else {
+    const h = s.height / 100;
+    each(37, (i) =>
+      box(
+        i % 3 ? c : alloy,
+        -0.224 + i * 0.0124,
+        0,
+        0,
+        0.008,
+        1.161,
+        h - 0.127,
+      ),
+    );
+    box(c, 0, 0, h / 2 - 0.03, 0.5, 1.2, 0.055, 0.022);
+    for (const side of signs)
+      each(5, (i) =>
+        box(steel, side * 0.243, -0.49 + i * 0.245, 0, 0.018, 0.034, h - 0.095),
+      );
+  }
+}
+function fan(p, c) {
+  const outline = new T.Shape();
+  outline.moveTo(-0.94, -1);
+  outline.lineTo(0.94, -1);
+  outline.lineTo(1, -0.94);
+  outline.lineTo(1, 0.94);
+  outline.lineTo(0.94, 1);
+  outline.lineTo(-0.94, 1);
+  outline.lineTo(-1, 0.94);
+  outline.lineTo(-1, -0.94);
+  outline.closePath();
+  const bore = new T.Path();
+  bore.absarc(0, 0, 0.929, 0, pi * 2, true);
+  outline.holes.push(bore);
+  add(
+    new T.ExtrudeGeometry(outline, {
+      depth: 0.306,
+      bevelEnabled: false,
+      curveSegments: 24,
+    }),
+    c,
+    0,
+    0,
+    -0.203,
+  );
+  for (const i of signs)
+    for (const j of signs) screw(0.859 * i, 0.859 * j, 0.105, 0.063);
+  for (const a of [-pi / 4, pi / 4])
+    box(c, 0, 0, -0.168, 2.383, 0.072, 0.048, 0, a);
+}
+const builders = {
+  cases: chassis,
+  motherboards: motherboard,
+  gpus: graphics,
+  psus: psu,
+  cpus: cpu,
+  ram: memory,
+  storage: drive,
+  coolers: cooling,
+  fans: fan,
+};
+const models = {},
+  assets = new Set();
+for (const [category, parts] of Object.entries(catalog))
+  for (const part of parts) {
+    layers = {};
+    builders[category](part, finishes[part.color] ?? 0x20232d);
+    const scene = new T.Scene();
+    for (const [metal, geometry] of Object.entries(layers)) {
+      const mesh = new T.Mesh(
+        mergeGeometries(geometry),
+        new T.MeshStandardMaterial({
+          vertexColors: true,
+          metalness: Number(metal),
+          roughness: 0.36,
+        }),
+      );
+      mesh.name = category + "-finish-" + metal;
+      scene.add(mesh);
+    }
+    const data = Buffer.from(
+      await new GLTFExporter().parseAsync(scene, { binary: true }),
+    );
+    const name =
+      category +
+      "-" +
+      createHash("sha256").update(data).digest("hex").slice(0, 12) +
+      ".glb";
+    if (!assets.has(name)) writeFileSync(dir + name, data);
+    assets.add(name);
+    models[part.model] = {
+      file: "/models/" + name,
+      ...(category === "cases" ? { mm: dimensions[part.name] } : {}),
+    };
+  }
+writeFileSync("src/three/models.json", JSON.stringify(models, null, 2));
+console.log(
+  assets.size,
+  "shared GLBs for",
+  Object.keys(models).length,
+  "products",
+);

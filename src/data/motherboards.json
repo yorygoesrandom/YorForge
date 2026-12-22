@@ -1,0 +1,331 @@
+[
+  {
+    "id": "dq-50080236896549",
+    "name": "B850 AORUS Elite WiFi7",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 16170,
+    "watts": 55,
+    "image": "/products/dq-50080236896549.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-b850-aorus-elite-wifi7-4-d5-atx-am5?variant=50080236896549",
+    "model": "dq-50080236896549",
+    "specs": {
+      "format": "ATX",
+      "socket": "AM5",
+      "families": ["Ryzen 7000", "Ryzen 8000", "Ryzen 9000"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50080311869733",
+    "name": "B850 AORUS Elite WiFi7 ICE",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 16790,
+    "watts": 55,
+    "image": "/products/dq-50080311869733.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-b850-aorus-elite-wifi7-ice-4-d5-atx-am5?variant=50080311869733",
+    "model": "dq-50080311869733",
+    "specs": {
+      "format": "ATX",
+      "socket": "AM5",
+      "families": ["Ryzen 7000", "Ryzen 8000", "Ryzen 9000"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "White",
+    "texture": "/products/dq-50080311869733-face.webp",
+    "uv": [
+      0.25735294117647056, 0.19117647058823528, 0.4852941176470588,
+      0.6176470588235294
+    ]
+  },
+  {
+    "id": "dq-32696558026837",
+    "name": "B550-A PRO",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 7295,
+    "watts": 55,
+    "image": "/products/dq-32696558026837.webp",
+    "source": "https://dynaquestpc.com/products/msi-b550-a-pro-am4-motherboard?variant=32696558026837",
+    "model": "dq-32696558026837",
+    "specs": {
+      "format": "ATX",
+      "socket": "AM4",
+      "families": ["Ryzen 5000"],
+      "DDR": 4,
+      "slots": 4,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-43733719646501",
+    "name": "MAG B650M Mortar WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 12950,
+    "watts": 55,
+    "image": "/products/dq-43733719646501.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-b650m-mortar-wifi-ddr5-am5-motherboard?variant=43733719646501",
+    "model": "dq-43733719646501",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM5",
+      "families": ["Ryzen 7000", "Ryzen 8000", "Ryzen 9000"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-44317269360933",
+    "name": "PRO B760M-A WiFi DDR4",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 8970,
+    "watts": 55,
+    "image": "/products/dq-44317269360933.webp",
+    "source": "https://dynaquestpc.com/products/msi-pro-b760m-a-wifi-ddr4-lga1700-motherboard?variant=44317269360933",
+    "model": "dq-44317269360933",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "LGA1700",
+      "families": ["Core 12th Gen", "Core 13th Gen", "Core 14th Gen"],
+      "DDR": 4,
+      "slots": 4,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-47868514402597",
+    "name": "B650 Eagle AX",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 11095,
+    "watts": 55,
+    "image": "/products/dq-47868514402597.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-b650-eagle-ax-am5-motherboard?variant=47868514402597",
+    "model": "dq-47868514402597",
+    "specs": {
+      "format": "ATX",
+      "socket": "AM5",
+      "families": ["Ryzen 7000", "Ryzen 8000", "Ryzen 9000"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-47868514402597-face.webp",
+    "uv": [0.25, 0.19117647058823528, 0.5, 0.6176470588235294]
+  },
+  {
+    "id": "dq-50317287784741",
+    "name": "B650M Gaming WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 9170,
+    "watts": 55,
+    "image": "/products/dq-50317287784741.webp",
+    "source": "https://dynaquestpc.com/products/msi-b650m-gaming-wifi-ddr5-matx-am5-motherboard?variant=50317287784741",
+    "model": "dq-50317287784741",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM5",
+      "families": ["Ryzen 7000", "Ryzen 8000", "Ryzen 9000"],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "/products/dq-50317287784741-face.webp",
+    "uv": [
+      0.2720588235294118, 0.25735294117647056, 0.45588235294117646,
+      0.4852941176470588
+    ]
+  },
+  {
+    "id": "dq-50317410795813",
+    "name": "PRO X870-P WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 18095,
+    "watts": 55,
+    "image": "/products/dq-50317410795813.webp",
+    "source": "https://dynaquestpc.com/products/msi-pro-x870-p-wifi-ddr5-atx-am5-motherboard?variant=50317410795813",
+    "model": "dq-50317410795813",
+    "specs": {
+      "format": "ATX",
+      "socket": "AM5",
+      "families": ["Ryzen 7000", "Ryzen 8000", "Ryzen 9000"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-50317410795813-face.webp",
+    "uv": [0.30147058823529416, 0.25, 0.39705882352941174, 0.5]
+  },
+  {
+    "id": "dq-50487187472677",
+    "name": "MAG B860 Tomahawk WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 14870,
+    "watts": 55,
+    "image": "/products/dq-50487187472677.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-b860-tomahawk-wifi-4-d5-atx-lga1851-motherboard?variant=50487187472677",
+    "model": "dq-50487187472677",
+    "specs": {
+      "format": "ATX",
+      "socket": "LGA1851",
+      "families": ["Core Ultra 200S"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-50487187472677-face.webp",
+    "uv": [
+      0.27941176470588236, 0.22058823529411764, 0.4411764705882353,
+      0.5588235294117647
+    ]
+  },
+  {
+    "id": "dq-50487191470373",
+    "name": "MAG B860M Mortar WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 14540,
+    "watts": 55,
+    "image": "/products/dq-50487191470373.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-b860m-mortar-wifi-4-d5-matx-lga1851-motherboard?variant=50487191470373",
+    "model": "dq-50487191470373",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "LGA1851",
+      "families": ["Core Ultra 200S"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-50487191470373-face.webp",
+    "uv": [0.25, 0.25, 0.5, 0.5]
+  },
+  {
+    "id": "dq-50487198122277",
+    "name": "B860 Gaming Plus WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 12750,
+    "watts": 55,
+    "image": "/products/dq-50487198122277.webp",
+    "source": "https://dynaquestpc.com/products/msi-b860-gaming-plus-wifi-4-d5-atx-lga1851-motherboard?variant=50487198122277",
+    "model": "dq-50487198122277",
+    "specs": {
+      "format": "ATX",
+      "socket": "LGA1851",
+      "families": ["Core Ultra 200S"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-50487198122277-face.webp",
+    "uv": [
+      0.2647058823529412, 0.20588235294117646, 0.47058823529411764,
+      0.5882352941176471
+    ]
+  },
+  {
+    "id": "dq-50487215685925",
+    "name": "PRO B860-P WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 11950,
+    "watts": 55,
+    "image": "/products/dq-50487215685925.webp",
+    "source": "https://dynaquestpc.com/products/msi-pro-b860-p-wifi-4-d5-atx-lga1851-motherboard?variant=50487215685925",
+    "model": "dq-50487215685925",
+    "specs": {
+      "format": "ATX",
+      "socket": "LGA1851",
+      "families": ["Core Ultra 200S"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-50487215685925-face.webp",
+    "uv": [
+      0.29411764705882354, 0.23529411764705882, 0.4117647058823529,
+      0.5294117647058824
+    ]
+  },
+  {
+    "id": "dq-50487246553381",
+    "name": "MAG Z890 Tomahawk WiFi",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 21740,
+    "watts": 55,
+    "image": "/products/dq-50487246553381.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-z890-tomahawk-wifi-4-d5-atx-lga1851-motherboard?variant=50487246553381",
+    "model": "dq-50487246553381",
+    "specs": {
+      "format": "ATX",
+      "socket": "LGA1851",
+      "families": ["Core Ultra 200S"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-50487246553381-face.webp",
+    "uv": [
+      0.27941176470588236, 0.22058823529411764, 0.4411764705882353,
+      0.5588235294117647
+    ]
+  },
+  {
+    "id": "dq-53960490647845",
+    "name": "PRO B760M-P DDR5",
+    "brand": "MSI",
+    "category": "Motherboard",
+    "price": 7195,
+    "watts": 55,
+    "image": "/products/dq-53960490647845.webp",
+    "source": "https://dynaquestpc.com/products/msi-pro-b760m-p-ddr5-lga1700-motherboard?variant=53960490647845",
+    "model": "dq-53960490647845",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "LGA1700",
+      "families": ["Core 12th Gen", "Core 13th Gen", "Core 14th Gen"],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 256
+    },
+    "color": "Black",
+    "texture": "/products/dq-53960490647845-face.webp",
+    "uv": [
+      0.21323529411764708, 0.21323529411764708, 0.5735294117647058,
+      0.5735294117647058
+    ]
+  }
+]

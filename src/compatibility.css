@@ -1,0 +1,121 @@
+.layout.report {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.fit-report {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.fit-report .pass {
+  --ink: #62ebcb;
+}
+.fit-report .fail {
+  --ink: #ff91a4;
+}
+.fit-report .caution {
+  --ink: #ffd081;
+}
+.fit-report .pending {
+  --ink: #abbdd8;
+}
+.fit-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  color: #dae7ff;
+}
+.fit-banner svg,
+.fit-banner h3,
+.fit-report p:is(.fail, .caution),
+.fit-meter span {
+  color: var(--ink);
+}
+.fit-report h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.fit-report section {
+  border-top: 1px solid #293a57;
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.fit-report p {
+  margin: 10px 0;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.fit-report p b,
+.fit-swap small:first-child {
+  color: #83d6ff;
+}
+.fit-meter {
+  margin-top: 16px;
+  font-weight: 600;
+}
+.fit-meter span {
+  float: right;
+  font-size: 13px;
+}
+.fit-track {
+  height: 9px;
+  border-radius: 4px;
+  background: #22334c;
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.fit-track i,
+.fit-track b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #548bff, var(--ink));
+}
+.fit-track b {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: repeating-linear-gradient(120deg, #aa354c 0 4px, #ff94a1 4px 7px);
+  border-left: 2px solid white;
+}
+.fit-report small {
+  display: block;
+  color: #aabfdb;
+  font:
+    500 13px/1.6 Inter,
+    sans-serif;
+}
+.fit-swap {
+  display: grid;
+  grid-template-columns: 48px 1fr 20px;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  text-align: left;
+  white-space: normal;
+}
+.fit-swap img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+@media (max-width: 950px) {
+  .layout.report {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fit-report {
+    grid-row: 1;
+    padding: 16px;
+  }
+  .fit-banner {
+    padding: 10px;
+    gap: 8px;
+  }
+  .fit-meter span {
+    float: none;
+    display: block;
+  }
+}

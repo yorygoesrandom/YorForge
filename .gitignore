@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+*.local
+
+*.local.png
+review.local-*.png
+.env
+.env.*
+!.env.example

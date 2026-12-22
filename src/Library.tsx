@@ -1,0 +1,456 @@
+import { useMemo, useState, useRef, useEffect } from "react";
+import { X, Copy, Pencil, Trash2, FolderOpen, Save, Scale } from "lucide-react";
+import { keys, catalog, money, type Build, type Key } from "./catalog";
+import { check } from "./check";
+import "./library.css";
+
+const store = "yorforge.library.v1";
+type Item = { id: string; name: string; parts: Partial<Record<Key, string>> };
+function ids(pc: Build) {
+  return Object.fromEntries(
+    keys.filter((k) => pc[k]).map((k) => [k, pc[k]!.id]),
+  );
+}
+function restore(item: Item) {
+  const pc: Build = {};
+  const missing: string[] = [];
+  for (const k of keys) {
+    if (!item.parts[k]) continue;
+    const part = catalog[k].find((p) => p.id === item.parts[k]);
+    if (part) Object.assign(pc, { [k]: part });
+    else missing.push(catalog[k][0].category);
+  }
+  return { ...item, pc, missing, report: check(pc) };
+}
+function read(): Item[] | null {
+  try {
+    const data = JSON.parse(localStorage.getItem(store) ?? "[]");
+    return Array.isArray(data) &&
+      data.every(
+        (v) =>
+          typeof v.id === "string" &&
+          typeof v.name === "string" &&
+          v.parts &&
+          typeof v.parts === "object",
+      )
+      ? data
+      : null;
+  } catch {
+    return null;
+  }
+}
+function signature(pc: Build) {
+  return JSON.stringify(ids(pc));
+}
+export function useBuildCount(build: Build) {
+  const [saved, refresh] = useState(read);
+  useEffect(() => {
+    const update = () => refresh(read());
+    window.addEventListener("storage", update);
+    window.addEventListener("librarychange", update);
+    return () => {
+      window.removeEventListener("storage", update);
+      window.removeEventListener("librarychange", update);
+    };
+  }, []);
+  return useMemo(() => {
+    const complete = new Set(
+      (saved ?? [])
+        .map(restore)
+        .filter((x) => x.report.ok)
+        .map((x) => signature(x.pc)),
+    );
+    const savedCurrent = saved?.find((x) =>
+      keys.every((k) => x.parts[k] === build[k]?.id),
+    );
+    if (check(build).ok) complete.add(signature(build));
+    return { completed: complete.size, savedCurrent };
+  }, [saved, build]);
+}
+export default function Library({
+  rename,
+  review,
+  create,
+  focusName,
+  completed,
+  build,
+  name,
+  close,
+  load,
+}: {
+  rename: (title: string) => void;
+  review: () => void;
+  create: () => void;
+  focusName: boolean;
+  completed: number;
+  build: Build;
+  name: string;
+  close: () => void;
+  load: (pc: Build, name: string) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [items, set] = useState(read);
+  const [title, type] = useState(name);
+  const [editing, edit] = useState("");
+  const [pair, compare] = useState<string[]>([]);
+  const [notice, say] = useState("");
+  useEffect(() => {
+    dialog.current?.showModal();
+    if (focusName)
+      dialog.current?.querySelector<HTMLInputElement>("form input")?.select();
+    const refresh = (e: StorageEvent) => {
+      if (e.key === store || e.key === null) {
+        set(read());
+        compare([]);
+        edit("");
+        say("Library refreshed from another tab.");
+      }
+    };
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
+  function commit(next: Item[], message: string) {
+    try {
+      if (!items || JSON.stringify(read()) !== JSON.stringify(items)) {
+        say("Library changed. Reopen it to refresh.");
+        return false;
+      }
+      localStorage.setItem(store, JSON.stringify(next));
+      window.dispatchEvent(new Event("librarychange"));
+      set(next);
+      say(message);
+      return true;
+    } catch {
+      say(
+        "Could not save. Check browser storage permissions and available space.",
+      );
+      return false;
+    }
+  }
+  const current = ids(build);
+  const count = Object.keys(current).length;
+  const list = useMemo(() => (items ?? []).map(restore), [items]);
+  const match = list.find((x) => keys.every((k) => x.parts[k] === current[k]));
+  const compared = list.filter((x) => pair.includes(x.id));
+  function open(item: ReturnType<typeof restore>) {
+    if (
+      count &&
+      !list.some((x) => keys.every((k) => x.parts[k] === current[k]))
+    ) {
+      if (
+        !commit(
+          [
+            {
+              name: name + " (backup)",
+              parts: current,
+              id: crypto.randomUUID(),
+            },
+            ...items!,
+          ],
+          "",
+        )
+      )
+        return;
+    }
+    load(item.pc, item.name);
+  }
+  return (
+    <dialog
+      ref={dialog}
+      className="vault"
+      aria-label="Build Library"
+      onClose={close}
+    >
+      <div className="vault-head">
+        <h3>
+          <FolderOpen /> Build Library
+        </h3>
+        <button
+          aria-label="Close library"
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+      </div>
+      <div className="vault-body">
+        <section className="library-current">
+          <small>Current PC</small>
+          <h3>
+            {count ? count + " of 9 parts selected" : "No parts selected yet"}
+          </h3>
+          <p>
+            {match
+              ? "Saved as " + match.name
+              : count
+                ? "Save this parts list to revisit it in this browser. You can save an unfinished PC too."
+                : "A build is a list of parts for one PC. Start with your budget and YorForge can pick the parts for you."}
+          </p>
+          <button onClick={count ? review : create}>
+            {count ? "Review current PC" : "Help me choose parts"}
+          </button>
+        </section>
+        {items === null ? (
+          <p role="alert">
+            Library unavailable. Check browser storage. Existing data was left
+            untouched.
+          </p>
+        ) : (
+          <>
+            {((count > 0 && !match) || editing) && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!title.trim()) return;
+                  const next = editing
+                    ? items.map((x) =>
+                        x.id === editing ? { ...x, name: title.trim() } : x,
+                      )
+                    : [
+                        {
+                          id: crypto.randomUUID(),
+                          parts: current,
+                          name: title.trim(),
+                        },
+                        ...items,
+                      ];
+                  if (
+                    commit(
+                      next,
+                      editing
+                        ? "Build renamed."
+                        : "Saved to Build Library. You can reopen this PC below.",
+                    )
+                  ) {
+                    if (!editing || match?.id === editing) rename(title.trim());
+                    edit("");
+                    type(name);
+                  }
+                }}
+              >
+                <label>
+                  {editing ? "Rename build" : "Name your PC"}
+                  <input
+                    aria-label="Library build name"
+                    maxLength={80}
+                    required
+                    value={title}
+                    onChange={(e) => type(e.target.value)}
+                  />
+                </label>
+                <button className="primary" disabled={!title.trim()}>
+                  <Save />
+                  {editing ? "Save name" : "Save to Build Library"}
+                </button>
+                {editing && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      edit("");
+                      type(name);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                )}
+              </form>
+            )}
+            <div role="status">{notice}</div>
+            <h3>Saved PCs · {list.length}</h3>
+            <p>
+              {completed} complete · Each different PC with all nine parts and
+              no blocking conflicts counts once, including your current PC.
+              Copies and drafts do not increase this number.
+            </p>
+            {list.length === 0 ? (
+              <p>Your saved PCs will appear here.</p>
+            ) : (
+              <h4>
+                <Scale />{" "}
+                {list.length > 1
+                  ? "Choose two PCs to compare · " + pair.length + "/2"
+                  : "Save another PC to compare them"}
+              </h4>
+            )}
+            {compared.length === 2 && (
+              <div className="vault-compare">
+                <div>
+                  {compared.map((x) => (
+                    <b key={x.id}>{x.name}</b>
+                  ))}
+                </div>
+                <div>
+                  {compared.map((x) => (
+                    <span key={x.id}>
+                      {money(x.report.total)} · {x.report.watts} W
+                    </span>
+                  ))}
+                </div>
+                <p>
+                  Price difference ·{" "}
+                  {money(
+                    Math.abs(
+                      compared[0].report.total - compared[1].report.total,
+                    ),
+                  )}
+                </p>
+                {keys.map((k) => (
+                  <section
+                    key={k}
+                    className={
+                      compared[0].parts[k] !== compared[1].parts[k]
+                        ? "diff"
+                        : ""
+                    }
+                  >
+                    <small>{catalog[k][0].category}</small>
+                    <div>
+                      {compared.map((x) => (
+                        <span key={x.id}>
+                          {x.pc[k]
+                            ? x.pc[k].brand +
+                              " " +
+                              x.pc[k].name +
+                              " · " +
+                              x.pc[k].color
+                            : x.parts[k]
+                              ? "Unavailable"
+                              : "—"}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            )}
+            {list.map((x) => {
+              const { pc, report, id } = x;
+              const image = pc.cases ?? pc.gpus ?? Object.values(pc)[0];
+              return (
+                <section className="vault-item" key={id}>
+                  {image && <img alt={image.name} src={image.image} />}
+                  <div>
+                    <h3>{x.name}</h3>
+                    <b>{money(report.total)}</b> ·{" "}
+                    {keys.length - report.missing.length}/9 parts ·{" "}
+                    {report.watts} W
+                    <div>
+                      {[pc.cpus?.name, pc.gpus?.name]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </div>
+                    <div
+                      className={
+                        report.errors.length ||
+                        report.warnings.length ||
+                        x.missing.length
+                          ? "attention"
+                          : report.ok
+                            ? "ready"
+                            : ""
+                      }
+                    >
+                      {x.missing.length
+                        ? "Unavailable · " + x.missing.join(", ")
+                        : report.errors.length
+                          ? report.errors.length + " conflicts"
+                          : report.warnings.length
+                            ? (report.ok ? "Complete" : "Draft") +
+                              " · " +
+                              report.warnings.length +
+                              " warnings"
+                            : report.ok
+                              ? "Complete"
+                              : "Draft"}
+                    </div>
+                  </div>
+                  <div className="vault-buttons">
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={pair.includes(id)}
+                        disabled={pair.length === 2 && !pair.includes(id)}
+                        onChange={() =>
+                          compare(
+                            pair.includes(id)
+                              ? pair.filter((v) => v !== id)
+                              : [...pair, id],
+                          )
+                        }
+                      />
+                      Compare
+                    </label>
+                    <button
+                      disabled={!!x.missing.length}
+                      onClick={() => open(x)}
+                    >
+                      Open
+                    </button>
+                    <button
+                      aria-label="Rename"
+                      title="Rename"
+                      onClick={() => {
+                        edit(id);
+                        type(x.name);
+                        say("");
+                        requestAnimationFrame(() =>
+                          dialog.current?.querySelector("input")?.select(),
+                        );
+                      }}
+                    >
+                      <Pencil /> Rename
+                    </button>
+                    <button
+                      aria-label="Duplicate"
+                      title="Duplicate"
+                      onClick={() =>
+                        commit(
+                          [
+                            {
+                              ...items.find((v) => v.id === id)!,
+                              id: crypto.randomUUID(),
+                              name: x.name + " (copy)",
+                            },
+                            ...items,
+                          ],
+                          "Build duplicated.",
+                        )
+                      }
+                    >
+                      <Copy /> Duplicate
+                    </button>
+                    <button
+                      aria-label="Delete"
+                      title="Delete"
+                      onClick={() => {
+                        if (
+                          confirm("Delete " + x.name + " from this browser?") &&
+                          commit(
+                            items.filter((v) => v.id !== id),
+                            "Build removed.",
+                          )
+                        ) {
+                          compare(pair.filter((v) => v !== id));
+                          if (editing === id) {
+                            edit("");
+                            type(name);
+                          }
+                        }
+                      }}
+                    >
+                      <Trash2 /> Delete
+                    </button>
+                  </div>
+                </section>
+              );
+            })}
+          </>
+        )}
+        <p>
+          Saved only in this browser. Clearing site data removes saved PCs.
+          Prices follow the catalog. Opening a saved PC backs up unsaved parts.
+          Simulator views and settings stay separate.
+        </p>
+      </div>
+    </dialog>
+  );
+}

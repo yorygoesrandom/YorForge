@@ -1,0 +1,181 @@
+html:has(.part-view[open]) {
+  overflow: hidden;
+}
+.part-view {
+  margin: auto;
+  width: min(940px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  color: #f2f6ff;
+  border: 1px solid #37517a;
+  background: linear-gradient(135deg, #142543, #0b1121 65%);
+  border-radius: 20px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.part-view::backdrop {
+  background: #020816ca;
+  backdrop-filter: blur(8px);
+}
+.part-head,
+.part-foot,
+.part-finishes,
+.part-view dl div,
+.part-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.part-head,
+.part-foot {
+  background: #0d182cf7;
+  position: sticky;
+  z-index: 2;
+  padding: 12px 24px;
+}
+.part-head {
+  top: 0;
+  border-bottom: 1px solid #263b59;
+}
+.part-head button {
+  padding: 7px;
+}
+.part-foot {
+  bottom: 0;
+  border-top: 1px solid #263b59;
+  font-weight: 600;
+}
+.part-view-grid {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  padding: 24px;
+  gap: 28px;
+}
+.part-view-grid > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part-view small,
+.part-price,
+.part-view a {
+  color: #85cdff;
+}
+.part-view h3 {
+  font-size: clamp(19px, 2vw, 25px);
+  margin: 6px 0;
+}
+.part-price {
+  font:
+    700 24px "Space Grotesk",
+    sans-serif;
+}
+.part-view .part-picture {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  cursor: zoom-in;
+}
+.part-picture img {
+  width: 100%;
+  height: min(40vh, 350px);
+  object-fit: contain;
+  transition: transform 0.2s;
+}
+.part-picture[aria-pressed="true"] img {
+  transform: scale(1.65);
+}
+.part-picture[aria-pressed="true"] {
+  cursor: zoom-out;
+}
+.part-picture svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  color: #224785;
+  background: white;
+  border-radius: 6px;
+}
+.part-finishes {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.part-finishes button {
+  padding: 6px 12px 6px 6px;
+}
+.part-finishes img {
+  height: 34px;
+  width: 34px;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+.part-finishes [aria-pressed="true"] {
+  border-color: #67baff;
+  background: #1c3972;
+}
+.part-check {
+  color: #70eace;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 14px;
+  margin: 16px 0;
+}
+.part-check svg {
+  flex: none;
+}
+.part-check.conflict {
+  color: #ff9aaa;
+}
+.part-check.pending {
+  color: #91cbff;
+}
+.part-check.warn {
+  color: #ffcf82;
+}
+.part-check div div {
+  color: #d1dff2;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.part-view dl div {
+  padding: 8px 0;
+  border-bottom: 1px solid #253652;
+  font-size: 14px;
+}
+.part-view dt {
+  color: #a2b8d7;
+  flex-shrink: 0;
+}
+.part-view dd {
+  text-align: right;
+}
+@media (max-width: 720px) {
+  .part-view-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  .part-head,
+  .part-foot {
+    padding: 10px 14px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .part-picture img {
+    height: 24vh;
+  }
+  .part-foot button {
+    padding: 10px;
+  }
+  .part-finishes {
+    margin: 10px 0;
+  }
+}

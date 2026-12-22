@@ -1,0 +1,717 @@
+[
+  {
+    "id": "dq-50403334783269",
+    "name": "RTX 5070 VENTUS 2X OC 12GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 59430,
+    "watts": 250,
+    "image": "/products/dq-50403334783269.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5070-12gb-ventus-2x-oc-graphics-card?variant=50403334783269",
+    "model": "dq-50403334783269",
+    "specs": {
+      "length": 236,
+      "GB": 12,
+      "width": 126,
+      "thickness": 50,
+      "fans": 2,
+      "minimumPSU": 650,
+      "recommendedPSU": 650
+    },
+    "color": "Black",
+    "texture": "/products/dq-50403334783269-face.webp",
+    "uv": [
+      0.19117647058823528, 0.34558823529411764, 0.6176470588235294,
+      0.3088235294117647
+    ]
+  },
+  {
+    "id": "dq-51313496424741",
+    "name": "RTX 5070 VENTUS 2X OC 12GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 59730,
+    "watts": 250,
+    "image": "/products/dq-51313496424741.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5070-ventus-2x-oc-white-12gb?variant=51313496424741",
+    "model": "dq-51313496424741",
+    "specs": {
+      "length": 236,
+      "GB": 12,
+      "width": 126,
+      "thickness": 50,
+      "fans": 2,
+      "minimumPSU": 650,
+      "recommendedPSU": 650
+    },
+    "color": "White",
+    "texture": "/products/dq-51313496424741.webp",
+    "uv": [
+      0.15441176470588236, 0.33088235294117646, 0.6911764705882353,
+      0.3382352941176471
+    ]
+  },
+  {
+    "id": "dq-50528299090213",
+    "name": "RTX 5060 VENTUS 2X OC 8GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 32275,
+    "watts": 145,
+    "image": "/products/dq-50528299090213.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5060-ventus-2x-black-8gb-oc-912-v537-017?variant=50528299090213",
+    "model": "dq-50528299090213",
+    "specs": {
+      "length": 197,
+      "GB": 8,
+      "width": 120,
+      "thickness": 41,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "Black",
+    "texture": "/products/dq-50528299090213-face.webp",
+    "uv": [
+      0.10294117647058826, 0.27941176470588236, 0.7941176470588235,
+      0.4411764705882353
+    ]
+  },
+  {
+    "id": "dq-51050473357605",
+    "name": "RTX 5060 VENTUS 2X OC 8GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 32675,
+    "watts": 145,
+    "image": "/products/dq-51050473357605.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5060-ventus-2x-white-8gb-oc-912-v537-018?variant=51050473357605",
+    "model": "dq-51050473357605",
+    "specs": {
+      "length": 197,
+      "GB": 8,
+      "width": 120,
+      "thickness": 41,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "White",
+    "texture": "/products/dq-51050473357605-face.webp",
+    "uv": [
+      0.10294117647058826, 0.27941176470588236, 0.7941176470588235,
+      0.4411764705882353
+    ]
+  },
+  {
+    "id": "dq-50659810476325",
+    "name": "RTX 5070 Ti VENTUS 3X OC 16GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 89540,
+    "watts": 300,
+    "image": "/products/dq-50659810476325.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5070-ti-ventus-3x-oc-16gb-gddr7-graphics-card?variant=50659810476325",
+    "model": "dq-50659810476325",
+    "specs": {
+      "length": 303,
+      "GB": 16,
+      "width": 121,
+      "thickness": 49,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "/products/dq-50659810476325-face.webp",
+    "uv": [
+      0.08088235294117646, 0.3529411764705882, 0.8382352941176471,
+      0.29411764705882354
+    ]
+  },
+  {
+    "id": "dq-50744052384037",
+    "name": "RTX 5050 VENTUS 2X OC 8GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 22215,
+    "watts": 130,
+    "image": "/products/dq-50744052384037.webp",
+    "source": "https://dynaquestpc.com/products/msi-geforce-rtx-5050-ventus-2x-oc-8gb-gddr6-graphics-card?variant=50744052384037",
+    "model": "dq-50744052384037",
+    "specs": {
+      "length": 197,
+      "GB": 8,
+      "width": 120,
+      "thickness": 41,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "Black",
+    "texture": "/products/dq-50744052384037-face.webp",
+    "uv": [
+      0.09558823529411764, 0.27941176470588236, 0.8088235294117647,
+      0.4411764705882353
+    ]
+  },
+  {
+    "id": "dq-53940185235749",
+    "name": "RTX 5080 VENTUS 3X OC 16GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 147950,
+    "watts": 360,
+    "image": "/products/dq-53940185235749.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5080-ventus-3x-oc-16gb-gddr7-graphics-card-912-v531-658?variant=53940185235749",
+    "model": "dq-53940185235749",
+    "specs": {
+      "length": 303,
+      "GB": 16,
+      "width": 121,
+      "thickness": 49,
+      "fans": 3,
+      "minimumPSU": 850,
+      "recommendedPSU": 850
+    },
+    "color": "Black",
+    "texture": "/products/dq-53940185235749-face.webp",
+    "uv": [0.15441176470588236, 0.375, 0.6911764705882353, 0.25]
+  },
+  {
+    "id": "dq-50403293430053",
+    "name": "RTX 5070 SHADOW 2X OC 12GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 59250,
+    "watts": 250,
+    "image": "/products/dq-50403293430053.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5070-12gb-shadow-2x-oc-graphics-card?variant=50403293430053",
+    "model": "dq-50403293430053",
+    "specs": {
+      "length": 231,
+      "GB": 12,
+      "width": 126,
+      "thickness": 50,
+      "fans": 2,
+      "minimumPSU": 650,
+      "recommendedPSU": 650
+    },
+    "color": "Black",
+    "texture": "/products/dq-50403293430053-face.webp",
+    "uv": [
+      0.25735294117647056, 0.38235294117647056, 0.4852941176470588,
+      0.23529411764705882
+    ]
+  },
+  {
+    "id": "dq-50403358376229",
+    "name": "RTX 5070 Ti SHADOW 3X OC 16GB",
+    "brand": "MSI",
+    "category": "GPU",
+    "price": 88795,
+    "watts": 300,
+    "image": "/products/dq-50403358376229.webp",
+    "source": "https://dynaquestpc.com/products/msi-rtx-5070-ti-16g-shadow-3x-oc-graphics-card?variant=50403358376229",
+    "model": "dq-50403358376229",
+    "specs": {
+      "length": 303,
+      "GB": 16,
+      "width": 121,
+      "thickness": 49,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "/products/dq-50403358376229-face.webp",
+    "uv": [
+      0.18382352941176472, 0.38235294117647056, 0.6323529411764706,
+      0.23529411764705882
+    ]
+  },
+  {
+    "id": "dq-50573065650469",
+    "name": "PULSE RX 9060 XT OC 16GB",
+    "brand": "Sapphire",
+    "category": "GPU",
+    "price": 52590,
+    "watts": 170,
+    "image": "/products/dq-50573065650469.webp",
+    "source": "https://dynaquestpc.com/products/sapphire-pulse-amd-radeon-rx-9060-xt-gaming-oc-16gb-dual-hdmi-dp-lite-spr-11350-03-20g-for-pc-build?variant=50573065650469",
+    "model": "dq-50573065650469",
+    "specs": {
+      "length": 240,
+      "GB": 16,
+      "width": 124,
+      "thickness": 46.1,
+      "fans": 2,
+      "minimumPSU": 450,
+      "recommendedPSU": 450
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50573101662501",
+    "name": "PURE RX 9060 XT OC 16GB",
+    "brand": "Sapphire",
+    "category": "GPU",
+    "price": 52970,
+    "watts": 170,
+    "image": "/products/dq-50573101662501.webp",
+    "source": "https://dynaquestpc.com/products/sapphire-pure-amd-radeon-rx-9060-xt-gaming-oc-16gb-dual-hdmi-dp-lite-spr-11350-02-20g-for-pc-build?variant=50573101662501",
+    "model": "dq-50573101662501",
+    "specs": {
+      "length": 240,
+      "GB": 16,
+      "width": 124,
+      "thickness": 46.1,
+      "fans": 2,
+      "minimumPSU": 450,
+      "recommendedPSU": 450
+    },
+    "color": "White",
+    "texture": "/products/dq-50573101662501-face.webp",
+    "uv": [
+      0.18382352941176472, 0.34558823529411764, 0.6323529411764706,
+      0.3088235294117647
+    ]
+  },
+  {
+    "id": "dq-50261256241445",
+    "name": "PULSE RX 9070 XT 16GB",
+    "brand": "Sapphire",
+    "category": "GPU",
+    "price": 74075,
+    "watts": 304,
+    "image": "/products/dq-50261256241445.webp",
+    "source": "https://dynaquestpc.com/products/sapphire-pulse-rx-9070-xt-gaming-spr-11348-03-20g-radeon-graphics-card?variant=50261256241445",
+    "model": "dq-50261256241445",
+    "specs": {
+      "length": 320,
+      "GB": 16,
+      "width": 120.25,
+      "thickness": 61.6,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "/products/dq-50261256241445-face.webp",
+    "uv": [
+      0.1764705882352941, 0.38235294117647056, 0.6470588235294118,
+      0.23529411764705882
+    ]
+  },
+  {
+    "id": "dq-50261490434341",
+    "name": "RX 9070 XT Gaming OC 16GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 61590,
+    "watts": 330,
+    "image": "/products/dq-50261490434341.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rx-9070-xt-gaming-oc-16g-gv-r9070xtgaming-oc-16gd-radeon-graphics-card?variant=50261490434341",
+    "model": "dq-50261490434341",
+    "specs": {
+      "length": 288,
+      "GB": 16,
+      "width": 132,
+      "thickness": 56,
+      "fans": 3,
+      "minimumPSU": 850,
+      "recommendedPSU": 850
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50284385763621",
+    "name": "RTX 5070 Eagle OC ICE SFF 12GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 60580,
+    "watts": 250,
+    "image": "/products/dq-50284385763621.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-eagle-oc-ice-sff-12gb-gv-n507teagleoc-ice-graphics-card?variant=50284385763621",
+    "model": "dq-50284385763621",
+    "specs": {
+      "length": 290,
+      "GB": 12,
+      "width": 120,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "White",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50284423840037",
+    "name": "RTX 5070 Eagle OC SFF 12GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 59490,
+    "watts": 250,
+    "image": "/products/dq-50284423840037.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-eagle-oc-sff-12gb-gv-n5070eagle-oc-12gd-graphics-card?variant=50284423840037",
+    "model": "dq-50284423840037",
+    "specs": {
+      "length": 290,
+      "GB": 12,
+      "width": 120,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50616252563749",
+    "name": "RTX 5060 Eagle OC ICE 8GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 32980,
+    "watts": 145,
+    "image": "/products/dq-50616252563749.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5060-eagle-oc-ice-8gb-gddr7-graphics-card-gv-n5060eagleoc-ice-8gd?variant=50616252563749",
+    "model": "dq-50616252563749",
+    "specs": {
+      "length": 208,
+      "GB": 8,
+      "width": 120,
+      "thickness": 40,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "White",
+    "texture": "/products/dq-50616252563749-face.webp",
+    "uv": [0.23529411764705882, 0.375, 0.5294117647058824, 0.25]
+  },
+  {
+    "id": "dq-51307396858149",
+    "name": "RTX 5060 Eagle OC 8GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 32580,
+    "watts": 145,
+    "image": "/products/dq-51307396858149.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5060-eagle-oc-8gb-graphics-card-gv-n506eagleoc-8gd?variant=51307396858149",
+    "model": "dq-51307396858149",
+    "specs": {
+      "length": 208,
+      "GB": 8,
+      "width": 120,
+      "thickness": 40,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "Black",
+    "texture": "/products/dq-51307396858149-face.webp",
+    "uv": [
+      0.08823529411764708, 0.2867647058823529, 0.8235294117647058,
+      0.4264705882352941
+    ]
+  },
+  {
+    "id": "dq-50159270297893",
+    "name": "RTX 5080 Aero OC SFF 16GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 149260,
+    "watts": 360,
+    "image": "/products/dq-50159270297893.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx5080-aero-oc-sff-16g-gddr7-gv-n5080aero-oc-16gd-graphics-card?variant=50159270297893",
+    "model": "dq-50159270297893",
+    "specs": {
+      "length": 304,
+      "GB": 16,
+      "width": 126,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 850,
+      "recommendedPSU": 850
+    },
+    "color": "White",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50210760425765",
+    "name": "RTX 5070 Ti Gaming OC 16GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 93225,
+    "watts": 300,
+    "image": "/products/dq-50210760425765.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-ti-gaming-oc-16gb-gv-n507tgaming-oc-16gd-graphics-card-must-be-purchased-with-gigabyte-psu?variant=50210760425765",
+    "model": "dq-50210760425765",
+    "specs": {
+      "length": 342,
+      "GB": 16,
+      "width": 142,
+      "thickness": 70,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50210763931941",
+    "name": "RTX 5070 Ti Eagle OC SFF 16GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 87580,
+    "watts": 300,
+    "image": "/products/dq-50210763931941.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-ti-eagle-oc-sff-16gb-gv-n507teagle-oc-16gd-graphics-card-must-be-purchased-with-gigabyte-psu?variant=50210763931941",
+    "model": "dq-50210763931941",
+    "specs": {
+      "length": 304,
+      "GB": 16,
+      "width": 126,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "/products/dq-50210763931941-face.webp",
+    "uv": [
+      0.18382352941176472, 0.38235294117647056, 0.6323529411764706,
+      0.23529411764705882
+    ]
+  },
+  {
+    "id": "dq-50238141825317",
+    "name": "RTX 5070 Ti Eagle OC ICE SFF 16GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 89450,
+    "watts": 300,
+    "image": "/products/dq-50238141825317.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-ti-eeagle-oc-ice-sff-16g-gv-n507teagleoc-ice-graphics-card?variant=50238141825317",
+    "model": "dq-50238141825317",
+    "specs": {
+      "length": 304,
+      "GB": 16,
+      "width": 126,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "White",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50284415910181",
+    "name": "RTX 5070 Gaming OC 12GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 62250,
+    "watts": 250,
+    "image": "/products/dq-50284415910181.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-gaming-oc-12gb-gv-n5070gaming-oc-12gd-graphics-card?variant=50284415910181",
+    "model": "dq-50284415910181",
+    "specs": {
+      "length": 327,
+      "GB": 12,
+      "width": 132,
+      "thickness": 56,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50298124370213",
+    "name": "RTX 5070 Windforce OC SFF 12GB",
+    "brand": "Gigabyte",
+    "category": "GPU",
+    "price": 59180,
+    "watts": 250,
+    "image": "/products/dq-50298124370213.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-windforce-oc-sff-12gb-gv-n5070wf3oc-12gd-graphics-card?variant=50298124370213",
+    "model": "dq-50298124370213",
+    "specs": {
+      "length": 282,
+      "GB": 12,
+      "width": 110,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50212710154533",
+    "name": "TUF Gaming RTX 5080 OC 16GB",
+    "brand": "ASUS",
+    "category": "GPU",
+    "price": 149790,
+    "watts": 360,
+    "image": "/products/dq-50212710154533.webp",
+    "source": "https://dynaquestpc.com/products/asus-tuf-gaming-rtx-5080-16gb-oc-gddr7-tuf-rtx5080-o16g-gaming-graphics-card-must-be-purchased-with-asus-psu?variant=50212710154533",
+    "model": "dq-50212710154533",
+    "specs": {
+      "length": 348,
+      "GB": 16,
+      "width": 146,
+      "thickness": 72,
+      "fans": 3,
+      "minimumPSU": 850,
+      "recommendedPSU": 850
+    },
+    "color": "Black",
+    "texture": "/products/dq-50212710154533-face.webp",
+    "uv": [
+      0.19117647058823528, 0.3897058823529412, 0.6176470588235294,
+      0.22058823529411764
+    ]
+  },
+  {
+    "id": "dq-50212846207269",
+    "name": "Prime RTX 5070 Ti OC 16GB",
+    "brand": "ASUS",
+    "category": "GPU",
+    "price": 96670,
+    "watts": 300,
+    "image": "/products/dq-50212846207269.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-rtx-5070-ti-16gb-oc-gddr7-prime-rtx5070ti-o16g-graphics-card?variant=50212846207269",
+    "model": "dq-50212846207269",
+    "specs": {
+      "length": 304,
+      "GB": 16,
+      "width": 126,
+      "thickness": 50,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [0, 0, 1, 1]
+  },
+  {
+    "id": "dq-50258788974885",
+    "name": "TUF Gaming RTX 5070 OC 12GB",
+    "brand": "ASUS",
+    "category": "GPU",
+    "price": 66570,
+    "watts": 250,
+    "image": "/products/dq-50258788974885.webp",
+    "source": "https://dynaquestpc.com/products/asus-tuf-gaming-rtx-5070-oc-12g-tuf-rtx5070-o12g-gaming-graphics-card?variant=50258788974885",
+    "model": "dq-50258788974885",
+    "specs": {
+      "length": 329,
+      "GB": 12,
+      "width": 140,
+      "thickness": 62.5,
+      "fans": 3,
+      "minimumPSU": 750,
+      "recommendedPSU": 750
+    },
+    "color": "Black",
+    "texture": "/products/dq-50258788974885-face.webp",
+    "uv": [
+      0.19117647058823528, 0.38235294117647056, 0.6176470588235294,
+      0.23529411764705882
+    ]
+  },
+  {
+    "id": "dq-50448066117925",
+    "name": "Dual RTX 5060 Ti OC 16GB",
+    "brand": "ASUS",
+    "category": "GPU",
+    "price": 56750,
+    "watts": 180,
+    "image": "/products/dq-50448066117925.webp",
+    "source": "https://dynaquestpc.com/products/asus-rtx-5060-ti-dual-oc-16gb-dual-rtx5060ti-o16g-graphics-card?variant=50448066117925",
+    "model": "dq-50448066117925",
+    "specs": {
+      "length": 229,
+      "GB": 16,
+      "width": 120,
+      "thickness": 50,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "Black",
+    "texture": "/products/dq-50448066117925-face.webp",
+    "uv": [
+      0.19117647058823528, 0.3529411764705882, 0.6176470588235294,
+      0.29411764705882354
+    ]
+  },
+  {
+    "id": "dq-51071587057957",
+    "name": "Dual RTX 5060 Ti OC 16GB",
+    "brand": "ASUS",
+    "category": "GPU",
+    "price": 57950,
+    "watts": 180,
+    "image": "/products/dq-51071587057957.webp",
+    "source": "https://dynaquestpc.com/products/asus-rtx-5060-ti-dual-oc-white-16gb-dual-rtx5060ti-o16g-white-graphics-card?variant=51071587057957",
+    "model": "dq-51071587057957",
+    "specs": {
+      "length": 229,
+      "GB": 16,
+      "width": 120,
+      "thickness": 50,
+      "fans": 2,
+      "minimumPSU": 550,
+      "recommendedPSU": 550
+    },
+    "color": "White",
+    "texture": "/products/dq-51071587057957-face.webp",
+    "uv": [
+      0.08823529411764708, 0.2867647058823529, 0.8235294117647058,
+      0.4264705882352941
+    ]
+  },
+  {
+    "id": "dq-50461642588453",
+    "name": "ROG Astral RTX 5090 OC 32GB",
+    "brand": "ASUS",
+    "category": "GPU",
+    "price": 539995,
+    "watts": 600,
+    "image": "/products/dq-50461642588453.webp",
+    "source": "https://dynaquestpc.com/products/asus-rog-strix-astral-rtx-5090-oc-32gb-rog-astral-rtx5090-o32g-gaming-graphics-card-must-be-purchase-with-asus-ryuo-iii-360-aio-cooler?variant=50461642588453",
+    "model": "dq-50461642588453",
+    "specs": {
+      "length": 357.6,
+      "GB": 32,
+      "width": 149.3,
+      "thickness": 76,
+      "fans": 4,
+      "minimumPSU": 1000,
+      "recommendedPSU": 1000
+    },
+    "color": "Black",
+    "texture": "/products/dq-50461642588453-face.webp",
+    "uv": [0.16911764705882354, 0.375, 0.6617647058823529, 0.25]
+  }
+]

@@ -1,0 +1,166 @@
+html:has(.comparison[open]) {
+  overflow: hidden;
+}
+.comparison {
+  margin: auto;
+  width: min(94vw, 840px);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #39547d;
+  border-radius: 18px;
+  color: #eef5ff;
+  background: linear-gradient(125deg, #14223f, #0c1325 67%);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.comparison::backdrop {
+  background: #020814cc;
+  backdrop-filter: blur(7px);
+}
+.duo-head,
+.duo-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 24px;
+}
+.duo-head:first-child,
+.duo-foot {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #101b32;
+  border-bottom: 1px solid #304465;
+}
+.duo-head button {
+  padding: 7px;
+}
+.duo-head label,
+.duo-fit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.duo-cards > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 7;
+  row-gap: 6px;
+}
+.duo-cards > div:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1 / span 7;
+}
+.duo-cards img {
+  background: white;
+  border-radius: 12px;
+  object-fit: contain;
+  padding: 8px;
+  width: 100%;
+  height: clamp(120px, 19vh, 200px);
+  margin-bottom: 6px;
+}
+.duo-cards small {
+  color: #94caff;
+  font-size: 12px;
+}
+.duo-cards h4 {
+  font:
+    600 17px "Space Grotesk",
+    sans-serif;
+}
+.duo-price {
+  font:
+    bold 22px "Space Grotesk",
+    sans-serif;
+}
+.duo-saving,
+.duo-fit.green {
+  color: #67ebc6;
+}
+.duo-fit {
+  color: #88ceff;
+  font-weight: 600;
+}
+.duo-fit svg {
+  flex: none;
+}
+.duo-fit.gold,
+.duo-issue {
+  color: #ffd294;
+}
+.duo-fit.red {
+  color: #ff92ad;
+}
+.duo-line {
+  border-top: 1px solid #273858;
+  padding: 8px 0;
+  text-align: center;
+}
+.duo-line span {
+  color: #acbdd8;
+  font-size: 12px;
+}
+.duo-line.changed {
+  background: #20468947;
+  box-shadow: inset 3px 0 #6daeff;
+}
+.duo-line.changed span {
+  color: #93daff;
+}
+.duo-line .duo-grid {
+  padding-block: 3px;
+}
+.duo-foot {
+  top: auto;
+  bottom: 0;
+  text-align: center;
+  border-top: 1px solid #375074;
+}
+.duo-foot span {
+  color: #adbfdd;
+}
+.duo-foot button {
+  width: 100%;
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .comparison {
+    font-size: 12px;
+  }
+  .duo-grid,
+  .duo-head {
+    padding: 10px;
+    gap: 10px;
+  }
+  .duo-head {
+    flex-wrap: wrap;
+  }
+  .duo-head h3 {
+    font-size: 17px;
+  }
+  .duo-cards h4 {
+    font-size: 14px;
+  }
+  .duo-price {
+    font-size: 17px;
+  }
+  .duo-cards small {
+    letter-spacing: 0;
+  }
+  .duo-foot span {
+    display: block;
+  }
+  .duo-fit {
+    align-items: start;
+  }
+}

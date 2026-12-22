@@ -1,0 +1,187 @@
+.workshop {
+  position: relative;
+  isolation: isolate;
+}
+.workshop > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.grip {
+  transform-origin: 692px 760px;
+  animation: fasten 4.8s ease-in-out infinite;
+}
+@keyframes fasten {
+  0%,
+  100% {
+    transform: translate(26px, -5px) rotate(6deg);
+  }
+  19% {
+    transform: translate(17px, 0) rotate(0);
+  }
+  27%,
+  66% {
+    transform: translate(0, 0);
+  }
+  69% {
+    transform: translate(3px, 0);
+  }
+  72%,
+  77% {
+    transform: translate(0, 0);
+  }
+  85% {
+    transform: translate(23px, 0);
+  }
+}
+.driver-light {
+  animation: worklight 4.8s linear infinite;
+}
+@keyframes worklight {
+  0%,
+  21%,
+  79%,
+  100% {
+    opacity: 0;
+  }
+  27%,
+  65%,
+  73% {
+    opacity: 0.9;
+  }
+  69% {
+    opacity: 0.25;
+  }
+}
+.spin-bit {
+  animation: drive 4.8s linear infinite;
+}
+@keyframes drive {
+  0%,
+  27% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30%,
+  63% {
+    opacity: 0.42;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translateY(96px);
+  }
+}
+.fan-glow {
+  animation: fan-light 4.8s ease-in-out infinite;
+}
+@keyframes fan-light {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  88% {
+    opacity: 0.42;
+  }
+}
+
+/* Grade the moving layers together, keeping the face and uniform readable. */
+.workshop {
+  mask-image:
+    linear-gradient(to top, transparent 0%, #0009 6%, black 14%),
+    linear-gradient(to right, transparent, #000 5%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+.workshop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 64% 42%, #705ffc14, transparent 35%),
+    linear-gradient(128deg, #0c5dff36, #26196a22 54%, #411e916e 90%);
+  mix-blend-mode: screen;
+  mask: url("/yory-workshop.webp") center/100% 100% no-repeat;
+}
+.art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 28% 55%, #1466f348, transparent 54%),
+    radial-gradient(ellipse at 75% 50%, #7135e749, transparent 57%);
+}
+.blink {
+  opacity: 0;
+  animation: blink 13s linear infinite;
+}
+.blink path {filter:blur(.85px);stroke-width:3.6}
+.lid-near {
+ stroke-dasharray:0 110 128 200;
+  animation: near-lid 13s ease-in-out infinite;
+}
+.lid-far {
+ stroke-dasharray:0 84 96 200;
+  animation: far-lid 13s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,
+  15%,
+  17.1%,
+  43%,
+  45.1%,
+  77%,
+  79.1%,
+  100% {
+    opacity: 0;
+  }
+  15.2%,
+  16.8%,
+  43.2%,
+  44.8%,
+  77.2%,
+  78.8% {
+    opacity: 1;
+  }
+}
+@keyframes near-lid {
+  0%,
+  15%,
+  17.1%,
+  43%,
+  45.1%,
+  77%,
+  79.1%,
+  100% {
+    d: path("M873 441 C886 422 942 440 981 442 C952 448 887 423 873 441");
+  }
+  15.65%,
+  15.92%,
+  43.65%,
+  43.92%,
+  77.65%,
+  77.92% {
+    d: path("M873 441 C886 412 942 433 981 442 C952 472 900 477 873 441");
+  }
+}
+@keyframes far-lid {
+  0%,
+  15%,
+  17.1%,
+  43%,
+  45.1%,
+  77%,
+  79.1%,
+  100% {
+    d: path("M731 396 C751 402 790 405 804 436 C787 410 750 407 731 396");
+  }
+  15.65%,
+  15.92%,
+  43.65%,
+  43.92%,
+  77.65%,
+  77.92% {
+    d: path("M731 396 C751 392 790 399 804 436 C776 449 738 437 731 396");
+  }
+}

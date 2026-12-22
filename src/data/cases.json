@@ -1,0 +1,182 @@
+[
+  {
+    "id": "dq-40097135460437",
+    "name": "MPG Velox 100R",
+    "brand": "MSI",
+    "category": "PC Case",
+    "price": 5995,
+    "watts": 0,
+    "image": "/products/dq-40097135460437.webp",
+    "source": "https://dynaquestpc.com/products/msi-mpg-velox-100r-pc-case-mid-tower-hinged-tempered-glass-window-ventilated-tempered-glass-front-panel-black-4-120mm-argb-fan?variant=40097135460437",
+    "model": "dq-40097135460437",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 380,
+      "coolerMM": 175,
+      "topRadiators": [240, 360]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-46518113960229",
+    "name": "MPG Velox 100R",
+    "brand": "MSI",
+    "category": "PC Case",
+    "price": 5995,
+    "watts": 0,
+    "image": "/products/dq-46518113960229.webp",
+    "source": "https://dynaquestpc.com/products/msi-mpg-velox-100r-airflow-white-pc-case-mid-tower-hinged-tempered-glass-window-ventilated-tempered-glass-front-panel-4-120mm-argb-fan?variant=46518113960229",
+    "model": "dq-46518113960229",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 380,
+      "coolerMM": 175,
+      "topRadiators": [240, 360]
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-44252080177445",
+    "name": "Sky Two",
+    "brand": "Montech",
+    "category": "PC Case",
+    "price": 4995,
+    "watts": 0,
+    "image": "/products/dq-44252080177445.webp",
+    "source": "https://dynaquestpc.com/products/montech-sky-two-morocco-blue-atxcase-4x120mm-pwm-fans?variant=44252080177445",
+    "model": "dq-44252080177445",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 400,
+      "coolerMM": 168,
+      "topRadiators": [240, 360]
+    },
+    "color": "Morocco Blue"
+  },
+  {
+    "id": "dq-47022504509733",
+    "name": "MPG Gungnir 300R",
+    "brand": "MSI",
+    "category": "PC Case",
+    "price": 7450,
+    "watts": 0,
+    "image": "/products/dq-47022504509733.webp",
+    "source": "https://dynaquestpc.com/products/msi-mpg-gungnir-300r-white-black-airflow-tg-atx-4-120mm-argb-pc-case?variant=47022504509733",
+    "model": "dq-47022504509733",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 360,
+      "coolerMM": 175,
+      "topRadiators": [240, 360]
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-47715549151525",
+    "name": "MAG Forge 120A Airflow",
+    "brand": "MSI",
+    "category": "PC Case",
+    "price": 2820,
+    "watts": 0,
+    "image": "/products/dq-47715549151525.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-forge-120a-airflow-atx-tg-case-with-6x120mm-rainbow-fan?variant=47715549151525",
+    "model": "dq-47715549151525",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 330,
+      "coolerMM": 160,
+      "topRadiators": [240]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-48256143229221",
+    "name": "6500D Airflow",
+    "brand": "Corsair",
+    "category": "PC Case",
+    "price": 9840,
+    "watts": 0,
+    "image": "/products/dq-48256143229221.webp",
+    "source": "https://dynaquestpc.com/products/corsair-6500d-airflow-white-dual-chamber-case-cc-9011260-ww?variant=48256143229221",
+    "model": "dq-48256143229221",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 400,
+      "coolerMM": 190,
+      "topRadiators": [240, 360]
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-49564160721189",
+    "name": "6500D Airflow",
+    "brand": "Corsair",
+    "category": "PC Case",
+    "price": 9840,
+    "watts": 0,
+    "image": "/products/dq-49564160721189.webp",
+    "source": "https://dynaquestpc.com/products/corsair-6500d-airflow-black-dual-chamber-case-cc-9011259-ww?variant=49564160721189",
+    "model": "dq-49564160721189",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 400,
+      "coolerMM": 190,
+      "topRadiators": [240, 360]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-52299054580005",
+    "name": "3200D RS",
+    "brand": "Corsair",
+    "category": "PC Case",
+    "price": 5590,
+    "watts": 0,
+    "image": "/products/dq-52299054580005.webp",
+    "source": "https://dynaquestpc.com/products/corsair-3200d-rs-tg-atx-mid-tower-pc-case-w-3x-non-argb-fans-black-cc-9011334-ww-white-cc-9011335-ww?variant=52299054580005",
+    "model": "dq-52299054580005",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 375,
+      "coolerMM": 165,
+      "topRadiators": [240, 360]
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-52310169452837",
+    "name": "3200D RS ARGB",
+    "brand": "Corsair",
+    "category": "PC Case",
+    "price": 5940,
+    "watts": 0,
+    "image": "/products/dq-52310169452837.webp",
+    "source": "https://dynaquestpc.com/products/corsair-3200d-rs-argb-tg-atx-mid-tower-pc-case-w-3x-rs120-r-argb-fans-black-cc-9011344-ww-white-cc-9011345-ww?variant=52310169452837",
+    "model": "dq-52310169452837",
+    "specs": {
+      "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "gpuMM": 375,
+      "coolerMM": 165,
+      "topRadiators": [240, 360]
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54650406600997",
+    "name": "Lancool 205M Mesh",
+    "brand": "Lian Li",
+    "category": "PC Case",
+    "price": 3390,
+    "watts": 0,
+    "image": "/products/dq-54650406600997.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-lancool-205m-black-mesh-matx-case-2x120mm?variant=54650406600997",
+    "model": "dq-54650406600997",
+    "specs": {
+      "formats": ["Micro-ATX", "Mini-ITX"],
+      "gpuMM": 350,
+      "coolerMM": 160,
+      "topRadiators": [240]
+    },
+    "color": "Black"
+  }
+]

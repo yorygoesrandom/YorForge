@@ -1,0 +1,716 @@
+[
+  {
+    "id": "dq-50228630356261",
+    "name": "Ryzen 7 9700X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 15570,
+    "watts": 88,
+    "image": "/products/dq-50228630356261.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-9700x-am5-processor-3-80-5-50ghz-8-core-16-threads-tray-type?variant=50228630356261",
+    "model": "dq-50228630356261",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-52671952421157",
+    "name": "Core i5-12400F",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 8095,
+    "watts": 117,
+    "image": "/products/dq-52671952421157.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i5-12400f-processor-18m-cache-up-to-4-40ghz-tray?variant=52671952421157",
+    "model": "dq-52671952421157",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 12th Gen",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50308097409317",
+    "name": "Ryzen 5 7600",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 11095,
+    "watts": 88,
+    "image": "/products/dq-50308097409317.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-7600-am5-processor-3-80-5-10ghz-6-core-12-threads-tray?variant=50308097409317",
+    "model": "dq-50308097409317",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-47708281078053",
+    "name": "Ryzen 7 7700",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 18150,
+    "watts": 88,
+    "image": "/products/dq-47708281078053.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-7700-am5-processor-3-80-5-30ghz-8-core-16-threads-boxed?variant=47708281078053",
+    "model": "dq-47708281078053",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50400078332197",
+    "name": "Ryzen 7 9800X3D",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 27480,
+    "watts": 162,
+    "image": "/products/dq-50400078332197.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-9800x3d-am5-processor-8-core-16-threads-tray?variant=50400078332197",
+    "model": "dq-50400078332197",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50666299392293",
+    "name": "Ryzen 5 9600X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 12265,
+    "watts": 88,
+    "image": "/products/dq-50666299392293.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-9600x-am5-processor-3-90-5-40ghz-6-core-12-threads-tray?variant=50666299392293",
+    "model": "dq-50666299392293",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51346371445029",
+    "name": "Ryzen 9 9950X3D",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 42490,
+    "watts": 230,
+    "image": "/products/dq-51346371445029.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-9-9950x3d-16c-32t-144mb-170w-am5-processor-tray?variant=51346371445029",
+    "model": "dq-51346371445029",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 16
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51773310206245",
+    "name": "Ryzen 9 9950X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 30495,
+    "watts": 230,
+    "image": "/products/dq-51773310206245.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-9-9950x-16-cores-32-threads-80mb-cache-desktop-processor-tray?variant=51773310206245",
+    "model": "dq-51773310206245",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 16
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51095771250981",
+    "name": "Ryzen 9 9900X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 23540,
+    "watts": 162,
+    "image": "/products/dq-51095771250981.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-9-9900x-am5-processor-upto-5-60ghz-12-core-24-threads-tray?variant=51095771250981",
+    "model": "dq-51095771250981",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 12
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51397915443493",
+    "name": "Ryzen 9 9900X3D",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 35615,
+    "watts": 162,
+    "image": "/products/dq-51397915443493.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-9-9900x3d-4-40ghz-5-50ghz-12core-24threads-processor-tray?variant=51397915443493",
+    "model": "dq-51397915443493",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 12
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-49875208405285",
+    "name": "Ryzen 7 7800X3D",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 18875,
+    "watts": 162,
+    "image": "/products/dq-49875208405285.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-7800x3d-4-2-5-0ghz-8-core-16threads-processor-tray?variant=49875208405285",
+    "model": "dq-49875208405285",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-40352323731541",
+    "name": "Ryzen 9 7900X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 21320,
+    "watts": 230,
+    "image": "/products/dq-40352323731541.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-9-7900x-am5-processor-4-70-5-60ghz-12-core-24-threads?variant=40352323731541",
+    "model": "dq-40352323731541",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 12
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-40352325599317",
+    "name": "Ryzen 5 7600X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 11685,
+    "watts": 142,
+    "image": "/products/dq-40352325599317.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-7600x-am5-processor-4-70-5-30ghz-6-core-12-threads?variant=40352325599317",
+    "model": "dq-40352325599317",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50979969859877",
+    "name": "Ryzen 7 7700X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 13270,
+    "watts": 142,
+    "image": "/products/dq-50979969859877.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-7700x-am5-processor-4-50-5-40ghz-8-core-16-threads-tray?variant=50979969859877",
+    "model": "dq-50979969859877",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50667127210277",
+    "name": "Ryzen 5 7500F",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 7790,
+    "watts": 88,
+    "image": "/products/dq-50667127210277.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-7500f-3-70-5-0ghz-6-core-12threads-processor-tray-1?variant=50667127210277",
+    "model": "dq-50667127210277",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51776468517157",
+    "name": "Ryzen 7 8700G",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 16985,
+    "watts": 88,
+    "image": "/products/dq-51776468517157.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-8700g-4-20-5-10ghz-8-core-16-threads-w-cooler-processor-tray?variant=51776468517157",
+    "model": "dq-51776468517157",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 8000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-47874700247333",
+    "name": "Ryzen 5 8500G",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 9150,
+    "watts": 88,
+    "image": "/products/dq-47874700247333.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-8500g-3-50ghz-up-to-5-0ghz-processor-boxed?variant=47874700247333",
+    "model": "dq-47874700247333",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 8000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50117434278181",
+    "name": "Ryzen 7 8700F",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 9085,
+    "watts": 88,
+    "image": "/products/dq-50117434278181.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-8700f-am5-processor-8-core-16-threads-mpk?variant=50117434278181",
+    "model": "dq-50117434278181",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 8000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-53906382225701",
+    "name": "Ryzen 5 9500F",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 12940,
+    "watts": 88,
+    "image": "/products/dq-53906382225701.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-9500f-6-core-12-threads-am5-desktop-processor-with-fan-tray?variant=53906382225701",
+    "model": "dq-53906382225701",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-39899855519829",
+    "name": "Ryzen 5 5600X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 7590,
+    "watts": 88,
+    "image": "/products/dq-39899855519829.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-5600x-4-60ghz-6-core-processor-tray-type-must-be-bought-with-compatible-motherboard?variant=39899855519829",
+    "model": "dq-39899855519829",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-46692516167973",
+    "name": "Ryzen 7 5700G",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 12290,
+    "watts": 88,
+    "image": "/products/dq-46692516167973.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-5700g-3-8-4-6ghz-8-core-processor-tray-type-with-heatsink-fan?variant=46692516167973",
+    "model": "dq-46692516167973",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-47874174714149",
+    "name": "Ryzen 5 5600GT",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 11285,
+    "watts": 88,
+    "image": "/products/dq-47874174714149.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-5600gt-3-60-4-60ghz-6-core-processor-boxed?variant=47874174714149",
+    "model": "dq-47874174714149",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-47874744025381",
+    "name": "Ryzen 5 5500GT",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 10830,
+    "watts": 88,
+    "image": "/products/dq-47874744025381.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-5500gt-3-60-4-40ghz-6-core-12-thread-processor-boxed?variant=47874744025381",
+    "model": "dq-47874744025381",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50304585728293",
+    "name": "Ryzen 5 5500",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 5995,
+    "watts": 88,
+    "image": "/products/dq-50304585728293.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-5500-processor-4-60ghz-6-core-12-threads-tray?variant=50304585728293",
+    "model": "dq-50304585728293",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50308454285605",
+    "name": "Ryzen 5 5600",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 7520,
+    "watts": 88,
+    "image": "/products/dq-50308454285605.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-5600-processor-4-40ghz-6-core-tray?variant=50308454285605",
+    "model": "dq-50308454285605",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50362980270373",
+    "name": "Ryzen 7 5700X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 9620,
+    "watts": 88,
+    "image": "/products/dq-50362980270373.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-5700x-3-4-4-6ghz-8-core-am4-processor-tray?variant=50362980270373",
+    "model": "dq-50362980270373",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-52326108234021",
+    "name": "Ryzen 7 5800XT",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 13995,
+    "watts": 142,
+    "image": "/products/dq-52326108234021.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-7-5800xt-8-core-4-80ghz-processor-tray?variant=52326108234021",
+    "model": "dq-52326108234021",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 8
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-49962337239333",
+    "name": "Core Ultra 7 265KF",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 21950,
+    "watts": 250,
+    "image": "/products/dq-49962337239333.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-7-265kf-8p-12e-3-30-5-50ghz-36-33mb-cache-processor?variant=49962337239333",
+    "model": "dq-49962337239333",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 20
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-49971564708133",
+    "name": "Core Ultra 9 285K",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 41125,
+    "watts": 250,
+    "image": "/products/dq-49971564708133.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-9-285k-8p-16e-3-20-5-70ghz-40-36mb-cache-processor?variant=49971564708133",
+    "model": "dq-49971564708133",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 24
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50238096146725",
+    "name": "Core Ultra 5 245K",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 14595,
+    "watts": 159,
+    "image": "/products/dq-50238096146725.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-5-245k-processor-24m-cache-up-to-5-20-ghz?variant=50238096146725",
+    "model": "dq-50238096146725",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 14
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50238167941413",
+    "name": "Core Ultra 5 245KF",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 14850,
+    "watts": 159,
+    "image": "/products/dq-50238167941413.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-5-245kf-processor-24m-cache-up-to-5-20-ghz?variant=50238167941413",
+    "model": "dq-50238167941413",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 14
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50238260871461",
+    "name": "Core Ultra 9 285",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 38360,
+    "watts": 250,
+    "image": "/products/dq-50238260871461.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-9-285-processor-36m-cache-up-to-5-60-ghz?variant=50238260871461",
+    "model": "dq-50238260871461",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 24
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50489396396325",
+    "name": "Core Ultra 5 225",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 11495,
+    "watts": 121,
+    "image": "/products/dq-50489396396325.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-5-225-processor-22-20mb-cache-2-70-3-30ghz?variant=50489396396325",
+    "model": "dq-50489396396325",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 10
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50489401311525",
+    "name": "Core Ultra 5 225F",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 11185,
+    "watts": 121,
+    "image": "/products/dq-50489401311525.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-5-225f-processor-22-20mb-cache-2-70-3-30ghz?variant=50489401311525",
+    "model": "dq-50489401311525",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 10
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50489407078693",
+    "name": "Core Ultra 7 265",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 22475,
+    "watts": 250,
+    "image": "/products/dq-50489407078693.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-7-265-processor-36-30mb-cache-1-80-2-40ghz?variant=50489407078693",
+    "model": "dq-50489407078693",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 20
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50489415303461",
+    "name": "Core Ultra 7 265F",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 21250,
+    "watts": 250,
+    "image": "/products/dq-50489415303461.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-ultra-7-265f-processor-30m-cache-2-40ghz?variant=50489415303461",
+    "model": "dq-50489415303461",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 20
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50528540262693",
+    "name": "Core i5-14400",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 13650,
+    "watts": 154,
+    "image": "/products/dq-50528540262693.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i5-14400-20m-cache-up-to-4-70ghz-lga-1700-processor-tray?variant=50528540262693",
+    "model": "dq-50528540262693",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 10
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-50569294414117",
+    "name": "Core i5-12400",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 12970,
+    "watts": 117,
+    "image": "/products/dq-50569294414117.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i5-12400-2-50-4-40-ghz-6-core-lga1700-processor-tray?variant=50569294414117",
+    "model": "dq-50569294414117",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 12th Gen",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51044076323109",
+    "name": "Core i7-14700",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 22935,
+    "watts": 219,
+    "image": "/products/dq-51044076323109.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i7-14700-33m-cache-lga-1700-processor-tray?variant=51044076323109",
+    "model": "dq-51044076323109",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 20
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51045641584933",
+    "name": "Core i3-14100",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 8195,
+    "watts": 110,
+    "image": "/products/dq-51045641584933.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i3-14100-4-core-12mb-up-to-4-70ghz-lga-1700-processor-tray?variant=51045641584933",
+    "model": "dq-51045641584933",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 4
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-51450530332965",
+    "name": "Core i5-13400",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 15140,
+    "watts": 154,
+    "image": "/products/dq-51450530332965.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i5-13400-up-to-4-60ghz-10-core-lga-1700-processor-tray?variant=51450530332965",
+    "model": "dq-51450530332965",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 13th Gen",
+      "cores": 10
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-52257279770917",
+    "name": "Core i7-14700F",
+    "brand": "Intel",
+    "category": "CPU",
+    "price": 20965,
+    "watts": 219,
+    "image": "/products/dq-52257279770917.webp",
+    "source": "https://dynaquestpc.com/products/intel-core-i7-14700f-33m-cache-up-to-5-40ghz-lga-1700-processor-tray?variant=52257279770917",
+    "model": "dq-52257279770917",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 20
+    },
+    "color": "Silver"
+  }
+]

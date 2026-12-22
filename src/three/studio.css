@@ -1,0 +1,369 @@
+.studio-page {
+  width: min(94%, 1600px);
+  padding-top: 14px;
+}
+.studio-page > div:first-child {
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+.studio-page h2 {
+  margin: 6px auto 6px 0;
+  font-size: clamp(24px, 2.7vw, 38px);
+}
+.studio-page .demo-spec {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #afc5ef;
+}
+.studio {
+  --scene: clamp(550px, calc(100dvh - 248px), 950px);
+  grid-template-columns: minmax(0, 1fr) 346px;
+  gap: 18px;
+  align-items: start;
+}
+.studio > section {
+  min-width: 0;
+}
+.studio .stage {
+  height: var(--scene);
+  isolation: isolate;
+  border: 1px solid #334466;
+  border-radius: 22px;
+  background: radial-gradient(
+    ellipse at 54% 40%,
+    #263b71 0%,
+    #151f42 42%,
+    #090f21 78%
+  );
+  container-type: inline-size;
+}
+.studio .viewbar,
+.studio .camera-dock {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+.viewbar {
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.presets,
+.camera-dock,
+.stage-actions {
+  display: flex;
+  gap: 4px;
+  border: 1px solid #95b6ff35;
+  background: #080e21df;
+  box-shadow: 0 6px 24px #04071955;
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  padding: 5px;
+  pointer-events: auto;
+}
+.studio .camera-dock {
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.stage button {
+  gap: 7px;
+  padding: 9px 12px;
+  font-size: 13px;
+  background: transparent;
+  border-color: transparent;
+  color: #ccdaf7;
+}
+.stage button:is([aria-pressed="true"], :hover:not(:disabled)) {
+  background: #244385;
+  color: white;
+  border-color: #568bfa85;
+}
+.stage button:focus-visible {
+  outline-offset: 0;
+}
+.stage button svg {
+  width: 17px;
+  height: 17px;
+}
+.studio > section > p {
+  text-align: center;
+  font-size: 13px;
+  margin: 12px 0;
+  color: #a9b9d6;
+}
+.studio.closed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.closed > .console {
+  display: none;
+}
+.console {
+  position: sticky;
+  top: calc(var(--header-height) + 12px);
+  max-height: calc(var(--scene) + 40px);
+  overflow: auto;
+  padding: 19px;
+  background: linear-gradient(160deg, #141e36, #0b1020);
+  border: 1px solid #2c3b5b;
+  scrollbar-width: thin;
+  scrollbar-color: #456097 transparent;
+}
+.console small {
+  font-size: 11px;
+  color: #94bfff;
+  letter-spacing: 0.1em;
+}
+.console p {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+.console .inspection > label {
+  margin: 0;
+}
+.console select {
+  background: #0a1124;
+  color: #eaf2ff;
+  border: 1px solid #354669;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.console .preview-picker,
+.console .zone-title {
+  border-top: 1px solid #ffffff18;
+  padding-top: 15px;
+  margin: 5px 0 14px;
+}
+.console .zone-title {
+  margin-top: 15px;
+}
+.console .preview-picker > div:first-of-type button {
+  flex: 1;
+  font-size: 12px;
+  padding: 8px 4px !important;
+}
+.console .tools button {
+  padding: 10px;
+}
+.console .tools button[title] {
+  width: 32px;
+  height: 32px;
+}
+.console button[aria-pressed="true"]:not([title]) {
+  border-color: #638aff;
+  background: #1c3772;
+}
+.console .commit:disabled {
+  opacity: 1;
+  filter: saturate(0.45);
+}
+.console .commit {
+  position: sticky;
+  bottom: 0;
+  box-shadow:
+    0 12px 0 12px #0c1222,
+    0 -8px 22px #090e20;
+}
+.console .guide-start {
+  background: linear-gradient(110deg, #282256, #142c59);
+  border-color: #5555aa;
+}
+.console .inspection strong {
+  font: 600 14px "Inter Variable";
+  letter-spacing: 0;
+}
+.console .inspection h3 {
+  font: 700 18px "Space Grotesk Variable";
+}
+.studio.immersive,
+.studio:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #050916;
+  width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  padding: 12px;
+  --scene: calc(100dvh - 24px);
+}
+body:has(.immersive) {
+  overflow: hidden;
+}
+.immersive .console {
+  top: 12px;
+  max-height: var(--scene);
+}
+.immersive > section > p,
+.immersive > section > article {
+  display: none;
+}
+@container (max-width:580px) {
+  .stage .camera-dock span {
+    display: none;
+  }
+  .stage .viewbar {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+  }
+  .stage button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .stage .presets,
+  .stage .stage-actions {
+    padding: 3px;
+    gap: 0;
+  }
+}
+@container (max-width:380px) {
+  .stage .viewbar button {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+  .stage button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 960px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+    --scene: clamp(390px, 61dvh, 680px);
+  }
+  .studio .console {
+    position: static;
+    max-height: none;
+  }
+  .studio-page > div:first-child {
+    gap: 6px;
+    justify-content: start;
+  }
+  .studio-page h2 {
+    width: 100%;
+  }
+  .studio-page > div:first-child button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .studio.immersive:not(.closed) {
+    --scene: 58dvh;
+    grid-template-rows: var(--scene) minmax(0, 1fr);
+  }
+  .studio.immersive .console {
+    height: 100%;
+    overflow: auto;
+  }
+  .studio .console .commit {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+.grab-part,
+.seat-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  padding: 7px 10px;
+  border-radius: 18px;
+  font:
+    700 13px "Space Grotesk",
+    sans-serif;
+  box-shadow:
+    0 0 0 5px #6aa4ff33,
+    0 4px 14px #04091b88;
+  background: #174ea7;
+  color: white;
+  border: 1px solid #93dfff;
+}
+.seat-part {
+  background: #052f32d9;
+  border: 2px dashed #59f1cc;
+  color: #b4ffe4;
+  box-shadow: 0 0 0 8px #56ffcb26;
+}
+.seat-part[data-state="far"] {
+  background: #431927;
+  border-color: #ff8397;
+  color: white;
+  box-shadow: 0 0 0 8px #ff687126;
+}
+.seat-part[data-state="near"] {
+  background: #006448;
+  border: 2px solid #72ffcf;
+  box-shadow: 0 0 24px #42ffbb;
+}
+.stage .mount-action {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 4;
+  background: #1557bc;
+  border: 1px solid #8adfff;
+  white-space: nowrap;
+  box-shadow: 0 0 24px #0e2147;
+}
+.stage canvas {
+  touch-action: none;
+}
+
+.render-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.console .render-choice input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin: 0;
+  accent-color: #548fff;
+}
+.console .render-choice small {
+  display: block;
+  color: #b4c6e7;
+  margin-top: 3px;
+  letter-spacing: 0;
+  font:
+    400 12px/1.35 Inter,
+    sans-serif;
+  text-transform: none;
+}
+@media (pointer: coarse) {
+  .console button,
+  .vault button,
+  .guide-foot button,
+  .picker .pick-action button {
+    min-height: 44px;
+  }
+  .stage .camera-dock button {
+    min-width: 38px;
+    min-height: 40px;
+  }
+  .stage .grab-part,
+  .stage .seat-part {
+    padding: 11px 13px;
+  }
+  .stage .viewbar button {
+    min-height: 38px;
+  }
+  .console select,
+  .picker input[type="search"],
+  .vault input[type="text"] {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "dq-52940829425957",
+    "name": "FROZN A510 Turbo",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "price": 1780,
+    "watts": 5,
+    "image": "/products/dq-52940829425957.webp",
+    "source": "https://dynaquestpc.com/products/id-cooling-frozn-a510-turbo-black-single-tower-cpu-air-cooler?variant=52940829425957",
+    "model": "dq-52940829425957",
+    "specs": {
+      "type": "Air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height": 151,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54769693720869",
+    "name": "FROZN A410 TD ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "price": 1780,
+    "watts": 10,
+    "image": "/products/dq-54769693720869.webp",
+    "source": "https://dynaquestpc.com/products/id-cooling-frozn-a410-td-argb-2x120mm-pwm-cpu-cooler?variant=54769693720869",
+    "model": "dq-54769693720869",
+    "specs": {
+      "type": "Air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height": 152,
+      "fans": 2,
+      "size": "120 mm"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51465160065317",
+    "name": "SE-214 XT V2",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "price": 1195,
+    "watts": 5,
+    "image": "/products/dq-51465160065317.webp",
+    "source": "https://dynaquestpc.com/products/id-cooling-se-214-xt-v2-black-air-cooler?variant=51465160065317",
+    "model": "dq-51465160065317",
+    "specs": {
+      "type": "Air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height": 152,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54094874181925",
+    "name": "SE-214 XT V2 ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "price": 1190,
+    "watts": 5,
+    "image": "/products/dq-54094874181925.webp",
+    "source": "https://dynaquestpc.com/products/id-cooling-se-214-xt-argb-black-air-cooler?variant=54094874181925",
+    "model": "dq-54094874181925",
+    "specs": {
+      "type": "Air",
+      "sockets": ["LGA1700", "LGA1851", "AM4", "AM5"],
+      "height": 152,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54094874214693",
+    "name": "SE-214 XT V2 ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "price": 1260,
+    "watts": 5,
+    "image": "/products/dq-54094874214693.webp",
+    "source": "https://dynaquestpc.com/products/id-cooling-se-214-xt-argb-black-air-cooler?variant=54094874214693",
+    "model": "dq-54094874214693",
+    "specs": {
+      "type": "Air",
+      "sockets": ["LGA1700", "LGA1851", "AM4", "AM5"],
+      "height": 152,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54074133217573",
+    "name": "Assassin X 120-G Intel",
+    "brand": "Thermalright",
+    "category": "CPU Cooler",
+    "price": 940,
+    "watts": 5,
+    "image": "/products/dq-54074133217573.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-assassin-x-120-g-black-lga1700-cpu-air-cooler?variant=54074133217573",
+    "model": "dq-54074133217573",
+    "specs": {
+      "type": "Air",
+      "sockets": ["LGA1700", "LGA1851"],
+      "height": 151,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54077032628517",
+    "name": "Assassin X 120-G ARGB Intel",
+    "brand": "Thermalright",
+    "category": "CPU Cooler",
+    "price": 990,
+    "watts": 5,
+    "image": "/products/dq-54077032628517.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-assassin-x-120-g-black-argb-lga1700-cpu-air-cooler?variant=54077032628517",
+    "model": "dq-54077032628517",
+    "specs": {
+      "type": "Air",
+      "sockets": ["LGA1700", "LGA1851"],
+      "height": 151,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54092244386085",
+    "name": "Assassin X 120-G Intel",
+    "brand": "Thermalright",
+    "category": "CPU Cooler",
+    "price": 990,
+    "watts": 5,
+    "image": "/products/dq-54092244386085.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-assassin-x-120-g-white-lga1700-cpu-air-cooler?variant=54092244386085",
+    "model": "dq-54092244386085",
+    "specs": {
+      "type": "Air",
+      "sockets": ["LGA1700", "LGA1851"],
+      "height": 151,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54093101400357",
+    "name": "Assassin X 120-G ARGB Intel",
+    "brand": "Thermalright",
+    "category": "CPU Cooler",
+    "price": 1040,
+    "watts": 5,
+    "image": "/products/dq-54093101400357.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-assassin-x-120-g-white-argb-lga1700-cpu-air-cooler?variant=54093101400357",
+    "model": "dq-54093101400357",
+    "specs": {
+      "type": "Air",
+      "sockets": ["LGA1700", "LGA1851"],
+      "height": 151,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54093341458725",
+    "name": "Assassin X 120-G ARGB AMD",
+    "brand": "Thermalright",
+    "category": "CPU Cooler",
+    "price": 1040,
+    "watts": 5,
+    "image": "/products/dq-54093341458725.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-assassin-x-120-g-white-argb-am4-am5-cpu-air-cooler?variant=54093341458725",
+    "model": "dq-54093341458725",
+    "specs": {
+      "type": "Air",
+      "sockets": ["AM4", "AM5"],
+      "height": 151,
+      "fans": 1,
+      "size": "120 mm"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-49745814225189",
+    "model": "dq-49745814225189",
+    "name": "FX240 INF ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-49745814225189.webp",
+    "price": 2820,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx240-inf-argb-240mm-water-cooler?variant=49745814225189",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-49745814257957",
+    "model": "dq-49745814257957",
+    "name": "FX240 INF ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "White",
+    "image": "/products/dq-49745814257957.webp",
+    "price": 2590,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx240-inf-argb-240mm-water-cooler?variant=49745814257957",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-49745693212965",
+    "model": "dq-49745693212965",
+    "name": "FX360 INF ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-49745693212965.webp",
+    "price": 3580,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx360-inf-argb-360mm-water-cooler?variant=49745693212965",
+    "watts": 25,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 360,
+      "fans": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-49745693245733",
+    "model": "dq-49745693245733",
+    "name": "FX360 INF ARGB (no box)",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "White",
+    "image": "/products/dq-49745693245733.webp",
+    "price": 3295,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx360-inf-argb-360mm-water-cooler?variant=49745693245733",
+    "watts": 25,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 360,
+      "fans": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-51450377208101",
+    "model": "dq-51450377208101",
+    "name": "FX240 LCD ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-51450377208101.webp",
+    "price": 3750,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx240-lcd-argb-black-240mm-water-cooler?variant=51450377208101",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-51768142168357",
+    "model": "dq-51768142168357",
+    "name": "FX240 LCD ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "White",
+    "image": "/products/dq-51768142168357.webp",
+    "price": 3870,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx240-lcd-argb-white-240mm-water-cooler?variant=51768142168357",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-51450378649893",
+    "model": "dq-51450378649893",
+    "name": "FX360 LCD ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-51450378649893.webp",
+    "price": 4250,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx360-lcd-argb-black-360mm-water-cooler?variant=51450378649893",
+    "watts": 25,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 360,
+      "fans": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-51970692022565",
+    "model": "dq-51970692022565",
+    "name": "FX360 LCD ARGB",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "White",
+    "image": "/products/dq-51970692022565.webp",
+    "price": 4485,
+    "source": "https://dynaquestpc.com/products/id-cooling-fx360-lcd-argb-white-360mm-water-cooler?variant=51970692022565",
+    "watts": 25,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 360,
+      "fans": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-51050281664805",
+    "model": "dq-51050281664805",
+    "name": "Nautilus 240 RS LCD",
+    "brand": "Corsair",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-51050281664805.webp",
+    "price": 7995,
+    "source": "https://dynaquestpc.com/products/corsair-nautilus-240-rs-lcd-240mm-liquid-cpu-cooler-black-cw-9061031-ww-white-cw-9061032-ww?variant=51050281664805",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "None"
+    }
+  },
+  {
+    "id": "dq-51050281697573",
+    "model": "dq-51050281697573",
+    "name": "Nautilus 240 RS LCD",
+    "brand": "Corsair",
+    "category": "CPU Cooler",
+    "color": "White",
+    "image": "/products/dq-51050281697573.webp",
+    "price": 7995,
+    "source": "https://dynaquestpc.com/products/corsair-nautilus-240-rs-lcd-240mm-liquid-cpu-cooler-black-cw-9061031-ww-white-cw-9061032-ww?variant=51050281697573",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "None"
+    }
+  },
+  {
+    "id": "dq-50317515489573",
+    "model": "dq-50317515489573",
+    "name": "MAG CoreLiquid A13 240",
+    "brand": "MSI",
+    "category": "CPU Cooler",
+    "color": "White",
+    "image": "/products/dq-50317515489573.webp",
+    "price": 3695,
+    "source": "https://dynaquestpc.com/products/msi-mag-coreliquid-a13-240-white-liquid-cooler?variant=50317515489573",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
+  },
+  {
+    "id": "dq-49385875374373",
+    "model": "dq-49385875374373",
+    "name": "FX240 PRO",
+    "brand": "ID-Cooling",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-49385875374373.webp",
+    "price": 2890,
+    "source": "https://dynaquestpc.com/products/id-cooling-frostflow-fx240-pro-black-240mm-liquid-cooler?variant=49385875374373",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": ["LGA1851", "LGA1700", "AM4", "AM5"],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "None"
+    }
+  }
+]

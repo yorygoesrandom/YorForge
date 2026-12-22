@@ -1,0 +1,495 @@
+[
+  {
+    "id": "dq-51482275709221",
+    "name": "TL-Q12 ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 400,
+    "watts": 5,
+    "image": "/products/dq-51482275709221.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-q12-120mm-argb-fan-black-white?variant=51482275709221",
+    "model": "dq-51482275709221",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51482275741989",
+    "name": "TL-Q12 ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 400,
+    "watts": 5,
+    "image": "/products/dq-51482275741989.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-q12-120mm-argb-fan-black-white?variant=51482275741989",
+    "model": "dq-51482275741989",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50977578484005",
+    "name": "Prime MR120 ARGB ×1",
+    "brand": "ASUS",
+    "category": "Case Fans",
+    "price": 740,
+    "watts": 5,
+    "image": "/products/dq-50977578484005.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-mr120-argb-black-fan-single-pack?variant=50977578484005",
+    "model": "dq-50977578484005",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50977578516773",
+    "name": "Prime MR120 ARGB ×1",
+    "brand": "ASUS",
+    "category": "Case Fans",
+    "price": 740,
+    "watts": 5,
+    "image": "/products/dq-50977578516773.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-mr120-argb-black-fan-single-pack?variant=50977578516773",
+    "model": "dq-50977578516773",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50977695007013",
+    "name": "Prime MR120 Reverse ARGB ×1",
+    "brand": "ASUS",
+    "category": "Case Fans",
+    "price": 760,
+    "watts": 5,
+    "image": "/products/dq-50977695007013.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-mr120-argb-reverse-black-fan-single-pack?variant=50977695007013",
+    "model": "dq-50977695007013",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50977695039781",
+    "name": "Prime MR120 Reverse ARGB ×1",
+    "brand": "ASUS",
+    "category": "Case Fans",
+    "price": 760,
+    "watts": 5,
+    "image": "/products/dq-50977695039781.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-mr120-argb-reverse-black-fan-single-pack?variant=50977695039781",
+    "model": "dq-50977695039781",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50970151747877",
+    "name": "Prime MR120 Reverse ARGB ×3",
+    "brand": "ASUS",
+    "category": "Case Fans",
+    "price": 2025,
+    "watts": 15,
+    "image": "/products/dq-50970151747877.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-mr120-argb-reverse-triple-pack?variant=50970151747877",
+    "model": "dq-50970151747877",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51482174685477",
+    "name": "TL-M12-S ARGB ×3",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 1200,
+    "watts": 15,
+    "image": "/products/dq-51482174685477.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-m12-s-x3-3-pack-argb-fan-black-white?variant=51482174685477",
+    "model": "dq-51482174685477",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-52044041355557",
+    "name": "TL-M12QR-S Reverse ARGB ×3",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 1250,
+    "watts": 15,
+    "image": "/products/dq-52044041355557.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-m12qr-s-x3-3-pack-argb-reverse-block-splicing-fan-black-white?variant=52044041355557",
+    "model": "dq-52044041355557",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Graphite"
+  },
+  {
+    "id": "dq-52044041388325",
+    "name": "TL-M12QR-S Reverse ARGB ×3",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 1250,
+    "watts": 15,
+    "image": "/products/dq-52044041388325.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-m12qr-s-x3-3-pack-argb-reverse-block-splicing-fan-black-white?variant=52044041388325",
+    "model": "dq-52044041388325",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-40116609450069",
+    "name": "RS120 ARGB ×1",
+    "brand": "PCCOOLER",
+    "category": "Case Fans",
+    "price": 425,
+    "watts": 5,
+    "image": "/products/dq-40116609450069.webp",
+    "source": "https://dynaquestpc.com/products/pccooler-rs120-argb-120mm-black-case-fan?variant=40116609450069",
+    "model": "dq-40116609450069",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-40116609482837",
+    "name": "RS120 ARGB ×1",
+    "brand": "PCCOOLER",
+    "category": "Case Fans",
+    "price": 445,
+    "watts": 5,
+    "image": "/products/dq-40116609482837.webp",
+    "source": "https://dynaquestpc.com/products/pccooler-rs120-argb-120mm-white-case-fan?variant=40116609482837",
+    "model": "dq-40116609482837",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-40100728406101",
+    "name": "NF-S12A PWM chromax.black.swap ×1",
+    "brand": "Noctua",
+    "category": "Case Fans",
+    "price": 1420,
+    "watts": 5,
+    "image": "/products/dq-40100728406101.webp",
+    "source": "https://dynaquestpc.com/products/noctua-nf-s12a-pwm-chromax-black-swap-120m-4-pin-case-fan-nf-s12a-pwm-ch-bk-s?variant=40100728406101",
+    "model": "dq-40100728406101",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "None"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51491069886757",
+    "name": "AR120 ARGB ×1",
+    "brand": "ASUS",
+    "category": "Case Fans",
+    "price": 450,
+    "watts": 5,
+    "image": "/products/dq-51491069886757.webp",
+    "source": "https://dynaquestpc.com/products/asus-ar120-argb-pwm-fan-single-pack?variant=51491069886757",
+    "model": "dq-51491069886757",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51957187805477",
+    "name": "FT12 ×3",
+    "brand": "DeepCool",
+    "category": "Case Fans",
+    "price": 2570,
+    "watts": 15,
+    "image": "/products/dq-51957187805477.webp",
+    "source": "https://dynaquestpc.com/products/deepcool-ft12-high-performance-120mm-fan-3in1-black-r-ft12-bkwpn3-g-white-r-ft12-whwpn3-g?variant=51957187805477",
+    "model": "dq-51957187805477",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "None"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53586387829029",
+    "name": "Notus M1-1203 ×3",
+    "brand": "Gamdias",
+    "category": "Case Fans",
+    "price": 595,
+    "watts": 15,
+    "image": "/products/dq-53586387829029.webp",
+    "source": "https://dynaquestpc.com/products/gamdias-notus-m1-1203-black-trio-120mm-pwm-fan?variant=53586387829029",
+    "model": "dq-53586387829029",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "None"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53589046362405",
+    "name": "Notus M1-1203 ARGB ×3",
+    "brand": "Gamdias",
+    "category": "Case Fans",
+    "price": 985,
+    "watts": 15,
+    "image": "/products/dq-53589046362405.webp",
+    "source": "https://dynaquestpc.com/products/gamdias-notus-m1-1203-argb-trio-120mm-pwm-fan-with-swappable-blade-black-white?variant=53589046362405",
+    "model": "dq-53589046362405",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53589046395173",
+    "name": "Notus M1-1203 ARGB ×3",
+    "brand": "Gamdias",
+    "category": "Case Fans",
+    "price": 1095,
+    "watts": 15,
+    "image": "/products/dq-53589046395173.webp",
+    "source": "https://dynaquestpc.com/products/gamdias-notus-m1-1203-argb-trio-120mm-pwm-fan-with-swappable-blade-black-white?variant=53589046395173",
+    "model": "dq-53589046395173",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-53591037542693",
+    "name": "Notus M1-1201 ARGB ×1",
+    "brand": "Gamdias",
+    "category": "Case Fans",
+    "price": 395,
+    "watts": 5,
+    "image": "/products/dq-53591037542693.webp",
+    "source": "https://dynaquestpc.com/products/gamdias-notus-m1-1201-argb-120mm-pwm-fan-with-swappable-blade-black-white?variant=53591037542693",
+    "model": "dq-53591037542693",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53591037575461",
+    "name": "Notus M1-1201 ARGB ×1",
+    "brand": "Gamdias",
+    "category": "Case Fans",
+    "price": 435,
+    "watts": 5,
+    "image": "/products/dq-53591037575461.webp",
+    "source": "https://dynaquestpc.com/products/gamdias-notus-m1-1201-argb-120mm-pwm-fan-with-swappable-blade-black-white?variant=53591037575461",
+    "model": "dq-53591037575461",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-53591454843173",
+    "name": "Notus M1-1201 ×1",
+    "brand": "Gamdias",
+    "category": "Case Fans",
+    "price": 285,
+    "watts": 5,
+    "image": "/products/dq-53591454843173.webp",
+    "source": "https://dynaquestpc.com/products/gamdias-notus-m1-1201-black-120mm-pwm-fan?variant=53591454843173",
+    "model": "dq-53591454843173",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "None"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54095031304485",
+    "name": "Gamma F12 Elite Reverse ARGB ×1",
+    "brand": "Ocypus",
+    "category": "Case Fans",
+    "price": 345,
+    "watts": 5,
+    "image": "/products/dq-54095031304485.webp",
+    "source": "https://dynaquestpc.com/products/ocypus-gamma-f12-elite-white-120mm-reverse-argb-pwm-transparent-fan-gamma-f12-wh1am01e-gl?variant=54095031304485",
+    "model": "dq-54095031304485",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54964547420453",
+    "name": "UNI FAN CL Flex Reverse ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 3070,
+    "watts": 15,
+    "image": "/products/dq-54964547420453.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-reverse-3x120mm-case-fan-black-12rcl1f3b-white-12rcl1f3w?variant=54964547420453",
+    "model": "dq-54964547420453",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54964547485989",
+    "name": "UNI FAN CL Flex Reverse ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 3070,
+    "watts": 15,
+    "image": "/products/dq-54964547485989.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-reverse-3x120mm-case-fan-black-12rcl1f3b-white-12rcl1f3w?variant=54964547485989",
+    "model": "dq-54964547485989",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54965409415461",
+    "name": "UNI FAN CL Flex ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 3070,
+    "watts": 15,
+    "image": "/products/dq-54965409415461.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-3x120mm-case-fan-black-12cl1f3b-white-12cl1f3w?variant=54965409415461",
+    "model": "dq-54965409415461",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54965409448229",
+    "name": "UNI FAN CL Flex ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 3070,
+    "watts": 15,
+    "image": "/products/dq-54965409448229.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-3x120mm-case-fan-black-12cl1f3b-white-12cl1f3w?variant=54965409448229",
+    "model": "dq-54965409448229",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-55076090708261",
+    "name": "UNI FAN CL Flex Reverse ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 960,
+    "watts": 5,
+    "image": "/products/dq-55076090708261.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-reverse-120mm-black-12rcl1f1b-white-12rcl1f1w?variant=55076090708261",
+    "model": "dq-55076090708261",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-55076137042213",
+    "name": "UNI FAN CL Flex Reverse ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 960,
+    "watts": 5,
+    "image": "/products/dq-55076137042213.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-reverse-120mm-black-12rcl1f1b-white-12rcl1f1w?variant=55076137042213",
+    "model": "dq-55076137042213",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-55082378690853",
+    "name": "UNI FAN CL Flex ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 960,
+    "watts": 5,
+    "image": "/products/dq-55082378690853.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-cl-flex-120-120mm-black-12cl1f1b-white-12cl1f1w?variant=55082378690853",
+    "model": "dq-55082378690853",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  }
+]

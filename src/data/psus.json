@@ -1,0 +1,482 @@
+[
+  {
+    "id": "dq-50258693816613",
+    "name": "RM750e",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 6590,
+    "watts": 0,
+    "image": "/products/dq-50258693816613.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rm750e-gold-atx-3-1-fully-modular-low-noise-atx-power-supply-cp-9020295-na?variant=50258693816613",
+    "model": "dq-50258693816613",
+    "specs": {
+      "output": 750,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50102567633189",
+    "name": "RM650e",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 5790,
+    "watts": 0,
+    "image": "/products/dq-50102567633189.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rm650e-cybernetics-650w-80-gold-atx3-1-power-supply-cp-9020302-na?variant=50102567633189",
+    "model": "dq-50102567633189",
+    "specs": {
+      "output": 650,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50327643848997",
+    "name": "RM850e",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 7890,
+    "watts": 0,
+    "image": "/products/dq-50327643848997.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rm850e-cybernetics-850w-80-gold-atx3-1-power-supply-cp-9020296-na?variant=50327643848997",
+    "model": "dq-50327643848997",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50610982977829",
+    "name": "RM1000e",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 10670,
+    "watts": 0,
+    "image": "/products/dq-50610982977829.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rme1000e-white-1000w-80-gold-atx3-1-power-supply-cp-9020294-na?variant=50610982977829",
+    "model": "dq-50610982977829",
+    "specs": {
+      "output": 1000,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50611017449765",
+    "name": "RM850e",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 8350,
+    "watts": 0,
+    "image": "/products/dq-50611017449765.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rme850e-white-850w-80-gold-atx3-1-power-supply-cp-9020293-na?variant=50611017449765",
+    "model": "dq-50611017449765",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51929731760421",
+    "name": "RM1000e",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 9890,
+    "watts": 0,
+    "image": "/products/dq-51929731760421.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rm850e-cybernetics-1000w-80-gold-atx-3-1-full-modular-power-supply-cp-9020297-na?variant=51929731760421",
+    "model": "dq-51929731760421",
+    "specs": {
+      "output": 1000,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53863321796901",
+    "name": "RM1200E Platinum 1200W",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 10790,
+    "watts": 0,
+    "image": "/products/dq-53863321796901.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rm1200e-platinum-1200w-80-full-modular-power-supply-cp-9020316-na?variant=53863321796901",
+    "model": "dq-53863321796901",
+    "specs": {
+      "output": 1200,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54649174917413",
+    "name": "RM1200E Platinum 1200W",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 10790,
+    "watts": 0,
+    "image": "/products/dq-54649174917413.webp",
+    "source": "https://dynaquestpc.com/products/corsair-rm1200e-platinum-1200w-80-full-modular-white-power-supply-cp-9020317-na?variant=54649174917413",
+    "model": "dq-54649174917413",
+    "specs": {
+      "output": 1200,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-39523550265429",
+    "name": "MAG A650BN",
+    "brand": "MSI",
+    "category": "Power Supply",
+    "price": 3045,
+    "watts": 0,
+    "image": "/products/dq-39523550265429.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-a650bn-bronze-650watts-80-power-supply?variant=39523550265429",
+    "model": "dq-39523550265429",
+    "specs": {
+      "output": 650,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-39523572613205",
+    "name": "MAG A550BN",
+    "brand": "MSI",
+    "category": "Power Supply",
+    "price": 2595,
+    "watts": 0,
+    "image": "/products/dq-39523572613205.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-a550bn-bronze-550w-80-power-supply?variant=39523572613205",
+    "model": "dq-39523572613205",
+    "specs": {
+      "output": 550,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-44468751958309",
+    "name": "Vertex GX-850",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 10540,
+    "watts": 0,
+    "image": "/products/dq-44468751958309.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-vertex-gx-850-gold-850watts-full-modular-atx3-0-pcie5-power-supply-12851gxafs?variant=44468751958309",
+    "model": "dq-44468751958309",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-44468762149157",
+    "name": "Vertex GX-750",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 9390,
+    "watts": 0,
+    "image": "/products/dq-44468762149157.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-vertex-gx-750-gold-750watts-full-modular-atx3-0-pcie5-power-supply-12751gxafs?variant=44468762149157",
+    "model": "dq-44468762149157",
+    "specs": {
+      "output": 750,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-44468777648421",
+    "name": "Vertex GX-1000",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 12570,
+    "watts": 0,
+    "image": "/products/dq-44468777648421.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-vertex-gx-1000-gold-1000watts-full-modular-atx3-0-pcie5-power-supply-12102gxafs?variant=44468777648421",
+    "model": "dq-44468777648421",
+    "specs": {
+      "output": 1000,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-46496973947173",
+    "name": "MAG A850GL PCIE5 850Watts",
+    "brand": "MSI",
+    "category": "Power Supply",
+    "price": 6290,
+    "watts": 0,
+    "image": "/products/dq-46496973947173.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-a850gl-850watts-a750gl-750watts-gold-pcie5-80-full-modular-psu?variant=46496973947173",
+    "model": "dq-46496973947173",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-47109064720677",
+    "name": "MAG A750GL PCIE5 750Watts",
+    "brand": "MSI",
+    "category": "Power Supply",
+    "price": 5450,
+    "watts": 0,
+    "image": "/products/dq-47109064720677.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-a750gl-pcie5-750watts-80-gold-full-modular-psu?variant=47109064720677",
+    "model": "dq-47109064720677",
+    "specs": {
+      "output": 750,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-47435040784677",
+    "name": "CX550",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 2880,
+    "watts": 0,
+    "image": "/products/dq-47435040784677.webp",
+    "source": "https://dynaquestpc.com/products/corsair-cx550-bronze-550w-80-power-supply-cp-9020277-na?variant=47435040784677",
+    "model": "dq-47435040784677",
+    "specs": {
+      "output": 550,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-47435042160933",
+    "name": "CX650",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 3275,
+    "watts": 0,
+    "image": "/products/dq-47435042160933.webp",
+    "source": "https://dynaquestpc.com/products/corsair-cx650-bronze-650w-80-power-supply-cp-9020278-na?variant=47435042160933",
+    "model": "dq-47435042160933",
+    "specs": {
+      "output": 650,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-47435043668261",
+    "name": "CX750",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 3790,
+    "watts": 0,
+    "image": "/products/dq-47435043668261.webp",
+    "source": "https://dynaquestpc.com/products/corsair-cx750-bronze-750w-80-power-supply-cp-9020279-na?variant=47435043668261",
+    "model": "dq-47435043668261",
+    "specs": {
+      "output": 750,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-48912225370405",
+    "name": "MAG A1000GL PCIe5",
+    "brand": "MSI",
+    "category": "Power Supply",
+    "price": 8995,
+    "watts": 0,
+    "image": "/products/dq-48912225370405.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-a1000gl-pcie5-gold-1000w-80-full-modular-mag-a1000gl-pcie5-power-supply?variant=48912225370405",
+    "model": "dq-48912225370405",
+    "specs": {
+      "output": 1000,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50067091783973",
+    "name": "Focus GX-850 V4",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 9085,
+    "watts": 0,
+    "image": "/products/dq-50067091783973.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-focus-gx-850-gold-v4-850w-atx-3-0-v4-white-80-full-modular-srp-fgx851-a5a32sf-white-power-supply?variant=50067091783973",
+    "model": "dq-50067091783973",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50119501742373",
+    "name": "Focus GX-850 V4",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 8490,
+    "watts": 0,
+    "image": "/products/dq-50119501742373.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-focus-gx-850-v4-gold-850w-80-full-modular-power-supply-srp-fgx851-a5a32sf?variant=50119501742373",
+    "model": "dq-50119501742373",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50158714224933",
+    "name": "P650SS ICE 650W ATX3.0",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 2960,
+    "watts": 0,
+    "image": "/products/dq-50158714224933.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-p650ss-ice-silver-650w-atx-3-0-80-power-supply-gp-p650ss-ice?variant=50158714224933",
+    "model": "dq-50158714224933",
+    "specs": {
+      "output": 650,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50470106235173",
+    "name": "Core GX-650 V2",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 5175,
+    "watts": 0,
+    "image": "/products/dq-50470106235173.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-core-gx-650-gold-650watts-atx-3-0-v2-80-full-modular-white-psu-srp-cgx651?variant=50470106235173",
+    "model": "dq-50470106235173",
+    "specs": {
+      "output": 650,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50478367408421",
+    "name": "Core GX850",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 7940,
+    "watts": 0,
+    "image": "/products/dq-50478367408421.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-core-gx850-850watts-80-gold-atx-3-1-pcie5-1-white-full-modular-power-supply-srp-cgx851-a5a32sf-white?variant=50478367408421",
+    "model": "dq-50478367408421",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50478412300581",
+    "name": "Core GX-750",
+    "brand": "Seasonic",
+    "category": "Power Supply",
+    "price": 5770,
+    "watts": 0,
+    "image": "/products/dq-50478412300581.webp",
+    "source": "https://dynaquestpc.com/products/seasonic-core-gx-750-gold-750w-80-atx-3-1-pcie5-white-fully-modular-power-supply-srp-cgx751-a5a32sf?variant=50478412300581",
+    "model": "dq-50478412300581",
+    "specs": {
+      "output": 750,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50746196623653",
+    "name": "UD750GM V2 ICE 750w White ATX3.1",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 5115,
+    "watts": 0,
+    "image": "/products/dq-50746196623653.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-ud750gm-v2-ice-gold-750w-80-full-modular-power-supply-gp-ud750gm-pg5-ice?variant=50746196623653",
+    "model": "dq-50746196623653",
+    "specs": {
+      "output": 750,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51051111416101",
+    "name": "UD850GM PG5 V2",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 6650,
+    "watts": 0,
+    "image": "/products/dq-51051111416101.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-ud850gm-pg5-v2-gold-850w-atx-3-1-pcie-gen-5-1-80-full-modular-psu-gp-ud850gm-pg5?variant=51051111416101",
+    "model": "dq-51051111416101",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51051111448869",
+    "name": "UD850GM PG5 V2",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 6590,
+    "watts": 0,
+    "image": "/products/dq-51051111448869.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-ud850gm-pg5-v2-gold-850w-atx-3-1-pcie-gen-5-1-80-full-modular-psu-gp-ud850gm-pg5?variant=51051111448869",
+    "model": "dq-51051111448869",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51521298891045",
+    "name": "P550SS ICE 550W ATX 3.0",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 2665,
+    "watts": 0,
+    "image": "/products/dq-51521298891045.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-p550ss-ice-550w-atx-3-0-80-power-supply-gp-p550ss-ice?variant=51521298891045",
+    "model": "dq-51521298891045",
+    "specs": {
+      "output": 550,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-51521322385701",
+    "name": "P650SS 650W ATX 3.0",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 3095,
+    "watts": 0,
+    "image": "/products/dq-51521322385701.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-p650ss-650w-atx-3-0-80-silver-gp-p650ss-power-supply?variant=51521322385701",
+    "model": "dq-51521322385701",
+    "specs": {
+      "output": 650,
+      "format": "ATX"
+    },
+    "color": "Black"
+  }
+]

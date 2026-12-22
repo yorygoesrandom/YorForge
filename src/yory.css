@@ -1,0 +1,212 @@
+.y-tip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 11px 14px;
+  border: 1px solid #365681;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #172f54, #141f3d);
+  color: #d1e4ff;
+  font:
+    500 14px/1.45 "Space Grotesk",
+    sans-serif;
+}
+.y-tip > span {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #243c70 url(/yory-workshop.webp) 70% 13% / 230% auto no-repeat;
+  box-shadow: 0 0 0 2px #639df2;
+}
+.y-tip b {
+  display: block;
+  font:
+    700 12px Orbitron,
+    sans-serif;
+  color: #82d7ff;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+.console .y-tip {
+  font-size: 13px;
+  padding: 10px;
+}
+.console .y-tip > span {
+  width: 36px;
+  height: 36px;
+}
+.y-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  min-height: min(64dvh, 620px);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #1d3464,
+    #0d1832 55%,
+    #080f20
+  );
+  border-radius: 20px;
+  color: #e9f3ff;
+  padding: 16px;
+}
+.y-loading > div {
+  width: min(80%, 300px, 39dvh);
+  mask-image: radial-gradient(ellipse 65% 65%, black 58%, transparent 97%);
+}
+.y-loading .workshop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.y-loading small {
+  font-size: 11px;
+  color: #80ceff;
+}
+.y-loading strong {
+  font:
+    600 clamp(15px, 2vw, 21px) "Space Grotesk",
+    sans-serif;
+}
+.y-loading span {
+  font-size: 12px;
+  color: #b4c8e6;
+}
+.y-loading progress {
+  appearance: none;
+  border: none;
+  width: min(80%, 280px);
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #22365b;
+  accent-color: #75daff;
+}
+.y-loading progress::-webkit-progress-bar {
+  background: transparent;
+}
+.y-loading progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #796aff, #52dbff);
+}
+.y-loading progress:indeterminate {
+  background: linear-gradient(
+      100deg,
+      #263758 25%,
+      #736fff,
+      #62deff,
+      #263758 75%
+    )
+    0 0/250% 100%;
+  animation: y-scan 1.5s linear infinite;
+}
+.stage .y-loading {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.y-cover {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #050a18cc;
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.y-cover .y-loading {
+  width: min(92vw, 440px);
+  min-height: min(420px, 90dvh);
+  border: 1px solid #385381;
+}
+.y-notice {
+  position: fixed;
+  bottom: calc(var(--dock, 0px) + 20px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 90;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #102340f7;
+  border: 1px solid #3c729c;
+  border-radius: 30px;
+  box-shadow: 0 10px 28px #0006;
+  color: white;
+  padding: 10px 18px;
+  font: 600 14px "Space Grotesk";
+  width: max-content;
+  max-width: 94vw;
+}
+.y-notice svg {
+  color: #70f6cd;
+}
+@keyframes y-scan {
+  to {
+    background-position: -250% 0;
+  }
+}
+@keyframes y-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .y-notice,
+  .y-tip,
+  .vault[open],
+  .comparison[open],
+  .part-view[open],
+  .guide-body,
+  .fit-report,
+  .auto-grid,
+  .lab-grid,
+  #matches {
+    animation: y-appear 0.22s ease-out;
+  }
+  .product,
+  .vault-item,
+  .guide-steps button {
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  .product:hover,
+  .vault-item:hover {
+    border-color: #527cca;
+    box-shadow: 0 6px 20px #030a1f4d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .y-loading progress:indeterminate,
+  .workshop * {
+    animation: none !important;
+  }
+}
+@media (max-width: 540px) {
+  .y-tip {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .y-tip > span {
+    width: 38px;
+    height: 38px;
+  }
+}
+:focus-visible {
+  outline: 2px solid #78dbff;
+  outline-offset: 3px;
+}
