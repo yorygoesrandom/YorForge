@@ -78,8 +78,10 @@ try {
   assert(bytes.toString("latin1").includes("/Image"));
   assert(bytes.toString("latin1").includes("GPU benchmark reference"));
   console.log("PDF bytes", bytes.length);
-  page.once("dialog", (d) => d.accept());
   await click("Reset Build");
+  await click("Keep build");
+  await click("Reset Build");
+  await page.getByRole("dialog").getByText("Reset build", {exact:true}).click();
   await page.waitForSelector("h1");
   assert.equal(await page.locator("header b").innerText(), "0 complete");
   await page.setViewportSize({ width: 390, height: 844 });

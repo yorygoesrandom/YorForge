@@ -32,8 +32,8 @@ try {
       await buildFixture(page, click);
       await click("View my PC in 3D");
     } else {
-      page.once("dialog", d => d.accept());
       await click("Reset Build");
+      await page.getByRole("dialog").getByText("Reset build", {exact:true}).click();
       await page.emulateMedia({ reducedMotion: "reduce" });
       await click("Start Building");
       for (let i = 0; i < 9; i++) await click("Select");

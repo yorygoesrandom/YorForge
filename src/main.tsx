@@ -12,7 +12,7 @@ import { Performance, Bottlenecks } from "./Performance";
 import { AutoBuilder } from "./AutoBuilder";
 import type { Settings } from "./three/Tower";
 import { Picker } from "./Picker";
-import { lazy, Suspense, useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   House,
@@ -216,9 +216,11 @@ function App() {
     }
     go(destination);
   }
+  const resetDialog = useRef<HTMLDialogElement>(null);
   const reset = () => {
-    if (!confirm("Clear the current parts and simulator settings? Saved PCs stay in My Builds.")) return;
+    resetDialog.current?.close();
     set({});
+    notify("");
     rename("My YORFORGE PC");
     adjust({ color: "Rainbow", speed: 50, on: true, auto: true });
     choose("cpus");
@@ -455,7 +457,7 @@ function App() {
                 Open builder <ArrowRight />
               </button>
             ) : count > 0 ? (
-              <button type="button" className="reset-build" onClick={reset}>
+              <button type="button" className="reset-build" aria-haspopup="dialog" onClick={() => resetDialog.current?.showModal()}>
                 <RotateCcw aria-hidden="true" />
                 Reset Build
               </button>
@@ -692,6 +694,19 @@ function App() {
           )}
         </main>
       )}
+      <dialog ref={resetDialog} className="reset-dialog" aria-labelledby="reset-title"
+        aria-describedby="reset-effect reset-saved"
+        onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        <div>
+          <h3 id="reset-title"><RotateCcw aria-hidden="true" />Reset this build?</h3>
+          <p id="reset-effect">This clears your current part selections and restores the default simulator settings.</p>
+          <p id="reset-saved"><Layers aria-hidden="true" />Saved PCs stay in My Builds.</p>
+          <div className="reset-actions">
+            <button type="button" onClick={() => resetDialog.current?.close()}>Keep build</button>
+            <button type="button" className="confirm-reset" onClick={reset}>Reset build</button>
+          </div>
+        </div>
+      </dialog>
       {library && (
         <Library
           rename={rename}

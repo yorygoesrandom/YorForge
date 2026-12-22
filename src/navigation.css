@@ -236,6 +236,52 @@
     sans-serif;
   white-space: nowrap;
 }
+.reset-dialog {
+  margin: auto;
+  width: min(420px, 92vw);
+  padding: 0;
+  border: 1px solid #384565;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top left, #332039, transparent 58%), #0e162b;
+  color: #f5f8ff;
+  box-shadow: 0 24px 80px #0009;
+}
+.reset-dialog::backdrop {
+  background: #020716b8;
+  backdrop-filter: blur(6px);
+}
+.reset-dialog > div { padding: clamp(18px, 5vw, 28px); }
+.reset-dialog h3 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  font: 700 clamp(16px, 4.5vw, 20px) "Orbitron Variable", sans-serif;
+}
+.reset-dialog h3 svg {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  color: #ff9cb1;
+  border: 1px solid #884561;
+  border-radius: 13px;
+  background: #ff779414;
+}
+.reset-dialog p { margin: 18px 0 0; font-size: 15px; line-height: 1.55; color: #ced7eb; }
+.reset-dialog #reset-saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #89e8d5;
+  font-size: 13px;
+}
+#reset-saved svg { width: 16px; }
+.reset-actions { display: flex; gap: 10px; margin-top: 26px; }
+.reset-actions button { flex: 1; padding: 10px 4px; min-height: 44px; }
+.reset-actions button:focus-visible { outline: 2px solid #8ebaff; outline-offset: 3px; }
+.reset-actions .confirm-reset { background: #ff9bb1; color: #260e20; border-color: transparent; }
+.reset-actions .confirm-reset:hover:not(:disabled) { background: #ffb6c6; color: #260e20; border-color: transparent; }
 button.reset-build {
   min-height: 44px;
   color: #ffc5cd;
