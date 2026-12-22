@@ -236,6 +236,37 @@
     sans-serif;
   white-space: nowrap;
 }
+button.reset-build {
+  min-height: 44px;
+  color: #ffc5cd;
+  background: linear-gradient(115deg, #361d30, #191c35);
+  border-color: #784052;
+  gap: 8px;
+}
+.reset-build svg {
+  color: #ff91a5;
+}
+button.reset-build:hover:not(:disabled),
+button.reset-build:focus-visible {
+  color: #fff1f3;
+  background: #472137;
+  border-color: #ff91a5;
+}
+button.reset-build:focus-visible {
+  outline: 2px solid #ffb3bf;
+  outline-offset: 3px;
+}
+button.reset-build:active:not(:disabled) {
+  background: #58273c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reset-build svg {
+    transition: transform 200ms ease-out;
+  }
+  .reset-build:hover svg {
+    transform: rotate(-35deg);
+  }
+}
 button.save-pc {
   color: #b3ffe9;
   border-color: #367968;

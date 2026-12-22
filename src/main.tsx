@@ -455,8 +455,8 @@ function App() {
                 Open builder <ArrowRight />
               </button>
             ) : count > 0 ? (
-              <button onClick={reset}>
-                <RotateCcw />
+              <button type="button" className="reset-build" onClick={reset}>
+                <RotateCcw aria-hidden="true" />
                 Reset Build
               </button>
             ) : null}
