@@ -48,6 +48,7 @@ try {
   await page.mouse.down();
   await page.mouse.move(270, 340, { steps: 4 });
   await page.mouse.up();
+  await page.getByText("Missed the mount · Try again").waitFor();
   await page.getByRole("button", { name: /Auto install Power/ }).waitFor();
   for (let i = 0; i < 10; i++) {
     await grab.waitFor();

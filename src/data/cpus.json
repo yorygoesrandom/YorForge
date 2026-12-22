@@ -712,5 +712,39 @@
       "cores": 20
     },
     "color": "Silver"
+  },
+  {
+    "id": "dq-50308010934565",
+    "name": "Ryzen 3 3200G",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 3475,
+    "watts": 88,
+    "image": "/products/dq-50308010934565.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-3-3200g-processor-4-core-4-thread-3-60-4-0ghz-4mb-65w-tray?variant=50308010934565",
+    "model": "dq-50308010934565",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 3000G",
+      "cores": 4
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "dq-52136767947045",
+    "name": "Ryzen 5 3400G",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 3650,
+    "watts": 88,
+    "image": "/products/dq-52136767947045.webp",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-3400g-up-to-4-2ghz-4-core-8-thread-with-radeon-rx-vega-11-desktop-processor-tray?variant=52136767947045",
+    "model": "dq-52136767947045",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 3000G",
+      "cores": 4
+    },
+    "color": "Silver"
   }
 ]

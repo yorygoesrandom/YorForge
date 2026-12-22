@@ -1,6 +1,12 @@
 # YorForge release checks
 
-## Results
+## Phase 8 and 9 verification
+
+- Production build passed. All 64 automated checks passed, including part link validation, history, archived PSU handling, measured component dimensions and fan direction.
+- With the dev server running, use `node tests/workshop.js` for the tour, favorites, recovery, undo, redo, link replacement and upgrade flow. The script checks horizontal overflow at 320, 390 and 1440 pixels.
+- DynaQuest feed audit covered 255 variant IDs including two archived PSU listings. Manufacturer comparisons were selective. See [hardware references](HARDWARE.md) for measurement limits.
+
+## Earlier results
 
 - 57 automated checks passed. Production build passed without the Vite chunk-size warning. The largest 3D file was 376 kB minified. This measures one file, not the total simulator download.
 - After splitting the 3D code, the visitor and studio scripts passed against the local production preview. Verify cache headers on Vercel after deployment.

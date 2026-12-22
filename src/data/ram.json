@@ -646,5 +646,59 @@
       "speed": "3200 MT/s"
     },
     "color": "Black"
+  },
+  {
+    "id": "dq-54944181911845",
+    "name": "ZS4-8G-P 8GB DDR4",
+    "brand": "Faspeed",
+    "category": "RAM",
+    "price": 3320,
+    "watts": 5,
+    "image": "/products/dq-54944181911845.webp",
+    "source": "https://dynaquestpc.com/products/faspeed-8gb-ddr4-3200mhz-desktop-memory-zs4-8g-p?variant=54944181911845",
+    "model": "dq-54944181911845",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-51346737987877",
+    "name": "Armor 8GB DDR4",
+    "brand": "Hiksemi",
+    "category": "RAM",
+    "price": 3890,
+    "watts": 5,
+    "image": "/products/dq-51346737987877.webp",
+    "source": "https://dynaquestpc.com/products/hiksemi-armor-8gb-ddr4-3200mhz-udimm-memory?variant=51346737987877",
+    "model": "dq-51346737987877",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54673081794853",
+    "name": "NOX RGB 8GB DDR4",
+    "brand": "Apacer",
+    "category": "RAM",
+    "price": 4390,
+    "watts": 5,
+    "image": "/products/dq-54673081794853.webp",
+    "source": "https://dynaquestpc.com/products/apacer-nox-rgb-8gb-ddr4-3200mhz-gaming-memory-module-ah4u08g32c8ynbaa-1?variant=54673081794853",
+    "model": "dq-54673081794853",
+    "specs": {
+      "DDR": 4,
+      "sticks": 1,
+      "GB": 8,
+      "speed": "3200 MT/s"
+    },
+    "color": "Black"
   }
 ]

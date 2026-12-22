@@ -1,6 +1,7 @@
+import desk from "../src/data/desk.json" with {type:"json"};
 // Read-only availability audit. A missing listing isn't an end-of-life announcement.
 import { readFile } from "node:fs/promises";
-import { catalog } from "../src/catalog.ts";
+import { catalog, availability } from "../src/catalog.ts";
 import { setTimeout as wait } from "node:timers/promises";
 const folder = process.argv[2];
 const stock = new Map();
@@ -32,6 +33,7 @@ for (let page = 1; ; page++) {
 const rows = Object.values(catalog)
   .flat()
   .filter((p) => p.id.startsWith("dq-"));
+for (const item of desk) rows.push({...item,id:"dq-"+new URL(item.source).searchParams.get("variant"),brand:"",color:""});
 let changes = 0;
 for (const part of rows) {
   const v = stock.get(part.id);
@@ -44,9 +46,12 @@ for (const part of rows) {
         : Number(v.price) !== part.price
           ? "Price changed to PHP " + v.price
           : "";
-  if (reason) {
+  const archived = availability[part.id];
+  if ((reason === "Listing missing" && archived === "DynaQuest listing missing") ||
+      (reason === "Unavailable" && archived === "Out of stock at DynaQuest")) continue;
+  if (reason || archived) {
     changes++;
-    console.log(reason, part.brand, part.name, part.color, part.source);
+    console.log(reason || "Back in stock", part.brand, part.name, part.color, part.source);
   }
 }
 console.log(rows.length + " variants checked, " + changes + " require review.");

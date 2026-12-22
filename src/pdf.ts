@@ -1,6 +1,6 @@
 import { benchmark, source, resolutions } from "./benchmarks";
 import { jsPDF } from "jspdf";
-import { keys, specs, type Build, type Key } from "./catalog";
+import { requiredKeys, specs, type Build, type Key } from "./catalog";
 import { check } from "./check";
 
 // Downsample catalog photos before embedding them. An unavailable photo must not block export.
@@ -25,6 +25,7 @@ async function photo(url: string, size: number) {
 }
 
 export async function download(pc: Required<Build>, name: string, img: string) {
+  const keys = requiredKeys(pc);
   const doc = new jsPDF({ unit: "mm", format: "a4" }),
     r = check(pc);
   const title = name.trim() || "Custom PC";
@@ -277,7 +278,7 @@ export async function download(pc: Required<Build>, name: string, img: string) {
     "coolers",
     "gpus",
   ];
-  order.forEach((k, i) => {
+  order.filter(k => pc[k]).forEach((k, i) => {
     const lines = wrap(r.plan.notes[k] || pc[k].name, 72, 9);
     box(13, left - 3, 9, 8, pale, 1.5);
     text("0" + (i + 1), 17.5, left + 2.3, 8, blue, true, "center");

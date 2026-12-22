@@ -1,0 +1,51 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import sharp from "sharp";
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const page = await browser.newPage({viewport:{width:1440,height:940}});
+  page.setDefaultTimeout(18000);
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  const click = name => page.getByRole("button",{name,exact:true}).first().click();
+  await page.goto("http://127.0.0.1:5173/");
+  await click("Start Building");
+  await click("Show options");
+  await page.locator("#part-search:focus").waitFor();
+  await page.locator(".heart").first().click();
+  await click("Favorites · 1");
+  assert.equal(await page.locator(".product").count(),1);
+  await click("Select");
+  await click("Undo");
+  await click("Redo");
+  await click("Share parts");
+  const url = await page.getByLabel("Build link").inputValue();
+  await click("Close sharing");
+  await page.reload();
+  await click("Resume build");
+  await click("Favorites · 1");
+  assert.equal(await page.locator(".product").count(),1);
+  await click("GPU");
+  await click("Select");
+  await page.goto(url);
+  await click("Replace current parts");
+  await page.getByText("1 of 8 parts selected").waitFor();
+  await click("PC Builder");
+  await click("Undo");
+  await page.getByText("2 of 9 parts selected").waitFor();
+  await click("Motherboard");
+  for (const width of [1440,390,320]) {
+    await page.setViewportSize({width,height:930});
+    await page.evaluate(()=>document.fonts.ready);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await sharp(await page.screenshot()).resize(Math.min(width,900)).toFile("workshop-"+width+".local.png");
+  }
+  await page.setViewportSize({width:1440,height:940});
+  for(let i=0;i<7;i++) await click("Select");
+  await click("Check compatibility");
+  await page.locator(".upgrade-box summary").click();
+  await page.locator(".upgrade-box input").fill("300000");
+  await page.locator(".upgrade-box button").first().click();
+  await page.getByRole("heading",{name:"Compatibility"}).waitFor();
+  assert.deepEqual(errors,[]);
+} finally { await browser.close(); }

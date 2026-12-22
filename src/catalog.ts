@@ -22,6 +22,17 @@ export const keys = Object.keys(catalog) as Key[];
 export type Key = keyof typeof catalog;
 export type Build = { [K in Key]?: (typeof catalog)[K][number] };
 export type Part = Required<Build>[Key];
+// Retain IDs for previously saved builds and shared links.
+export const availability: Record<string, string> = {
+  "dq-51482174685477": "Out of stock at DynaQuest",
+  "dq-50102567633189": "Out of stock at DynaQuest",
+  "dq-47435040784677": "DynaQuest listing missing",
+};
+export const availableCatalog = {
+  ...catalog,
+  fans: fans.filter(p => !availability[p.id]),
+  psus: psus.filter(p => !availability[p.id]),
+};
 export const demo = Object.fromEntries(
   keys.map((k) => [k, catalog[k][0]]),
 ) as Build;
@@ -60,3 +71,11 @@ export const specs = (p: Part) =>
         )[k] ?? (typeof v === "number" ? v + " " + k : [v].flat().join(", ")),
     )
     .join(" · ");
+
+export function hasGraphics(cpu: Build["cpus"]) {
+  if (!cpu || /F$/.test(cpu.name)) return false;
+  return cpu.brand === "Intel" || cpu.specs.socket === "AM5" || /G(T)?$/.test(cpu.name);
+}
+export function requiredKeys(pc: Build) {
+  return !pc.gpus && hasGraphics(pc.cpus) ? keys.filter(k => k !== "gpus") : keys;
+}

@@ -1,3 +1,4 @@
+import { balance } from "./balance";
 import "./performance.css";
 import { Activity, Plus, Minus } from "lucide-react";
 import { useState } from "react";
@@ -5,6 +6,24 @@ import { catalog, money, type Build } from "./catalog";
 import { check } from "./check";
 import { benchmark, resolutions, modes, simulate, source } from "./benchmarks";
 
+export function Bottlenecks({build}: {build: Build}) {
+  const [resolution, setResolution] = useState("1440p");
+  const [use, setUse] = useState(build.gpus ? "Gaming" : "Office & school");
+  const {reasons} = balance(build,resolution,use);
+  return <article className="my-4 min-w-0 rounded-2xl border border-slate-700 p-4">
+    <h3>Bottleneck check</h3>
+    <div className="flex flex-wrap gap-2 my-3">
+      <select aria-label="Bottleneck workload" value={use} onChange={e=>setUse(e.target.value)}>
+        {["Gaming","Office & school","Programming","Video editing","3D rendering","AI & ML","Streaming"].map(u=><option key={u}>{u}</option>)}
+      </select>
+      {use==="Gaming" && <select aria-label="Bottleneck resolution" value={resolution} onChange={e=>setResolution(e.target.value)}>
+        {resolutions.map(r=><option key={r}>{r}</option>)}
+      </select>}
+    </div>
+    {reasons.length ? reasons.map(reason=><p key={reason} className="!text-amber-200">{reason}</p>) : <p>No obvious limit flagged for this workload.</p>}
+    <small>Planning estimate only. Actual limits depend on the application, settings and cooling.</small>
+  </article>;
+}
 export function Performance({
   build,
   apply,

@@ -39,11 +39,11 @@ export function BuildSummary({
   const output = pc.psus.specs.output,
     percent = (100 * watts) / output;
   const groups = [
-    ["Graphics", pc.gpus.price, "#49c8ff"],
+    [pc.gpus ? "Graphics" : "Integrated graphics", (pc.gpus?.price ?? 0), "#49c8ff"],
     ["Processor", pc.cpus.price, "#817bff"],
-    ["Other parts", total - pc.gpus.price - pc.cpus.price, "#cc8eff"],
+    ["Other parts", total - (pc.gpus?.price ?? 0) - pc.cpus.price, "#cc8eff"],
   ] as const;
-  const parts = keys.slice();
+  const parts = keys.filter(k => pc[k]);
   if (sort === "Price") parts.sort((a, b) => pc[b].price - pc[a].price);
   if (sort === "Power") parts.sort((a, b) => pc[b].watts - pc[a].watts);
   async function exportPdf() {
@@ -112,7 +112,7 @@ export function BuildSummary({
           <article>
             <small>
               <Layers size={16} />
-              Parts total · {keys.length} items
+              Parts total · {parts.length} items
             </small>
             <div className="recap-price">{money(total)}</div>
             <div className="cost-bar">
@@ -135,7 +135,7 @@ export function BuildSummary({
               ))}
             </div>
             <p>
-              DynaQuest PC · Dec 21, 2026 price snapshot. Prices and stock may
+              DynaQuest PC · Dec 22, 2026 price snapshot. Prices and stock may
               change.
             </p>
           </article>

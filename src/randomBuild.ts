@@ -1,4 +1,4 @@
-import { catalog, type Build } from "./catalog.ts";
+import { availableCatalog as catalog, type Build } from "./catalog.ts";
 import { check } from "./check.ts";
 function shuffled<T>(items: readonly T[]) {
   const copy = [...items];

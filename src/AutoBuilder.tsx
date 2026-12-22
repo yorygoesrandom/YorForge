@@ -1,3 +1,4 @@
+import { balance } from "./balance";
 import { Loading } from "./Yory";
 import {
   Gamepad2,
@@ -32,7 +33,7 @@ const choices = [
   ["resolution", "Gaming resolution", resolutions],
   ["render", "Gaming mode", modes],
   ["cpu", "Processor", ["Any", "AMD", "Intel"]],
-  ["gpu", "Graphics", ["Any", "NVIDIA", "AMD"]],
+  ["gpu", "Graphics", ["Any", "Integrated", "NVIDIA", "AMD"]],
   ["size", "Case support", ["Any", "ATX", "Compact"]],
   ["cooling", "CPU cooling", ["Any", "Air", "Liquid AIO"]],
   ["finish", "Preferred finish", ["Mixed", "White", "Black"]],
@@ -124,8 +125,12 @@ export function AutoBuilder({
               value={q.budget}
               onChange={(e) => change({ budget: Math.max(1, +e.target.value) })}
             />
+            <label className="flex items-center gap-2 text-sm my-3">
+              <input type="checkbox" className="!w-4" checked={q.peripherals} onChange={e=>change({peripherals:e.target.checked})} />
+              Include monitor, keyboard and mouse
+            </label>
             <div className="auto-quick">
-              {[50000, 100000, 150000, 200000].map((n) => (
+              {[20000, 30000, 50000, 100000, 150000, 200000].map((n) => (
                 <button
                   key={n}
                   type="button"
@@ -163,11 +168,10 @@ export function AutoBuilder({
               <p>2. Choose what you use the computer for most often.</p>
               <p>
                 3. Select Generate builds. We will check which parts work
-                together and show up to three options.
+                together and show up to ten options.
               </p>
               <p>
-                The price covers the PC tower. A monitor, keyboard and mouse are
-                separate.
+                Tick the accessories box to include a monitor, keyboard and mouse in the budget.
               </p>
               <button type="button" onClick={() => expand(true)}>
                 Show optional settings
@@ -212,7 +216,7 @@ export function AutoBuilder({
         </fieldset>
         <div className="auto-foot">
           <span>
-            Compare up to three PCs. Your build stays unchanged until you pick
+            Compare up to ten PCs. Your build stays unchanged until you pick
             one.
           </span>
           <button className="primary" disabled={busy}>
@@ -250,7 +254,7 @@ export function AutoBuilder({
                   </button>
                 </>
               ) : (
-                "No matching combination found. Try another case, cooling type or processor."
+                q.gpu === "Integrated" && q.use === "Gaming" && q.render === "Ray tracing" ? "Choose Raster for integrated graphics, or allow a dedicated card for ray tracing." : "No matching combination found. Try another case, cooling type or processor."
               )}
             </article>
           ) : (
@@ -267,11 +271,10 @@ export function AutoBuilder({
                   Tom's Hardware GPU suite FPS
                 </a>{" "}
                 on a Ryzen 7 9800X3D. Your CPU and games can change results.
-                Prices use the DynaQuest snapshot. Each PC includes a dedicated
-                GPU and meets the recommended PSU rating.
+                Prices use the DynaQuest snapshot. Each PC meets the recommended PSU rating. Integrated options use the CPU for display. Fewer than ten appear when choices are limited.
               </p>
               <div className="grid gap-4 lg:grid-cols-3">
-                {data.results.map(({ pc, title, report, why }) => (
+                {data.results.map(({ pc, title, report, why, combined, extras }) => (
                   <article key={title} className="min-w-0">
                     <small>{title}</small>
                     {q.use === "Gaming" && benchmark(pc.gpus) && (
@@ -284,24 +287,29 @@ export function AutoBuilder({
                         FPS reference · {q.resolution} Ultra · {q.render}
                       </div>
                     )}
-                    <h3 className="mt-2">{money(report.total)}</h3>
+                    <h3 className="mt-2">{money(combined)}</h3>
+                    {extras.length > 0 && <div className="my-3 rounded-lg border border-slate-700 p-3 text-sm">
+                      <b>Tower · {money(report.total)}</b>
+                      {extras.map(p=><a key={p.source} className="block underline text-sky-200 my-1" href={p.source} target="_blank" rel="noreferrer">{p.name} · {money(p.price)}</a>)}
+                      <small>Accessories are shopping suggestions. Only the tower opens in the simulator and saves to your library.</small>
+                    </div>}
                     <div className="auto-bar">
                       <i
-                        style={{ width: (100 * report.total) / q.budget + "%" }}
+                        style={{ width: (100 * combined) / q.budget + "%" }}
                       />
                     </div>
                     <div className="text-emerald-300 text-sm">
-                      {money(q.budget - report.total)} remaining
+                      {money(q.budget - combined)} remaining
                     </div>
                     <p>
                       {title === "Best Value"
                         ? "Gives price the most weight."
                         : title === "Balanced"
                           ? "Prioritizes workload memory and storage targets."
-                          : "Favors capacity and expansion room."}
+                          : title === "Premium" ? "Favors capacity and expansion room." : "Another combination within your limit."}
                     </p>
                     <div className="auto-photos">
-                      {[pc.cases, pc.gpus, pc.coolers].map((p) => (
+                      {[pc.cases, pc.gpus ?? pc.cpus, pc.coolers].map((p) => (
                         <img
                           key={p.id}
                           src={p.image}
@@ -316,7 +324,7 @@ export function AutoBuilder({
                     <dl className="auto-specs">
                       {Object.entries({
                         CPU: pc.cpus.name,
-                        GPU: pc.gpus.name,
+                        GPU: pc.gpus?.name ?? "Integrated · ₱0 extra",
                         Cooling: pc.coolers.specs.type,
                         Memory: pc.ram.specs.sticks * pc.ram.specs.GB + " GB",
                         SSD: pc.storage.specs.capacity,
@@ -338,15 +346,15 @@ export function AutoBuilder({
                               pc.fans,
                               pc.ram,
                               pc.coolers,
-                            ].filter((p) => p.color === q.finish).length
+                            ].filter((p) => p?.color === q.finish).length
                           }
-                          /5 visible parts
+                          /{pc.gpus ? 5 : 4} visible parts
                         </div>
                       )}
                       {q.brand !== "Any" && (
                         <div>
                           {q.brand} matches{" "}
-                          {keys.filter((k) => pc[k].brand === q.brand).length}/9
+                          {keys.filter((k) => pc[k]?.brand === q.brand).length}/{Object.keys(pc).length}
                           parts
                         </div>
                       )}
@@ -364,6 +372,7 @@ export function AutoBuilder({
                         </div>
                       )}
                     </div>
+                    {balance(pc,q.resolution,q.use).reasons.slice(0,1).map(reason => <p className="!text-amber-200" key={reason}>{reason}</p>)}
                     {report.warnings.map((t) => (
                       <p key={t} className="!text-amber-200">
                         {t}
@@ -383,19 +392,19 @@ export function AutoBuilder({
                     </button>
                     <details className="my-4">
                       <summary className="cursor-pointer text-sky-300">
-                        All 9 parts & prices
+                        All {Object.keys(pc).length} parts & prices
                       </summary>
-                      {keys.map((k) => (
+                      {keys.filter(k=>pc[k]).map((k) => (
                         <div
                           key={k}
                           className="border-t border-slate-700 py-3 text-sm"
                         >
                           <div className="flex justify-between text-sky-300">
-                            <span>{pc[k].category}</span>
-                            <span>{money(pc[k].price)}</span>
+                            <span>{pc[k]!.category}</span>
+                            <span>{money(pc[k]!.price)}</span>
                           </div>
                           <div className="my-1">
-                            {pc[k].brand} {pc[k].name} · {pc[k].color}
+                            {pc[k]!.brand} {pc[k]!.name} · {pc[k]!.color}
                           </div>
                           <div className="text-xs text-slate-400">{why[k]}</div>
                         </div>

@@ -1,5 +1,7 @@
+import desk from "./data/desk.json" with {type:"json"};
+import { balance } from "./balance.ts";
 import { benchmark, resolutions } from "./benchmarks.ts";
-import { catalog, keys, type Key, type Build, type Part } from "./catalog.ts";
+import { availableCatalog as catalog, hasGraphics, keys, type Key, type Build, type Part } from "./catalog.ts";
 import { check } from "./check.ts";
 
 export const workloads = {
@@ -13,6 +15,7 @@ export const workloads = {
 } as const;
 export const defaults = {
   budget: 100000,
+  peripherals: false,
   resolution: "1440p",
   render: "Raster",
   use: "Gaming" as keyof typeof workloads,
@@ -25,7 +28,7 @@ export const defaults = {
   brand: "Any",
 };
 export type Preferences = typeof defaults;
-type PC = Required<Build>;
+type PC = Omit<Required<Build>, "gpus"> & Pick<Build, "gpus">;
 const tiers = {
   "5050": 1,
   "5060": 2,
@@ -41,7 +44,10 @@ const size = (p: PC["storage"]) =>
   parseFloat(p.specs.capacity) * (p.specs.capacity.includes("TB") ? 1000 : 1);
 const memory = (p: PC["ram"]) => p.specs.GB * p.specs.sticks;
 const cheap = (a: Part, b: Part) => a.price - b.price;
-export function recommend(q: Preferences) {
+export function recommend(request: Preferences) {
+  const bundles = desk.filter(p=>p.type==="Monitor").flatMap(m=>desk.filter(p=>p.type!=="Monitor").map(k=>({items:[m,k],price:m.price+k.price}))).sort((a,b)=>a.price-b.price);
+  const reserve = request.peripherals ? bundles[0].price : 0;
+  const q = {...request,budget:request.budget-reserve};
   const [
     cpuWeight,
     gpuWeight,
@@ -105,34 +111,36 @@ export function recommend(q: Preferences) {
       }
       cache.set(c.family, platforms);
     }
-    for (const gpus of cards) {
+    const allowIntegrated = hasGraphics(cpus) && ["Any","Integrated"].includes(q.gpu) &&
+      !(q.use === "Gaming" && q.render === "Ray tracing");
+    for (const gpus of allowIntegrated ? [undefined,...cards] : cards) {
       let lowest = Infinity,
         seed: PC | undefined;
       for (const platform of cache.get(c.family)!) {
-        if (platform.cases.specs.gpuMM < gpus.specs.length) continue;
+        if (gpus && platform.cases.specs.gpuMM < gpus.specs.length) continue;
         const parts = {
           ...platform,
           cpus,
-          gpus,
+          ...(gpus ? {gpus} : {}),
           storage: storage[0],
           fans: fans[0],
         };
         const watts = Object.values(parts).reduce((s, p) => s + p.watts, 0);
         const psus = power.find(
           (p) =>
-            p.specs.output >= Math.max(gpus.specs.recommendedPSU, watts * 1.25),
+            p.specs.output >= Math.max(gpus?.specs.recommendedPSU ?? 0, watts * 1.25),
         );
         if (!psus) continue;
         const cost = Object.values(parts).reduce(
           (s, p) => s + p.price,
           psus.price,
         );
-        if (cost < lowest) {
+        if (cost < lowest && check({...parts,psus}).ok) {
           lowest = cost;
           seed = { ...parts, psus };
         }
       }
-      if (seed && check(seed).ok) {
+      if (seed) {
         minimum = Math.min(minimum, lowest);
         if (lowest <= q.budget) base.push(seed);
       }
@@ -140,18 +148,19 @@ export function recommend(q: Preferences) {
   }
   const results: {
     title: string;
+    extras: typeof desk;
+    combined: number;
     pc: PC;
     report: ReturnType<typeof check>;
     why: Record<Key, string>;
   }[] = [];
   const used = new Set<string>();
+  const candidates = new Map<string,PC>();
   for (const [index, title] of [
-    "Best Value",
-    "Balanced",
-    "Premium",
+    "Balanced", "Best Value", "Premium", ...Array.from({length:7},(_,i)=>"Alternative "+(i+1)),
   ].entries()) {
     const premium = index === 2;
-    const penalty = [0.00145, 0.00035, 0.00009][index];
+    const penalty = index === 1 ? 0.00145 : premium ? 0.00009 : 0.00035;
     const score = new Map<string, number>();
     for (const key of keys)
       for (const p of catalog[key]) {
@@ -185,7 +194,7 @@ export function recommend(q: Preferences) {
           ][resolutions.findIndex((r) => r === q.resolution)];
           const graphics =
             q.use === "Gaming" && fps
-              ? 2 * Math.log2(fps / 45)
+              ? 2.5 * Math.log2(fps / 45)
               : (tier - 1) * 0.63;
           points += gpuWeight * graphics + vramWeight * Math.log2(s.GB / 8);
         }
@@ -214,7 +223,7 @@ export function recommend(q: Preferences) {
           points += premium ? Math.min(s.output, 1000) / 110 : 0;
         score.set(p.id, points - penalty * p.price);
       }
-    if (index > 0)
+    if (index !== 1)
       for (const p of [...ram, ...storage]) {
         const ratio =
           "capacity" in p.specs
@@ -226,7 +235,29 @@ export function recommend(q: Preferences) {
         );
       }
     const value = (p: Part) => score.get(p.id)!;
-    const rank = (pc: PC) => keys.reduce((s, k) => s + value(pc[k]), 0);
+    const scores = new Map<PC,number>();
+    const rank = (pc: PC) => {
+      const saved = scores.get(pc);
+      if (saved !== undefined) return saved;
+      let points = Object.values(pc).reduce((s,p)=>s+value(p),0);
+      const cpu = pc.cpus;
+      if (!pc.gpus) {
+        if (q.use === "Office & school" || q.use === "Programming") points += 24;
+        else points -= q.use === "Gaming" ? 120 : 45;
+        if (q.use !== "Office & school") points += /8700G/.test(cpu.name) ? 16 : /8500G|5700G/.test(cpu.name) ? 12 : /GT$|3400G/.test(cpu.name) ? 8 : /3200G/.test(cpu.name) ? 5 : 0;
+      }
+      if (cpu.specs.family === "Ryzen 3000G") points -= 7;
+      if (q.use === "Gaming") {
+        if (balance(pc,q.resolution,q.use).cpuRisk) points -= q.resolution === "1080p" ? 18 : 10;
+        if (cpu.specs.socket === "AM5") points += 5;
+        if (cpu.name === "Ryzen 5 5500") points -= 4;
+        if (pc.gpus && cpu.name.includes("X3D") && (benchmark(pc.gpus)?.raster[1] ?? 0) < 80) points -= 11;
+        if (pc.gpus && size(pc.storage) < 500) points -= 5;
+      }
+      if (memory(pc.ram)<16 && q.use !== "Office & school") points -= 17;
+      scores.set(pc,points);
+      return points;
+    };
     const choices = {
       ...catalog,
       ram,
@@ -236,11 +267,21 @@ export function recommend(q: Preferences) {
       coolers,
       psus: power,
     };
-    const pool: PC[] = results.map((r) => r.pc);
+    const pool: PC[] = [];
     // Refine the highest ranked seeds using the full fit checker after each substitution.
-    for (const seed of [...base]
-      .sort((a, b) => rank(b) - rank(a))
-      .slice(0, 60)) {
+    // Never let one platform's starting memory capacity crowd out cheaper
+    // CPU/GPU pairs before they have had a chance to upgrade their RAM.
+    const seeds = new Set<PC>();
+    if (index < 3) {
+      const ordered = [...base].sort((a,b)=>rank(b)-rank(a));
+      const groups = new Set<string>();
+      for (const p of ordered) {
+        const group = [p.cpus.specs.socket, benchmark(p.gpus)?.model, p.cpus.specs.cores].join("/");
+        if (!groups.has(group) || seeds.size < 50) seeds.add(p);
+        groups.add(group);
+      }
+    }
+    for (const seed of seeds) {
       let pc = seed;
       for (const k of [
         "ram",
@@ -269,12 +310,12 @@ export function recommend(q: Preferences) {
       }
       pool.push(pc, seed);
       const remaining = q.budget - check(pc).total;
-      if (pc === seed || pool.length < 12)
-        for (const key of ["fans", "storage", "psus"] as const) {
-          const alt = choices[key].find(
+      if (base.length < 15)
+        for (const key of ["fans", "storage", "psus", "cases","ram","coolers","motherboards"] as const) {
+          const options = choices[key].filter(
             (p) => p.id !== pc[key].id && p.price <= remaining + pc[key].price,
           );
-          if (alt) {
+          for (const alt of options.slice(0,12)) {
             const other = { ...pc, [key]: alt },
               v = check(other);
             if (
@@ -286,15 +327,17 @@ export function recommend(q: Preferences) {
           }
         }
     }
-    const id = (pc: PC) => keys.map((k) => pc[k].id).join("/");
-    const sorted = pool
+    const id = (pc: PC) => keys.map((k) => pc[k]?.id).join("/");
+    if(index < 3) for(const p of pool) candidates.set(id(p),p);
+    const sorted = [...candidates.values()]
       .sort((a, b) => rank(b) - rank(a))
       .filter((pc) => !used.has(id(pc)));
     const pc =
-      sorted.find((p) =>
+      sorted.find(p => rank(p) >= rank(sorted[0])-6 && results.every(r => r.pc.cpus.name !== p.cpus.name || benchmark(r.pc.gpus)?.model !== benchmark(p.gpus)?.model)) ??
+      sorted.find((p) => rank(p) >= rank(sorted[0])-9 &&
         results.every((r) =>
           ["cpus", "gpus", "ram", "storage"].some(
-            (k) => p[k as Key].id !== r.pc[k as Key].id,
+            (k) => p[k as Key]?.name !== r.pc[k as Key]?.name,
           ),
         ),
       ) ?? sorted[0];
@@ -308,7 +351,7 @@ export function recommend(q: Preferences) {
         pc.cpus.specs.socket +
         " for " +
         q.use.toLowerCase(),
-      gpus:
+      gpus: !pc.gpus ? "Integrated graphics · Connect your monitor to the motherboard" :
         pc.gpus.specs.GB +
         " GB VRAM · " +
         Number((pc.cases.specs.gpuMM - pc.gpus.specs.length).toFixed(1)) +
@@ -337,7 +380,9 @@ export function recommend(q: Preferences) {
       fans:
         report.plan.notes.fans + " · " + pc.fans.specs.lighting + " lighting",
     };
-    results.push({ title, pc, report, why });
+    const affordable = bundles.filter(b=>b.price + report.total <= request.budget);
+    const bundle = request.peripherals ? affordable[index % affordable.length] : undefined;
+    results.push({ title, pc, report, why, extras: bundle?.items ?? [], combined: report.total + (bundle?.price ?? 0) });
   }
-  return { minimum, results };
+  return { minimum: minimum + reserve, results };
 }

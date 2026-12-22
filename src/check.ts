@@ -1,5 +1,5 @@
 import { placement } from "./placement.ts";
-import { catalog, keys } from "./catalog.ts";
+import { availableCatalog as catalog, availability, hasGraphics, keys } from "./catalog.ts";
 import type { Build } from "./catalog";
 export function check(b: Build) {
   const errors: string[] = [],
@@ -23,6 +23,7 @@ export function check(b: Build) {
   };
   for (const [key, fields] of Object.entries(required)) {
     const p = b[key as keyof Build];
+    if (!p && key === "gpus" && hasGraphics(b.cpus)) continue;
     if (!p) missing.push(key);
     else
       for (const f of fields) {
@@ -101,6 +102,8 @@ export function check(b: Build) {
   if (c && f && !f.sockets?.includes(c.socket))
     errors.push("Cooler lacks a " + c.socket + " mount.");
   const plan = placement(b);
+  if (!g && hasGraphics(b.cpus)) plan.manual.unshift("Connect the display to the motherboard video output. Integrated graphics share system memory.");
+  if (c?.family === "Ryzen 3000G" && m) warnings.push("Prime A520M-K needs BIOS 2803 or newer for this processor. Verify with the seller.");
   errors.push(...plan.collisions);
   warnings.push(...plan.warnings);
   if (b.storage && m && b.storage.specs.interface !== "M.2 NVMe")
@@ -116,6 +119,9 @@ export function check(b: Build) {
   if (f?.type === "Liquid AIO" && f.radiator !== 120 * f.fans)
     errors.push("Radiator span does not match the modeled fan array.");
   const parts = Object.values(b).filter(Boolean);
+  for (const part of parts) {
+    if (availability[part.id]) warnings.push(part.name + " · " + availability[part.id] + ". Price is historical.");
+  }
   const watts = parts.reduce((s, p) => s + (p.watts || 0), 0),
     total = parts.reduce((s, p) => s + p.price, 0);
   const recommended = Math.max(Math.ceil(watts * 1.25), g?.recommendedPSU || 0),

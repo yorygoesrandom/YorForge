@@ -14,6 +14,7 @@ import {
 import { Performance } from "../Performance";
 import { initial, type Lab } from "./Lab";
 import { mountPlan } from "../chassis";
+import { coolingEstimate } from "../hardware";
 import { placement } from "../placement";
 import { Suspense, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
@@ -215,10 +216,12 @@ export default function Scene({
     }
   };
   const [lab, configure] = useState(initial),
-    standard = sequence(lab),
+    standard = sequence(lab).filter(k => build[k]),
     loop = lab.mode === "Loop",
     tank = lab.mode === "Tank",
     experimental = loop || tank;
+  const cooling = coolingEstimate(build as Required<Build>, fanLayout.start, fanLayout.reverse,
+    tune(s,"Case").speed, tune(s,"CPU").speed, loop);
   const allowed =
     build.cases?.specs.topRadiators?.includes(360) &&
     ["AM4", "AM5", "LGA1700"].includes(build.cpus!.specs.socket);
@@ -259,6 +262,18 @@ export default function Scene({
   const [cable, plug] = useState(0);
   const [prepared, prepare] = useState(false);
   const [waiting, promptAction] = useState(false);
+  const [missed, setMissed] = useState(false);
+  const lessons: Record<Key, string> = {
+    cpus: "If the CPU rocks, stop. Line up the corner triangle and socket notches before lowering it.",
+    motherboards: "Check the rear ports and each screw hole. Remove any extra standoff under the board before fastening it.",
+    ram: "If a clip stays open, compare the notch with the slot divider. Press evenly at both ends.",
+    gpus: "If the card sits crooked, check the rear slot covers and the PCIe latch before reseating it.",
+    storage: "Insert the drive at an angle, then lower the free end onto the matching standoff.",
+    fans: "Look for the airflow arrow on the frame. Leave the intake and exhaust clear of cables.",
+    coolers: "Check the mounting kit and remove protective film. Tighten opposite screws in small turns.",
+    psus: "Check that the fan faces a vent and use the modular cables supplied for this power supply.",
+    cases: "Check the panel tabs before sliding the cover into place.",
+  };
   const order = custom ?? standard;
   const guided = step >= 0,
     current = order[step],
@@ -290,10 +305,12 @@ export default function Scene({
             ? "Turn screwdriver"
             : null;
   function manualDrop() {
+    setMissed(false);
     if (action && !prepared) promptAction(true);
     else move(true);
   }
   function startInstall() {
+    setMissed(false);
     promptAction(false);
     prepare(true);
     move(true);
@@ -310,6 +327,7 @@ export default function Scene({
     return true;
   }
   function begin(n: number) {
+    setMissed(false);
     promptAction(false);
     prepare(false);
     plug(0);
@@ -393,6 +411,7 @@ export default function Scene({
                               prepared,
                               stopCamera: rig.stop,
                               drop: manualDrop,
+                              missed: () => setMissed(true),
                               moving,
                               cue: sound.play,
                               done: () => {
@@ -551,6 +570,9 @@ export default function Scene({
                 <span className="text-cyan-300">Intake · {intakes}</span>{" / "}
                 <span className="text-orange-300">Exhaust · {running.length - intakes + (loop ? (tune(s, "CPU").speed ? 3 : 0) : radiatorFans)}</span>
                 {" · Active case and radiator fans. Illustrative paths only."}
+                <br />
+                {cooling.balance} · ~{cooling.heat} W estimated component load.
+                {" "}Balance uses fan size and speed. Filters, radiator resistance and room temperature vary.
                 {build.cases?.name.includes("Velox") && " · Air passes around the front glass through side vents."}
                 {side && (fanLayout.reverse
                   ? " · Kit direction reversed. Stock fans keep their original direction."
@@ -708,15 +730,22 @@ export default function Scene({
                       <p>
                         {cable === 0
                           ? "Drag the motherboard power harness to the board socket."
-                          : cable === 1
+                          : cable === 1 && build.gpus
                             ? "Connect the graphics card power lead."
-                            : "Power leads connected. Close the panel to finish."}
+                            : build.gpus ? "Power leads connected. Close the panel to finish." : "Power connected. Plug your display into the motherboard."}
                       </p>
                     </>
                   )}
                 </>
               )}
             </div>
+            {!moving && !waiting && (
+              <details key={step + "-" + missed} open={missed} className="studio-fold">
+                <summary>{missed ? "Missed the mount · Try again" : "What if it doesn’t fit?"}</summary>
+                <p>{part ? lessons[current] : tank ? "Keep the chamber sealed before starting circulation." : "Match the connector key and latch. CPU and GPU power leads are not interchangeable."}</p>
+                {missed && <p>Drag the blue marker to Fit and release when the target turns green.</p>}
+              </details>
+            )}
             {part && !moving && !waiting && (
               <p>
                 Drag the part or blue marker onto its mount. Release when it
@@ -788,7 +817,7 @@ export default function Scene({
                     onChange={(e) => inspect((e.target.value as Key) || null)}
                   >
                     <option value="">Full assembly</option>
-                    {keys.map((k) => (
+                    {keys.filter(k => build[k]).map((k) => (
                       <option key={k} value={k}>
                         {build[k]?.category} · {build[k]?.brand}{" "}
                         {build[k]?.name} · {build[k]?.color}
@@ -875,7 +904,7 @@ export default function Scene({
                         <p>
                           Dedicated tank · External power ·{" "}
                           {lab.two
-                            ? "Vapor rises from CPU and GPU surfaces. Condensate drips from the overhead coil."
+                            ? "Vapor rises from submerged components. Condensate drips from the overhead coil."
                             : "A pump circulates liquid through the side heat exchanger and bottom manifold."}{" "}
                           External heat rejection is off-screen. Tank dimensions
                           and material compatibility are unverified. No case,
@@ -887,7 +916,7 @@ export default function Scene({
                         {toggle("Hardline", "Soft tubing", lab.soft, (soft) =>
                           change({ soft }),
                         )}
-                        {toggle("CPU only", "CPU + GPU", lab.gpu, (gpu) =>
+                        {build.gpus && toggle("CPU only", "CPU + GPU", lab.gpu, (gpu) =>
                           change({ gpu }),
                         )}
                         {toggle(
@@ -989,7 +1018,7 @@ export default function Scene({
                 <details open className="studio-fold">
                 <summary>Fan speed & lighting</summary>
                 <div className="flex gap-1 my-3 flex-wrap">
-                  {(["All", "Case", "CPU", "GPU", "Memory"] as const).map(
+                  {(["All", "Case", "CPU", "GPU", "Memory"] as const).filter(z => z !== "GPU" || build.gpus).map(
                     (z) => (
                       <button
                         key={z}

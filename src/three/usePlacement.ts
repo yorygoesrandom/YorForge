@@ -8,6 +8,7 @@ export type Placement = {
   free: boolean;
   stopCamera: () => void;
   drop: () => void;
+  missed: () => void;
 };
 export function usePlacement(
   group: RefObject<Group>,
@@ -119,7 +120,7 @@ export function usePlacement(
         else origin.current.set(0, 0, 0.35);
         group.current.position.copy(origin.current);
         latest.current.drop();
-      }
+      } else if (e.type === "pointerup") latest.current.missed();
     }
     canvas.addEventListener("pointerdown", down, true);
     canvas.addEventListener("pointermove", move, true);

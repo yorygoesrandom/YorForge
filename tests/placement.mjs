@@ -3,6 +3,36 @@ import assert from "node:assert/strict";
 import { check, fixes } from "../src/check.ts";
 import { catalog, demo, showroom } from "../src/catalog.ts";
 import { mountPlan, chassisProfiles } from "../src/chassis.ts";
+import { boardSize, radiatorSize, clearances, coolingEstimate } from "../src/hardware.ts";
+import { availableCatalog, availability } from "../src/catalog.ts";
+
+test("Manufacturer dimensions and side panel interference", () => {
+  assert.equal(boardSize(catalog.motherboards.find(p => p.name === "B650M Gaming WiFi")).width, 226);
+  const rad = radiatorSize(catalog.coolers.find(p => p.name.includes("A13")));
+  assert.deepEqual([rad.length, rad.width, rad.thickness, rad.hose], [277,119.6,27.2,390]);
+  const card = {...demo.gpus, specs: {...demo.gpus.specs, width: 170}};
+  assert(clearances({...demo, gpus: card}).some(message => message.includes("glass")));
+});
+
+test("Fan balance responds to kit direction, speed and radiator fans", () => {
+  const pc = {...demo, cases: catalog.cases.find(p=>p.name === "6500D Airflow"),
+    fans: catalog.fans.find(p => p.specs.count === 1),
+    coolers: catalog.coolers.find(p => p.name.includes("A13"))};
+  const normal = coolingEstimate(pc,0,false,100,50,false);
+  const reversed = coolingEstimate(pc,0,true,100,50,false);
+  assert.equal(normal.intake, 1);
+  assert.equal(normal.exhaust, 1);
+  assert.equal(reversed.intake, 0);
+  assert.equal(reversed.exhaust, 2);
+  assert.equal(coolingEstimate(pc,0,true,0,0,false).balance, "Case fans stopped");
+});
+
+test("Unavailable parts remain readable only in the full catalog", () => {
+  for (const id of Object.keys(availability)) {
+    assert(Object.values(catalog).flat().some(p => p.id === id));
+    assert(!Object.values(availableCatalog).flat().some(p => p.id === id));
+  }
+});
 test("Factory mounts, kit rotation and roof replacement", () => {
   const forge = "MAG Forge 120A Airflow";
   assert.equal(mountPlan(forge, 1, false).length, 6);

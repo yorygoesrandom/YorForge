@@ -491,5 +491,175 @@
       "lighting": "ARGB"
     },
     "color": "White"
+  },
+  {
+    "id": "dq-55098220020005",
+    "name": "UNI FAN SL Infinity Flex ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 5495,
+    "watts": 15,
+    "image": "/products/dq-55098220020005.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-sl-infinity-flex-120mm-3-in-1-pack-cooling-fan-black-12slin1f3b-white-12slin1f3w?variant=55098220020005",
+    "model": "dq-55098220020005",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-55098220052773",
+    "name": "UNI FAN SL Infinity Flex ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 5495,
+    "watts": 15,
+    "image": "/products/dq-55098220052773.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-sl-infinity-flex-120mm-3-in-1-pack-cooling-fan-black-12slin1f3b-white-12slin1f3w?variant=55098220052773",
+    "model": "dq-55098220052773",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-55098058277157",
+    "name": "UNI FAN SL Infinity Flex Reverse ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 5495,
+    "watts": 15,
+    "image": "/products/dq-55098058277157.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-sl-infinity-flex-reverse-120mm-3-in-1-pack-cooling-fan-black-12rslin1f3b-white12rslin1f3w?variant=55098058277157",
+    "model": "dq-55098058277157",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-55098058309925",
+    "name": "UNI FAN SL Infinity Flex Reverse ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 5495,
+    "watts": 15,
+    "image": "/products/dq-55098058309925.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-sl-infinity-flex-reverse-120mm-3-in-1-pack-cooling-fan-black-12rslin1f3b-white12rslin1f3w?variant=55098058309925",
+    "model": "dq-55098058309925",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54963697746213",
+    "name": "UNI FAN TL Flex Reverse ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 5480,
+    "watts": 15,
+    "image": "/products/dq-54963697746213.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-tl-flex-120-reverse-3x120mm-black-12rtl1f3b-white-12rtl1f3w?variant=54963697746213",
+    "model": "dq-54963697746213",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54963735724325",
+    "name": "UNI FAN TL Flex Reverse ×3",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 5480,
+    "watts": 15,
+    "image": "/products/dq-54963735724325.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-tl-flex-120-reverse-3x120mm-black-12rtl1f3b-white-12rtl1f3w?variant=54963735724325",
+    "model": "dq-54963735724325",
+    "specs": {
+      "count": 3,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-54932899660069",
+    "name": "UNI FAN TL Flex Reverse ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 1640,
+    "watts": 5,
+    "image": "/products/dq-54932899660069.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-tl-flex-reverse-120mm-single-cooling-fan-black-g9f-12rtl1f1b-00-white-g9f-12rtl1f1w-00?variant=54932899660069",
+    "model": "dq-54932899660069",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-54932899692837",
+    "name": "UNI FAN TL Flex Reverse ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 1640,
+    "watts": 5,
+    "image": "/products/dq-54932899692837.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-tl-flex-reverse-120mm-single-cooling-fan-black-g9f-12rtl1f1b-00-white-g9f-12rtl1f1w-00?variant=54932899692837",
+    "model": "dq-54932899692837",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-53617045340453",
+    "name": "UNI FAN SL Infinity Flex Reverse ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 1750,
+    "watts": 5,
+    "image": "/products/dq-53617045340453.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-sl-infinity-flex-reverse-120mm-cooling-fan-black-12rslin1f1b-white-12rslin1f1w?variant=53617045340453",
+    "model": "dq-53617045340453",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53617045373221",
+    "name": "UNI FAN SL Infinity Flex Reverse ×1",
+    "brand": "Lian Li",
+    "category": "Case Fans",
+    "price": 1750,
+    "watts": 5,
+    "image": "/products/dq-53617045373221.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-uni-fan-sl-infinity-flex-reverse-120mm-cooling-fan-black-12rslin1f1b-white-12rslin1f1w?variant=53617045373221",
+    "model": "dq-53617045373221",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
   }
 ]

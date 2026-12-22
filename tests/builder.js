@@ -37,7 +37,7 @@ try {
   await page.getByLabel("Sort products").selectOption("Price ↑");
   assert.equal(
     await page.locator(".pick-action b").first().innerText(),
-    "₱5,995",
+    "₱3,475",
   );
   for (const width of [1440, 1024, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -74,7 +74,7 @@ try {
     .click();
   assert.equal(await page.locator("header b").innerText(), "0 complete");
   await page.getByRole("heading", { name: /Select GPU/ }).waitFor();
-  assert.match(await page.locator(".mobile-build").innerText(), /Next · GPU/);
+  assert.match(await page.locator(".mobile-build").innerText(), /Next · Motherboard/);
   await page.locator(".mobile-build").click();
   await page.getByRole("heading", { name: "Compatibility" }).waitFor();
   assert.deepEqual(errors, []);

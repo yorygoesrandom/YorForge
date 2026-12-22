@@ -50,7 +50,7 @@ try {
   await click("Generate builds");
   await page.getByText("Balanced", { exact: true }).waitFor();
   await shot("auto");
-  assert.equal(await page.locator("#matches article").count(), 3);
+  assert.equal(await page.locator("#matches article").count(), 10);
   await click("Use & view in 3D");
   await page.getByRole("button", { name: "Guided assembly" }).waitFor();
   assert.equal(await page.locator("header b").innerText(), "1 complete");

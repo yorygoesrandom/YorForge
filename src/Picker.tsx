@@ -1,9 +1,10 @@
+import { hasGraphics } from "./catalog";
 import { PartTip } from "./Yory";
 import Comparison from "./Comparison";
-import { Search, Plus, Check, ArrowLeftRight, Scale, X } from "lucide-react";
+import { Search, Plus, Check, ArrowLeftRight, Scale, X, Heart } from "lucide-react";
 import { useState } from "react";
 import {
-  catalog,
+  availableCatalog as catalog,
   money,
   specs,
   type Key,
@@ -33,6 +34,21 @@ export function Picker({
   onPick: (p: Part) => void;
 }) {
   const all: Part[] = catalog[category];
+  const store = "yorforge.favorites.v1";
+  const [favorites, save] = useState<string[]>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem(store) || "[]");
+      return Array.isArray(value) ? value.filter(id => typeof id === "string") : [];
+    } catch { return []; }
+  });
+  const [integrated, integratedOnly] = useState(false);
+  const [only, limit] = useState(false);
+  const [failed, warn] = useState(false);
+  function favorite(id: string) {
+    const next = favorites.includes(id) ? favorites.filter(k => k !== id) : [...favorites, id];
+    save(next);
+    try { localStorage.setItem(store, JSON.stringify(next)); warn(false); } catch { warn(true); }
+  }
   const [query, search] = useState(""),
     [cooling, setCooling] = useState("All"),
     [finish, paint] = useState(""),
@@ -42,6 +58,8 @@ export function Picker({
     [pair, mark] = useState<Part[]>([]);
   const [comparing, showComparison] = useState(false);
   function reset() {
+    limit(false);
+    integratedOnly(false);
     paint("");
     filter("");
     search("");
@@ -57,6 +75,8 @@ export function Picker({
   const baseline = check(rest).errors;
   const products = all.filter(
     (p) =>
+      (!integrated || hasGraphics(p as Build["cpus"])) &&
+      (!only || favorites.includes(p.id)) &&
       (!finish || finish === p.color) &&
       (cooling === "All" || ("type" in p.specs && p.specs.type === cooling)) &&
       (!brand || p.brand === brand) &&
@@ -150,6 +170,10 @@ export function Picker({
           ))}
         </select>
       </div>
+      {category === "cpus" && <label className="my-3 flex items-center gap-2 text-sm text-teal-200">
+        <input className="!w-auto" type="checkbox" checked={integrated} onChange={e=>integratedOnly(e.target.checked)} />
+        Show only CPUs with integrated graphics
+      </label>}
       <div className="filter-bottom">
         <label className="text-sm text-slate-300 flex gap-2 items-center">
           <input
@@ -160,8 +184,11 @@ export function Picker({
           />
           Only show compatible choices
         </label>
+        <button className="plain wish-filter" aria-pressed={only} onClick={() => limit(!only)}>
+          <Heart /> Favorites · {all.filter(p => favorites.includes(p.id)).length}
+        </button>
         {products.length > 0 &&
-          (query ||
+          (integrated || only || query ||
             finish ||
             brand ||
             match ||
@@ -172,9 +199,10 @@ export function Picker({
             </button>
           )}
       </div>
+      {failed && <p role="alert">Favorites couldn’t be saved on this device.</p>}
       {!products.length && (
         <article>
-          <p>No matches. Try another finish or check existing conflicts.</p>
+          <p>{only ? "No favorites match in this category. Use the heart on a part to save it here." : "No matches. Try another finish or check existing conflicts."}</p>
           <button onClick={reset}>Clear filters</button>
         </article>
       )}
@@ -214,6 +242,10 @@ export function Picker({
             key={p.id}
             className={"product " + (selected?.id === p.id ? "chosen " : "") + (issues.length ? "has-conflict" : "")}
           >
+            <button className="heart" aria-pressed={favorites.includes(p.id)}
+              aria-label={"Favorite " + p.name + " " + p.color} onClick={() => favorite(p.id)}>
+              <Heart fill={favorites.includes(p.id) ? "currentColor" : "none"} />
+            </button>
             <ProductPhoto
               part={p}
               category={category}
@@ -223,7 +255,7 @@ export function Picker({
             <div className="part-info">
               <small>{p.brand}</small>
               {issues.length > 0 && <span className="fit-flag">Conflict</span>}
-              <h3>{p.name}</h3>
+              <h3>{p.name}</h3>{p.category === "CPU" && <small className="text-cyan-200">{hasGraphics(p as typeof build.cpus) ? "Integrated graphics · GPU optional" : "Requires graphics card"}</small>}
               <div className="flex items-center gap-2 mt-2 text-sm text-slate-300">
                 {p.color !== "Standard" && (
                   <span

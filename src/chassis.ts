@@ -25,7 +25,7 @@ export type Point = [number, number, number];
 export const rearY = 1.04;
 export const roofZ = 0.27;
 export const roofSpan = (profile: Profile) => profile.compact || profile.roof ? 2.4 : 3.6;
-export const roofX = (span: number) => span > 3 ? 0.08 : -0.13;
+export const roofX = (span: number) => span > 3 ? 0.14 : -0.13;
 type Mount = {
   face: "Front" | "Side" | "Rear" | "Shroud" | "Roof";
   position: Point;

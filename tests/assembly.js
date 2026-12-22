@@ -32,7 +32,8 @@ try {
       await buildFixture(page, click);
       await click("View my PC in 3D");
     } else {
-      await page.reload();
+      page.once("dialog", d => d.accept());
+      await click("Reset Build");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await click("Start Building");
       for (let i = 0; i < 9; i++) await click("Select");

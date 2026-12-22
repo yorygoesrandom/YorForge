@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { catalog } from "../src/catalog.ts";
+import { boardSize, radiatorSize } from "../src/hardware.ts";
 import { chassisProfiles, rearY, roofSpan, roofX, roofZ } from "../src/chassis.ts";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -315,8 +316,8 @@ function chassis(p, c) {
       for (const sy of [-2.02, 2.02]) screw(sx, sy, 1.152, 0.05);
 }
 function motherboard(p, c) {
-  const w = p.specs.slots === 2 ? 2.02 : 2.44,
-    h = p.specs.format === "ATX" ? 3.05 : 2.44;
+  const board = boardSize(p);
+  const w = board.width / 100, h = board.height / 100;
   const left = -w / 2,
     top = h / 2,
     stone = p.color === "White" ? alu : alloy;
@@ -337,7 +338,14 @@ function motherboard(p, c) {
   header(left + 0.53, top - 0.075, 4, false);
   box(carbon, 0.43, top - 0.067, 0.061, 0.133, 0.056, 0.07);
   each(4, i => box(gold, 0.39 + i * 0.026, top - 0.067, 0.125, 0.008, 0.008, 0.072));
-  const socket = left + (w < 2.1 ? 1.03 : 1.26);
+  const socket = left + board.socketOffset / 100;
+  const plated = /AORUS|Mortar|Tomahawk/i.test(p.name);
+  if (plated) {
+    box(stone, left + 1.18, top - 1.637, 0.104, 0.93, 0.22, 0.086, 0.014);
+    each(6,i=>box(p.color === "White" ? steel : alloy,left+0.85+i*0.1,top-1.637,0.152,0.04,0.18,0.012,0,-0.32));
+  }
+  if (/WiFi| AX/i.test(p.name))
+    for (const offset of [0.32,0.44]) disc(gold,left-0.052,top-1.51,offset-0.18,0.04,0.177,"x");
   box(steel, socket, top - 0.85, 0.062, 0.556, 0.58, 0.06);
   box(stone, left + 0.188, top - 0.665, 0.141, 0.34, 1.269, 0.245, 0.028);
   each(14, (i) =>
@@ -424,7 +432,16 @@ function graphics(p, c) {
     w = length / 100,
     d = width / 100,
     h = thickness / 100;
-  const coat = p.color === "White" ? 0xc3c8d0 : alloy;
+  const coat = p.color === "White" ? 0xc3c8d0 : /TUF|Astral/.test(p.name) ? 0x59616b : alloy;
+  const accent = /PULSE/.test(p.name) ? 0x982835 : /Eagle/i.test(p.name) ? 0x536f86 : coat;
+  const endVents = p.specs.fans >= 3 ? 8 : 5;
+  each(endVents, i => box(carbon, w/2 - 0.12 - i*0.043, h/2, 0, 0.022, 0.018, d*0.64));
+  box(accent, w*0.24, h*0.31, d/2+0.02, w*0.39, 0.019, 0.021);
+  each(p.specs.fans === 4 ? 5 : 4, i => {
+    const z = (i-1.5)*0.19;
+    box(carbon, -w/2-0.015, 0, z, 0.045, 0.081, 0.155);
+    box(dark, -w/2-0.04, 0, z, 0.014, 0.05, 0.126);
+  });
   box(0x12151d, 0, 0, 0, w - 0.04, h - 0.116, d - 0.044, 0.028);
   box(c, 0, h / 2 - 0.036, 0, w, 0.06, d, 0.019);
   box(c, 0, -h / 2 + 0.024, 0, w, 0.05, d, 0.017);
@@ -534,7 +551,8 @@ function cooling(p, c) {
   const s = p.specs;
   if (s.radiator) {
     const span = s.radiator / 100;
-    ventPanel("y", c, [0, 0, 0], [span + 0.24, 0.25, 1.21], [0, 0, span, 1.1], false);
+    const rad = radiatorSize(p);
+    ventPanel("y", c, [0, 0, 0], [rad.length/100, rad.thickness/100, rad.width/100], [0, 0, span, 1.1], false);
     const fins = Math.round(span * 32);
     each(fins, i => box(alloy, (i + 0.5) * span / fins - span / 2, 0, 0, 0.009, 0.224, 1.1));
     each(6, i => box(dark, 0, 0, -0.5 + i * 0.2, span, 0.244, 0.028));
@@ -554,10 +572,16 @@ function cooling(p, c) {
       for (const x of [-1, 1]) screw((x * span) / 2, 0.075 * side, 0.62, 0.019);
   } else {
     const h = s.height / 100;
+    const pipes = p.name.includes("A510") ? 5 : 4;
+    const spread = p.name.includes("A510") ? 0.61 : p.name.includes("A410") ? 0.53 : 0.48;
+    for (const side of signs) each(pipes, i => {
+      const y = -0.4 + i * 0.8/(pipes-1);
+      disc(p.color === "White" ? alu : steel, side*spread*0.33, y, h/2, 0.032, 0.048);
+    });
     each(37, (i) =>
       box(
         i % 3 ? c : alloy,
-        -0.224 + i * 0.0124,
+        (i / 36 - 0.5) * (spread - 0.04),
         0,
         0,
         0.008,
@@ -565,7 +589,7 @@ function cooling(p, c) {
         h - 0.127,
       ),
     );
-    box(c, 0, 0, h / 2 - 0.03, 0.5, 1.2, 0.055, 0.022);
+    box(c, 0, 0, h / 2 - 0.03, spread, 1.2, 0.055, 0.022);
     for (const side of signs)
       each(5, (i) =>
         box(steel, side * 0.243, -0.49 + i * 0.245, 0, 0.018, 0.034, h - 0.095),
@@ -588,14 +612,14 @@ function fan(p, c) {
   outline.holes.push(bore);
   add(
     new T.ExtrudeGeometry(outline, {
-      depth: 0.306,
+      depth: p.name.includes("Flex") ? 0.36 : 0.306,
       bevelEnabled: false,
       curveSegments: 24,
     }),
     c,
     0,
     0,
-    -0.203,
+    p.name.includes("Flex") ? -0.257 : -0.203,
   );
   for (const i of signs)
     for (const j of signs) screw(0.859 * i, 0.859 * j, 0.105, 0.063);

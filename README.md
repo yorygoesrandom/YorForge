@@ -16,7 +16,14 @@ Use Node.js 24 and npm. Run `npm ci` followed by `npm run dev`. Open the address
 - **Start Building** starts manual selection. Picking the first item in each category makes a compatible build. The ROG Astral RTX 5090 exceeds the MSI MAG Forge 120A clearance. Select a larger case and check the PSU recommendation.
 - **My Build** opens the report from any page. Errors and missing parts block simulation. A PSU with positive but insufficient reserve triggers a warning.
 - **Finish build** captures the current view, including highlights. Choose Full assembly and reset the camera first for a clean shot. The summary accepts a build name and exports locally.
-- Selections live in memory. Refreshing or confirming Reset Build clears the session. The demo shares lighting and motion preferences with the builder.
+- The builder keeps the latest draft and favorites in this browser when storage is available. Reset Build clears the current draft. Undo and Redo cover the last 40 part changes until refresh. Save separate builds in the library.
+- Use Quick tour for help, or Share parts for a link containing only catalog IDs. Opening a link asks before replacing a draft. Find compatible upgrades compares GPU and memory replacements against a budget on the compatibility report.
+
+## Budget builds
+
+Choose a CPU marked Integrated graphics and use Keep integrated graphics to skip the graphics card. The simulator omits the card and its cable. Use the motherboard video output. Verify BIOS support before ordering, especially for Ryzen 3000G on the Prime A520M-K.
+
+Auto Builder compares up to ten distinct tower configurations. Its workload scores use reference GPU performance, CPU characteristics, memory and storage goals, power and price. The bottleneck check is a screening rule. It cannot measure real game performance. Optional desk bundles include a monitor and a keyboard/mouse set in the budget. Accessories stay on the shopping comparison page.
 
 ## Verification
 
@@ -31,7 +38,7 @@ Commit the source and lockfile to a GitHub repository. In Vercel import that rep
 ## Model and catalog assumptions
 
 
-The active catalog has 245 variants across nine categories. Each product links to the exact DynaQuest PC variant and has a local photo. Prices are a snapshot in PHP from December 21, 2026. All selected variants were marked available in that feed. Retail availability does not guarantee continuing production or represent every country. Products outside the verified selection are omitted. In particular, some older examples were retired from the picker when they could not be matched to available listings.
+The December 22, 2026 DynaQuest PC snapshot has 259 selectable variants across nine categories, with local product photos and PHP prices. Two PSU records and a white Thermalright fan kit remain for restoring builds. The RM650e was out of stock and the CX550 listing was missing. Neither status confirms a manufacturer discontinuation. This snapshot covers one Philippine retailer.
 
 Run `node scripts/check-stock.mjs` with Node 24 and network access to audit the current public product feed. The command reports missing or unavailable variants, changed links and PHP price changes. It leaves the local catalog intact. Review changes before updating the JSON files. Use the manufacturer’s end-of-life notices to distinguish discontinued products from temporary stock shortages. Keep distinct IDs, photos and colors for separately sold finishes. When adding a market, record the source and use an independent ID prefix. The app makes no retailer calls in the browser.
 
@@ -53,7 +60,7 @@ Inspect CPU Cooler to see the radiator from below. LCDs show the simulator name 
 
 ## 3D model development
 
-Run `npm run models` with Node 24 to rebuild the case and part meshes in public/models, the model index in src/three/models.json and the logo paths in src/three/marks.json. The checked-in files work without running the generator. The catalog model ID selects a file. Model geometry is shared across products with matching dimensions and finishes. The current index references 61 shared binary glTF files covering all nine hardware categories. Use `npm test` to parse every referenced GLB and validate its bounds.
+Run `npm run models` with Node 24 to rebuild the case and part meshes in public/models, the model index in src/three/models.json and the logo paths in src/three/marks.json. The checked-in files work without running the generator. The catalog model ID selects a file. Model geometry is shared across products with matching dimensions and finishes. The current index references 74 shared binary glTF files covering all nine hardware categories. Use `npm test` to parse every referenced GLB and validate its bounds.
 
 These are custom approximations based on photos and product dimensions. Each unit in the simulator represents approximately 100 mm. Small internal details and component offsets are illustrative. The case height scales the assembly, including some components. The model is unsuitable for measuring physical clearance. Cooler pumps, cable routing, glass, fans, glow, labels and moving parts are layered in the scene. Studio.tsx creates a local reflection environment. No third-party asset requests are needed at runtime.
 

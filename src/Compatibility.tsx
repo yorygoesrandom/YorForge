@@ -8,7 +8,7 @@ import {
   Undo2,
   ArrowRightLeft,
 } from "lucide-react";
-import { type Build, keys, catalog, money } from "./catalog";
+import { type Build, requiredKeys, keys, catalog, money } from "./catalog";
 import { check, fixes } from "./check";
 import "./compatibility.css";
 
@@ -92,7 +92,7 @@ export function Compatibility({
         <Icon size={32} />
         <div>
           <h3>{status}</h3>
-          {keys.length - missing.length}/{keys.length} parts · {errors.length}{" "}
+          {requiredKeys(build).length - missing.length}/{requiredKeys(build).length} parts · {errors.length}{" "}
           conflict{errors.length === 1 ? "" : "s"} · {warnings.length} warning
           {warnings.length === 1 ? "" : "s"}
         </div>

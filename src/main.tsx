@@ -1,4 +1,6 @@
 import { Loading } from "./Yory";
+import { BuilderTools, Share, Upgrades } from "./WorkshopTools";
+import { change, decodeParts, draftKey, encodeParts, restoreDraft, sharePrefix } from "./buildSession";
 import Library, { useBuildCount } from "./Library";
 import { Save } from "lucide-react";
 import Guide from "./Guide";
@@ -6,7 +8,7 @@ import { Compatibility } from "./Compatibility";
 import { BuildSummary } from "./BuildSummary";
 import { Workshop } from "./Workshop";
 import { randomBuild } from "./randomBuild";
-import { Performance } from "./Performance";
+import { Performance, Bottlenecks } from "./Performance";
 import { AutoBuilder } from "./AutoBuilder";
 import type { Settings } from "./three/Tower";
 import { Picker } from "./Picker";
@@ -38,7 +40,7 @@ import {
   Snowflake,
   Gpu,
 } from "lucide-react";
-import { catalog, keys, money, specs, type Build, type Key } from "./catalog";
+import { catalog, requiredKeys, keys, money, specs, type Build, type Key } from "./catalog";
 import { check } from "./check";
 import "./style.css";
 import "./builder.css";
@@ -101,10 +103,32 @@ function App() {
   const [library, showLibrary] = useState(false);
   const [page, setPage] = useState("Home"),
     [demo, setDemo] = useState<Build>({}),
-    [build, updateBuild] = useState<Build>({}),
+    [history, commit] = useState(restoreDraft),
     [key, choose] = useState<Key>("cpus"),
     [shot, capture] = useState(""),
-    [name, rename] = useState("My YORFORGE PC");
+    [saved, setSaved] = useState(true);
+  const { pc: build, name } = history.now;
+  const rename = (value: string) => commit(h => ({...h, now: {...h.now, name: value}}));
+  const [shared, receive] = useState(() => location.hash.startsWith(sharePrefix) ? location.hash.slice(sharePrefix.length) : null);
+  const incoming = shared === null ? null : decodeParts(shared);
+  const [restored, dismiss] = useState(() => !!encodeParts(build));
+  useEffect(() => {
+    const readLink = () => receive(location.hash.startsWith(sharePrefix) ? location.hash.slice(sharePrefix.length) : null);
+    window.addEventListener("hashchange", readLink);
+    return () => window.removeEventListener("hashchange", readLink);
+  }, []);
+  function closeLink() {
+    window.history.replaceState(null, "", location.pathname + location.search);
+    receive(null);
+  }
+  useEffect(() => {
+    const parts = encodeParts(build);
+    try {
+      if (parts) localStorage.setItem(draftKey, JSON.stringify({parts, name}));
+      else if (history.past.length || history.future.length) localStorage.removeItem(draftKey);
+      setSaved(true);
+    } catch { setSaved(false); }
+  }, [history]);
   const { completed, savedCurrent } = useBuildCount(build);
   const [focusName, focusSave] = useState(false);
   function saveToLibrary() {
@@ -135,7 +159,8 @@ function App() {
       );
     } else notify("");
     capture("");
-    updateBuild(pc);
+    dismiss(false);
+    commit(h => change(h, {pc, name: h.now.name}));
   };
   const [simple, simplify] = useState(false);
   const go = (p: string, beginner = false) => {
@@ -192,12 +217,34 @@ function App() {
     go(destination);
   }
   const reset = () => {
-    if (confirm("Clear all parts and simulator settings?")) location.reload();
+    if (!confirm("Clear the current parts and simulator settings? Saved PCs stay in My Builds.")) return;
+    set({});
+    rename("My YORFORGE PC");
+    adjust({ color: "Rainbow", speed: 50, on: true, auto: true });
+    choose("cpus");
+    go("Home");
   };
+  function travel(direction: "undo" | "redo") {
+    const next = change(history, direction);
+    commit(next);
+    capture("");
+    dismiss(false);
+    choose(keys.find(k => next.now.pc[k]?.id !== build[k]?.id) ?? "cpus");
+    notify(direction === "undo" ? "Change undone" : "Change restored");
+    window.scrollTo(0,0);
+  }
+  function showOptions(k: Key) {
+    choose(k);
+    requestAnimationFrame(() => {
+      const search = document.getElementById("part-search");
+      search?.focus({ preventScroll: true });
+      search?.scrollIntoView({ block: "center" });
+    });
+  }
   const report = check(build),
     { total, watts, errors, missing, warnings, ok } = report,
-    count = 9 - missing.length;
-  const nextPart = keys.find((k) => !build[k]);
+    needed = requiredKeys(build), count = needed.length - missing.length;
+  const nextPart = needed.find((k) => !build[k]);
   // Use the same checks as the compatibility report, including combined load.
   const conflicts = new Map<Key, string[]>();
   if (errors.length && (page === "PC Builder" || review)) {
@@ -275,6 +322,20 @@ function App() {
           </button>
         </div>
       </header>
+      {shared !== null && <section className="wrap incoming" aria-label="Shared parts">
+        {incoming ? <>
+          <b>Shared PC · {Object.keys(incoming).length} parts · {money(check(incoming).total)}</b>
+          <p>{keys.flatMap(k => incoming[k] ? [incoming[k]!.name] : []).join(" · ")}</p>
+          <button onClick={() => {
+            set(incoming);
+            rename("Shared PC");
+            closeLink();
+            choose(requiredKeys(incoming).find(k => !incoming[k]) ?? "cpus");
+            go("Compatibility");
+          }}>{count ? "Replace current parts" : "Open shared PC"}</button>
+        </> : <p>This link contains unknown or repeated parts. Your PC is unchanged.</p>}
+        <button onClick={closeLink}>Dismiss</button>
+      </section>}
       {home ? (
         <main key={page} className="wrap">
           <section className="hero">
@@ -296,7 +357,7 @@ function App() {
               </p>
               <div className="flex gap-3 flex-wrap">
                 <button className="primary" onClick={builder}>
-                  Start Building <ArrowRight />
+                  {restored ? "Resume build" : "Start Building"} <ArrowRight />
                 </button>
                 <button onClick={startDemo}>
                   <Box />
@@ -350,6 +411,9 @@ function App() {
               {page === "Demo" ? "3D Demo" : summary ? "Build Summary" : page}
             </h2>
             {count > 0 && page !== "Demo" && page !== "Auto Builder" && (
+              <Share key={encodeParts(build)} pc={build} />
+            )}
+            {count > 0 && page !== "Demo" && page !== "Auto Builder" && (
               <button
                 className="save-pc"
                 onClick={savedCurrent ? () => showLibrary(true) : saveToLibrary}
@@ -397,6 +461,10 @@ function App() {
               </button>
             ) : null}
           </div>
+          {page === "PC Builder" && <BuilderTools pc={build} saved={saved}
+            undo={history.past.length ? () => travel("undo") : undefined}
+            redo={history.future.length ? () => travel("redo") : undefined}
+            select={showOptions} review={() => go("Compatibility")} />}
           {page === "Auto Builder" ? (
             <AutoBuilder
               simple={simple}
@@ -457,11 +525,11 @@ function App() {
                     className="mobile-build"
                     onClick={() => go("Compatibility")}
                   >
-                    <span>{count}/9 parts · {watts} W
+                    <span>{count}/{needed.length} parts · {watts} W
                       <strong>{errors.length ? "Review conflicts" : nextPart ? "Next · " + label(nextPart) : "Review build"}</strong>
                     </span>
                     <b>{money(total)}</b><ArrowRight />
-                    <progress aria-label="Parts selected" value={count} max={9} />
+                    <progress aria-label="Parts selected" value={count} max={needed.length} />
                   </button>
 
                   <aside>
@@ -501,13 +569,14 @@ function App() {
                     })}
                   </aside>
                   <section>
+                    {!needed.includes("gpus") && <p className="mb-3 rounded-xl border border-teal-700 p-3 text-teal-200">Using integrated graphics · ₱0 extra. Connect your monitor to the motherboard. You can add a GPU later.{key === "gpus" && <button className="mt-2" onClick={()=> nextPart ? choose(nextPart) : go("Compatibility")}>Keep integrated graphics</button>}</p>}
                     <Picker
                       key={key}
                       category={key}
                       build={build}
                       onPick={(p) => {
                         set({ ...build, [key]: p });
-                        const next = keys.find((k) => k !== key && !build[k]);
+                        const next = (key === "cpus" ? keys : requiredKeys({ ...build, [key]: p })).find((k) => k !== key && !build[k]);
                         if (next) choose(next);
                         window.scrollTo(0, 0);
                       }}
@@ -516,17 +585,10 @@ function App() {
                 </>
               ) : null}
               <article className="build-list">
-                <h3>{count} of 9 parts selected</h3>
-                <progress aria-label="Parts selected" value={count} max={9} />
+                <h3>{count} of {needed.length} parts selected</h3>
+                <progress aria-label="Parts selected" value={count} max={needed.length} />
                 {!review && !errors.length && nextPart && (
-                  <button className="next-part" onClick={() => {
-                    choose(nextPart);
-                    requestAnimationFrame(() => {
-                      const search = document.getElementById("part-search");
-                      search?.focus({ preventScroll: true });
-                      search?.scrollIntoView({ block: "center" });
-                    });
-                  }}>
+                  <button className="next-part" onClick={() => showOptions(nextPart)}>
                     Next · {label(nextPart)} <ArrowRight />
                   </button>
                 )}
@@ -563,7 +625,7 @@ function App() {
                         {conflicts.has(k) && <small className="conflict-text">Check fit</small>}
                         {p
                           ? p.brand + " " + p.name + " · " + p.color
-                          : "+ Select"}
+                          : k === "gpus" && !needed.includes(k) ? "Integrated · Add optional GPU" : "+ Select"}
                         {p && review && <p>{specs(p)}</p>}
                       </button>
                       {p && (
@@ -591,7 +653,7 @@ function App() {
                   Total <em>{money(total)}</em>
                 </h3>
                 <p>
-                  DynaQuest PC · PHP snapshot, Dec 21, 2026. Stock and prices
+                  DynaQuest PC · PHP snapshot, Dec 22, 2026. Stock and prices
                   may change.
                 </p>
                 {!review && (
@@ -617,13 +679,16 @@ function App() {
           )}
 
           {(review || summary) && ok && (
-            <Performance
+            <Upgrades pc={build} apply={(next) => { set(next); go("Compatibility"); }} />
+          )}
+          {(review || summary) && ok && (
+            <> <Bottlenecks build={build} /><Performance
               build={build}
               apply={(next) => {
                 set(next);
                 go("Compatibility");
               }}
-            />
+            /></>
           )}
         </main>
       )}
@@ -652,7 +717,7 @@ function App() {
             set(pc);
             focusSave(false);
             rename(title);
-            choose(keys.find((k) => !pc[k]) ?? "cpus");
+            choose(requiredKeys(pc).find((k) => !pc[k]) ?? "cpus");
             showLibrary(false);
             go("Compatibility");
           }}

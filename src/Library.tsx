@@ -1,6 +1,6 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import { X, Copy, Pencil, Trash2, FolderOpen, Save, Scale } from "lucide-react";
-import { keys, catalog, money, type Build, type Key } from "./catalog";
+import { requiredKeys, keys, catalog, money, type Build, type Key } from "./catalog";
 import { check } from "./check";
 import "./library.css";
 
@@ -181,7 +181,7 @@ export default function Library({
         <section className="library-current">
           <small>Current PC {count > 0 && (match ? "· Saved" : "· Unsaved")}</small>
           <h3>
-            {count ? count + " of 9 parts selected" : "No parts selected yet"}
+            {count ? count + " of " + requiredKeys(build).length + " parts selected" : "No parts selected yet"}
           </h3>
           <p>
             {match
@@ -345,7 +345,7 @@ export default function Library({
                   <div>
                     <h3>{x.name}</h3>
                     <b>{money(report.total)}</b> ·{" "}
-                    {keys.length - report.missing.length}/9 parts ·{" "}
+                    {requiredKeys(pc).length - report.missing.length}/{requiredKeys(pc).length} parts ·{" "}
                     {report.watts} W
                     <div>
                       {[pc.cpus?.name, pc.gpus?.name]

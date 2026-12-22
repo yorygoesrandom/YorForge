@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Philips 22E2N1100L",
+    "type": "Monitor",
+    "price": 3580,
+    "source": "https://dynaquestpc.com/products/philips-22e2n1100l-21-5-va-fhd-1920x1080-100hz-120hz-oc-4ms-gtg-lcd-adaptive-sync-gaming-monitor-with-tilt-adjustment?variant=52263263797541"
+  },
+  {
+    "name": "AOC 22B40HM/71",
+    "type": "Monitor",
+    "price": 3790,
+    "source": "https://dynaquestpc.com/products/aoc-22b40hm-71-21-5-va-120hz-fhd-1ms-vga-hdmi-monitor-wall-vesa-mountable?variant=52893343940901"
+  },
+  {
+    "name": "MSI Pro MP225 E12VL",
+    "type": "Monitor",
+    "price": 3895,
+    "source": "https://dynaquestpc.com/products/msi-pro-mp225-e12vl-21-45-va-120hz-fhd-1920x1080-1ms-mprt-4ms-gtg-adaptive-sync-business-productivity-monitor-with-tilt-adjustment?variant=52375795040549"
+  },
+  {
+    "name": "Aula AC101",
+    "type": "Keyboard + mouse",
+    "price": 320,
+    "source": "https://dynaquestpc.com/products/aula-ac101-usb-black-wired-keyboard-and-mouse-combo?variant=51490827141413"
+  },
+  {
+    "name": "Havit KB376 + MS1034",
+    "type": "Keyboard + mouse",
+    "price": 450,
+    "source": "https://dynaquestpc.com/products/havit-gamenote-hv-kb376-and-hv-ms1034-white-rgb-backlit-keyboard-and-mouse-combo?variant=52488224899365"
+  },
+  {
+    "name": "Rapoo NX1600",
+    "type": "Keyboard + mouse",
+    "price": 450,
+    "source": "https://dynaquestpc.com/products/rapoo-nx1600-wired-optical-keyboard-mouse?variant=45846354428197"
+  },
+  {
+    "name": "Havit KB501CM + mousepad",
+    "type": "Keyboard + mouse",
+    "price": 790,
+    "source": "https://dynaquestpc.com/products/havit-gamenote-kb501cm-3-in-1-gaming-combo-mouse-keyboard-mousepad?variant=54376855535909"
+  },
+  {
+    "name": "Havit KB501CM + headset",
+    "type": "Keyboard + mouse",
+    "price": 995,
+    "source": "https://dynaquestpc.com/products/havit-gamenote-kb501cm-4-in-1-gaming-combo?variant=46733279068453"
+  }
+]

@@ -1,4 +1,5 @@
 import { mountPlan, roofX, roofZ } from "../chassis";
+import { boardSize, radiatorSize } from "../hardware";
 import { usePlacement, type Placement } from "./usePlacement";
 import { useRotor } from "./useRotor";
 import { Loop, Tank, type Lab } from "./Lab";
@@ -335,14 +336,14 @@ function LiquidCooler({
     square = part.brand === "MSI";
   return (
     <group name="AIO">
-      <Hardware part={part} p={[center, 2.037, roofZ]} />
+      <Hardware part={part} p={[center, 2.165 - radiatorSize(part).thickness/200, roofZ]} />
       <Mark
         p={[center, 2.04, roofZ + 0.639]}
         text={part.brand.toUpperCase()}
         w={0.99}
         h={0.124}
       />
-      <group rotation-x={Math.PI / 2} position={[center, 1.79, roofZ]}>
+      <group rotation-x={Math.PI / 2} position={[center, 1.765, roofZ]}>
         {repeat(count, (i) => (
           <Fan
             key={i}
@@ -419,7 +420,7 @@ function LiquidCooler({
         )}
       </group>
       {repeat(2, (i) => {
-        const u = center + span / 2 + 0.048;
+        const u = center + span / 2 + 0.09;
         const outlet = roofZ + 0.43 - i * 0.24;
         const path = new T.CatmullRomCurve3(
           [
@@ -576,7 +577,19 @@ function Insert({
         origin.current.y * align,
         origin.current.z * align,
       );
-    } else group.current.position.copy(origin.current).multiplyScalar(gap);
+    } else {
+      // Align the edge connector before the final straight seating motion.
+      const align = 1 - ease(t, 0, 0.52);
+      const seat = kind === "gpus" || kind === "ram" || kind === "motherboards";
+      group.current.position.copy(origin.current).multiplyScalar(gap);
+      if (seat) {
+        group.current.position.x = origin.current.x * align;
+        group.current.position.y = origin.current.y * align;
+        group.current.position.z += Math.sin(Math.PI * ease(t, 0, 0.74)) * 0.17;
+      }
+      if (kind === "ram" || kind === "gpus")
+        group.current.position.z += 0.012 * Math.sin(Math.PI * ease(t, 0.94, 1.06));
+    }
     const opening = ease(t, 0, 0.24) * (1 - ease(t, 0.81, 1.04));
     if (lever.current) lever.current.rotation.x = opening * 1.23;
     if (clips.current) clips.current.scale.y = 1 + opening * 0.13;
@@ -714,12 +727,12 @@ export default function Tower({
     right = w / 2;
   const frontGlass = velox || sideIntake;
   const yScale = lab.mode === "Tank" ? 1 : height / 482;
-  const gpu = gpus.specs.length / 100,
-    depth = gpus.specs.width / 100,
-    thickness = gpus.specs.thickness / 100;
-  const atx = motherboards.specs.format === "ATX";
-  const bw = atx ? 2.44 : motherboards.specs.slots === 2 ? 2.02 : 2.44;
-  const bh = atx ? 3.05 : 2.44;
+  const gpu = (gpus?.specs.length ?? 0) / 100,
+    depth = (gpus?.specs.width ?? 0) / 100,
+    thickness = (gpus?.specs.thickness ?? 0) / 100;
+  const board = boardSize(motherboards);
+  const bw = board.width / 100;
+  const bh = board.height / 100;
   const halo = /MR120|TL-M12|FLEX/i.test(fans.name);
   const fin = 0.6,
     airHeight = coolers.specs.height ?? 0;
@@ -786,7 +799,7 @@ export default function Tower({
     boardLight.current.intensity = 0.86;
   });
   const speed = settings.on ? chassis.speed : 0;
-  const x = left + (bw < 2.1 ? 1.15 : 1.38);
+  const x = left + 0.12 + board.socketOffset / 100;
   const layout = settings.fanLayout;
   const customFans = layout?.caseId === cases.id && layout.kitId === fans.id;
   const firstFan = customFans ? layout.start % caseFanCount : 0;
@@ -882,6 +895,12 @@ export default function Tower({
         ) : (
           <Flow p={[x + 0.33, 1.09, 0.5]} d={[-1, 0, 0]} speed={cpuSpeed} hot />
         ))}
+      {!focus && !tank && !assembly && (
+        <Wire radius={0.014} points={[
+          [x - 0.22, 1.31, -0.49], [x - 0.34, 1.55, -0.48],
+          [x + 0.02, 1.76, -0.48], [left + 0.12 + bw / 2 + 0.43, 1.873, -0.74],
+        ]} />
+      )}
       <pointLight
         ref={light}
         position={[right - 0.56, 0.3, 0.56]}
@@ -897,7 +916,7 @@ export default function Tower({
         tank ? (
           <Tank
             cpu={x}
-            gpu={left + 0.105 + gpu * 0.5}
+            gpu={gpus ? left + 0.105 + gpu * 0.5 : x}
             traces={lab.traces}
             width={w + 0.42}
             two={lab.two}
@@ -1058,7 +1077,7 @@ export default function Tower({
               {repeat(coolers.specs.fans, (i) => (
                 <Fan
                   key={i}
-                  p={[x + (i ? -0.275 : 0.4), 1.09, 0.08]}
+                  p={[x + (i ? -0.275 : coolers.name.includes("A510") ? 0.43 : 0.39), 1.09, 0.08]}
                   r={fin}
                   side
                   lit={coolers.name.includes("ARGB")}
@@ -1136,7 +1155,7 @@ export default function Tower({
           />
         </>,
       )}
-      {part(
+      {gpus && part(
         "gpus",
         <group
           position={[
@@ -1204,7 +1223,7 @@ export default function Tower({
           )}
         </group>,
       )}
-      {!assembly && !tank && !focus && !wetGPU && cases.name.startsWith("3200D") && (
+      {gpus && !assembly && !tank && !focus && !wetGPU && cases.name.startsWith("3200D") && (
         <group position={[left + gpu - 0.06, -1.218, portZ - 0.07]}>
           <Block p={[0, 0.033, 0]} s={[0.19, 0.066, 0.14]} c={shell} />
           <Block p={[0, (1.22 - thickness) / 2, 0]}
@@ -1322,7 +1341,7 @@ export default function Tower({
                 );
               })}
             </PowerPlug>
-            <PowerPlug
+            {gpus && <PowerPlug
               assembly={assembly}
               index={1}
               anchor={[portX, portY, portZ + 0.063]}
@@ -1367,7 +1386,7 @@ export default function Tower({
                   />
                 );
               })}
-            </PowerPlug>
+            </PowerPlug>}
           </>
         )}
       {focus && (

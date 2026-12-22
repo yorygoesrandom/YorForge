@@ -1,5 +1,25 @@
 # YorForge chassis reference
 
+## Budget hardware
+
+The [ASUS CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/helpdesk_cpu?model2Name=PRIME-A520M-K) lists BIOS 2803 for the Ryzen 3 3200G and Ryzen 5 3400G. The [Prime A520M-K](https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/techspec/) has two DDR4 slots and HDMI. The [MSI PRO H610M-E DDR4](https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification) uses LGA1700 and two DDR4 slots. Both models use approximate PCB traces. The catalog uses manufacturer families for preliminary compatibility. Verify exact CPU revisions and firmware before buying.
+
+## Component measurements
+
+| Manufacturer reference | Dimensions in mm | Use in YorForge |
+| --- | --- | --- |
+| [Sapphire PULSE RX 9060 XT](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6) | 240 × 111.25 × 46.08 | Card envelope |
+| [Sapphire PURE RX 9060 XT](https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9060-xt-16g-gddr6) | 240 × 124 × 46.1 | Separate card envelope |
+| [MSI B650M Gaming WiFi](https://www.msi.com/Motherboard/B650M-GAMING-WIFI/Specification) | 226 × 243.84 | Board height rounded to 244. Socket offsets estimated |
+| [MSI CoreLiquid A13 240](https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-240/Specification) | 277 × 119.6 × 27.2 | Radiator and 390 mm hose reference |
+| [ID-Cooling FX360 INF](https://www.idcooling.com/product/detail?id=505&name=FX360+INF) | 396 × 120 × 27 | Reference for the 360 class |
+
+Profiles share approximate geometry where exact measurements are missing. The fit checks compare rectangular envelopes in the default mounting layout. Changing the kit position in the simulator can change physical clearances. Hose lengths are reference values, and the animated cables follow illustrative routes. Confirm fit using the exact revision and installation manuals.
+
+The airflow comparison weights each active fan by diameter squared and speed setting, with separate totals for intake and exhaust. The displayed load sums component wattage estimates. Neither figure measures actual airflow, fan pressure or temperature.
+
+## Cases
+
 This audit covers the ten case entries currently in the catalog. Dimensions run from front to back, left to right and bottom to top, in millimetres. Roof sizes are the subset used by the current 120 mm fan radiator catalog. A case may support additional sizes.
 
 | Case and reference | Depth × width × height | GPU / air cooler limit | Roof sizes in app | Default case fans before applying the kit |

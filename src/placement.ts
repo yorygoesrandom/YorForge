@@ -1,5 +1,6 @@
 import type { Build, Key } from "./catalog";
-import { chassisProfiles, mountPlan, roofSpan, roofX } from "./chassis.ts";
+import { chassisProfiles, mountPlan } from "./chassis.ts";
+import { clearances, radiatorSize } from "./hardware.ts";
 
 export function placement(b: Build) {
   const m = b.motherboards?.specs,
@@ -17,16 +18,7 @@ export function placement(b: Build) {
   const kit = b.fans?.specs.count ?? 0;
   const mounts = mountPlan(name, kit, !!f?.radiator);
   const fanCount = mounts.length;
-  const collisions: string[] = [];
-  if (profile && f?.radiator) {
-    const span = f.radiator / 100;
-    const halfDepth = profile.mm[0] / 200 - 0.23;
-    // Allow 12 mm at each end for the modeled end tanks.
-    if (span <= roofSpan(profile) &&
-        (roofX(span) - span / 2 - 0.12 < -halfDepth ||
-         roofX(span) + span / 2 + 0.12 > halfDepth + 0.42))
-      collisions.push("Radiator end tanks intersect the modeled case frame.");
-  }
+  const collisions = clearances(b);
   // Model coordinates in 100 mm units. Socket positions match scripts/models.mjs.
   const dimms =
     m && r
@@ -66,13 +58,6 @@ export function placement(b: Build) {
   if (g && h) {
     const remaining = Number((h.gpuMM - g.length).toFixed(2));
     if (profile && remaining >= 0) {
-      const cardEnd = -profile.mm[0] / 200 + 0.23 + 0.105 + g.length / 100;
-      const bottom = 0.056 - g.thickness / 100;
-      const front = mounts.find((m) => m.face === "Front");
-      if (front && cardEnd > front.position[0] - 0.125)
-        collisions.push("GPU intersects the front fan frame in the modeled case.");
-      if (!dual && bottom < (side ? -0.97 : -1.218))
-        collisions.push(side ? "GPU intersects the shroud fan." : "GPU intersects the power supply cover.");
       const cableSpace = Math.floor(181.8 - g.width);
       if (cableSpace < 35)
         warnings.push("About " + cableSpace + " mm from the modeled GPU edge to the glass. Verify the plug and cable bend.");
@@ -106,7 +91,8 @@ export function placement(b: Build) {
         ? "Air tower · " +
           Number((h.coolerMM - f.height!).toFixed(2)) +
           " mm height margin"
-        : "Top radiator · " + f.radiator + " mm · " + f.fans + " fans";
+        : "Top radiator · " + f.radiator + " mm · " + f.fans + " fans · " +
+          radiatorSize(b.coolers!).length + " mm body · " + radiatorSize(b.coolers!).hose + " mm hoses";
     manual.push(
       f.type === "Air"
         ? "Confirm the socket mounting kit and cooling capacity for sustained CPU load."

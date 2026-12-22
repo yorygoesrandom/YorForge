@@ -243,8 +243,8 @@
     "specs": {
       "length": 240,
       "GB": 16,
-      "width": 124,
-      "thickness": 46.1,
+      "width": 111.25,
+      "thickness": 46.08,
       "fans": 2,
       "minimumPSU": 450,
       "recommendedPSU": 450
@@ -333,7 +333,7 @@
     "name": "RTX 5070 Eagle OC ICE SFF 12GB",
     "brand": "Gigabyte",
     "category": "GPU",
-    "price": 60580,
+    "price": 61095,
     "watts": 250,
     "image": "/products/dq-50284385763621.webp",
     "source": "https://dynaquestpc.com/products/gigabyte-rtx-5070-eagle-oc-ice-sff-12gb-gv-n507teagleoc-ice-graphics-card?variant=50284385763621",

@@ -64,7 +64,7 @@ const steps = [
     "GPU",
     "Align the graphics card",
     "The graphics card (GPU) creates the images you see in games and videos.",
-    "Find the primary full-length PCIe slot. Align the card with the rear openings and check the space for its power cable.",
+    "Skip this step if using integrated graphics. Otherwise, find the primary full-length PCIe slot. Align the card with the rear openings and check the space for its power cable.",
   ],
 ] as const;
 export const partRoles = Object.fromEntries(
@@ -118,7 +118,7 @@ export default function Guide({
           <small>02 · Check</small>
           <h3>Will the parts fit?</h3>
           <p>
-            Fill all nine categories. A conflict means the parts may not work
+            Choose each required part. A separate GPU is optional with integrated graphics. A conflict means the parts may not work
             together. Open the review to see what needs changing and try a
             suggested swap.
           </p>
