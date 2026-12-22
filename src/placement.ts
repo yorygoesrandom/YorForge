@@ -17,7 +17,7 @@ export function placement(b: Build) {
   const kit = b.fans?.specs.count ?? 0;
   const fanCount = Math.max(
     kit,
-    dual ? 0 : frontCount + Number(side || b.cases?.brand === "MSI"),
+    dual ? 0 : side ? 4 : frontCount + Number(b.cases?.brand === "MSI"),
   );
   // Model coordinates in 100 mm units. Socket positions match scripts/models.mjs.
   const dimms =

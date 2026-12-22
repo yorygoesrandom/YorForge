@@ -93,6 +93,7 @@ export default function Library({
   const [title, type] = useState(name);
   const [editing, edit] = useState("");
   const [pair, compare] = useState<string[]>([]);
+  const [filter, setFilter] = useState("All");
   const [notice, say] = useState("");
   useEffect(() => {
     dialog.current?.showModal();
@@ -132,6 +133,10 @@ export default function Library({
   const list = useMemo(() => (items ?? []).map(restore), [items]);
   const match = list.find((x) => keys.every((k) => x.parts[k] === current[k]));
   const compared = list.filter((x) => pair.includes(x.id));
+  const group = (x: (typeof list)[number]) =>
+    x.missing.length || x.report.errors.length ? "Needs review"
+      : x.report.ok ? "Complete" : "Drafts";
+  const visible = filter === "All" ? list : list.filter((x) => group(x) === filter);
   function open(item: ReturnType<typeof restore>) {
     if (
       count &&
@@ -174,7 +179,7 @@ export default function Library({
       </div>
       <div className="vault-body">
         <section className="library-current">
-          <small>Current PC</small>
+          <small>Current PC {count > 0 && (match ? "· Saved" : "· Unsaved")}</small>
           <h3>
             {count ? count + " of 9 parts selected" : "No parts selected yet"}
           </h3>
@@ -222,6 +227,7 @@ export default function Library({
                     )
                   ) {
                     if (!editing || match?.id === editing) rename(title.trim());
+                    if (!editing) setFilter("All");
                     edit("");
                     type(name);
                   }
@@ -257,20 +263,28 @@ export default function Library({
             <div role="status">{notice}</div>
             <h3>Saved PCs · {list.length}</h3>
             <p>
-              {completed} complete · Each different PC with all nine parts and
-              no blocking conflicts counts once, including your current PC.
-              Copies and drafts do not increase this number.
+              My Builds counts {completed} unique complete {completed === 1 ? "PC" : "PCs"}, including your current PC.
+              Saved copies count once. Drafts still need parts.
             </p>
+            {list.length > 0 && (
+              <div className="vault-filters" role="group" aria-label="Filter saved PCs">
+                {["All", "Drafts", "Complete", "Needs review"].map((name) => (
+                  <button key={name} aria-pressed={filter === name}
+                    onClick={() => { setFilter(name); compare([]); }}>
+                    {name} · {name === "All" ? list.length : list.filter((x) => group(x) === name).length}
+                  </button>
+                ))}
+              </div>
+            )}
             {list.length === 0 ? (
               <p>Your saved PCs will appear here.</p>
-            ) : (
+            ) : !visible.length ? (
+              <p>No saved PCs in this group. Choose All to see every saved PC.</p>
+            ) : visible.length > 1 ? (
               <h4>
-                <Scale />{" "}
-                {list.length > 1
-                  ? "Choose two PCs to compare · " + pair.length + "/2"
-                  : "Save another PC to compare them"}
+                <Scale /> Choose two PCs to compare · {pair.length}/2
               </h4>
-            )}
+            ) : null}
             {compared.length === 2 && (
               <div className="vault-compare">
                 <div>
@@ -322,7 +336,7 @@ export default function Library({
                 ))}
               </div>
             )}
-            {list.map((x) => {
+            {visible.map((x) => {
               const { pc, report, id } = x;
               const image = pc.cases ?? pc.gpus ?? Object.values(pc)[0];
               return (
@@ -364,7 +378,7 @@ export default function Library({
                     </div>
                   </div>
                   <div className="vault-buttons">
-                    <label>
+                    {visible.length > 1 && <label>
                       <input
                         type="checkbox"
                         checked={pair.includes(id)}
@@ -378,7 +392,7 @@ export default function Library({
                         }
                       />
                       Compare
-                    </label>
+                    </label>}
                     <button
                       disabled={!!x.missing.length}
                       onClick={() => open(x)}

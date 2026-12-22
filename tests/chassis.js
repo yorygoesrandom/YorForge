@@ -42,6 +42,19 @@ try {
     await click("View my PC in 3D");
     await page.locator("canvas").waitFor();
     await page.getByText("Preparing 3D models…").waitFor({ state: "hidden" });
+    if (i === 2) {
+      await click("Airflow");
+      await click("Show side vents");
+      await page.waitForTimeout(1000);
+      await sharp(await page.locator(".stage").screenshot())
+        .resize(800).toFile("sky-vents.local.png");
+      await click("Show interior");
+      await page.waitForTimeout(1000);
+      await sharp(await page.locator(".stage").screenshot())
+        .resize(800).toFile("sky-interior.local.png");
+      await click("Airflow");
+      await click("Perspective view");
+    }
     await page.waitForTimeout(550);
     const img = await page.locator(".stage").screenshot();
     images.push({

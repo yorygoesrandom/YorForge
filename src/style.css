@@ -126,19 +126,6 @@ button.plain:hover:not(:disabled) {
   position: relative;
   width: 49%;
 }
-.copy .smart {
-  color: #97baff;
-  font-size: 14px;
-  margin-top: 22px;
-  gap: 8px;
-}
-.copy .smart svg {
-  width: 17px;
-  height: 17px;
-}
-.copy .smart:hover {
-  color: #e2d3ff;
-}
 .hero h1 {
   font-size: clamp(54px, 5.95vw, 94px);
   line-height: 1.02;
@@ -159,14 +146,10 @@ a:focus-visible {
 .features article {
   background: linear-gradient(125deg, #111c34, #0b101f);
   border-color: #304263;
-  transition: 0.2s;
 }
 .features article:nth-child(even) {
   background: linear-gradient(125deg, #191934, #0b101f);
   border-color: #39345d;
-}
-.features article:hover {
-  border-color: #6282ca;
 }
 .feature-symbol {
   width: 48px;
@@ -200,8 +183,7 @@ a:focus-visible {
   .hero .copy small i {
     display: none;
   }
-  .hero .copy p,
-  .hero .smart {
+  .hero .copy p {
     margin-inline: auto;
   }
   .hero .art {

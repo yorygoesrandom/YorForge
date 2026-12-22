@@ -26,6 +26,14 @@ try {
   await page.goto("http://localhost:5173/");
   await page.waitForSelector("h1");
   await click("Start Building");
+  const terms = page.locator(".part-terms");
+  await terms.locator("summary").click();
+  assert(await terms.getByText(/Socket is the connector/).isVisible());
+  await terms.locator("summary").click();
+  assert.equal(await page.locator(".next-part").innerText(), "Next · CPU");
+  await page.locator(".next-part").click();
+  await page.waitForSelector("#part-search:focus");
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByLabel("Sort products").selectOption("Price ↑");
   assert.equal(
     await page.locator(".pick-action b").first().innerText(),
@@ -66,6 +74,7 @@ try {
     .click();
   assert.equal(await page.locator("header b").innerText(), "0 complete");
   await page.getByRole("heading", { name: /Select GPU/ }).waitFor();
+  assert.match(await page.locator(".mobile-build").innerText(), /Next · GPU/);
   await page.locator(".mobile-build").click();
   await page.getByRole("heading", { name: "Compatibility" }).waitFor();
   assert.deepEqual(errors, []);

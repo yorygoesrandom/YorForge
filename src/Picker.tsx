@@ -12,6 +12,17 @@ import {
 } from "./catalog";
 import { ProductPhoto } from "./ProductPhoto";
 import { check } from "./check";
+const glossary: Record<Key, string> = {
+  cpus: "Socket is the connector on the motherboard. TDP describes heat the cooler must handle, in watts.",
+  gpus: "VRAM is memory on the graphics card for images and textures. Clearance is the space available inside your case.",
+  motherboards: "The socket holds the processor. ATX and microATX describe board sizes your case must support.",
+  ram: "DDR is the memory generation. A 2 × 16 GB kit uses two slots and gives you 32 GB of memory.",
+  storage: "M.2 describes the shape of the drive. NVMe is how the drive communicates with your PC.",
+  psus: "The power supply (PSU) delivers electricity to your components. Watts (W) measure power.",
+  cases: "Clearance is how much space a part has. A 320 mm card needs at least 320 mm of usable length.",
+  coolers: "An AIO is a sealed liquid cooler. Its radiator needs a matching mount. Air coolers need enough height.",
+  fans: "Intake pulls cool air in. Exhaust pushes warm air out. PWM lets your PC adjust fan speed.",
+};
 export function Picker({
   category,
   build,
@@ -41,7 +52,9 @@ export function Picker({
   const options = (field: "brand" | "color") =>
     Array.from(new Set(all.map((p) => p[field]))).sort();
   const selected = build[category];
-  const baseline = check({ ...build, [category]: undefined }).errors;
+  const rest = { ...build };
+  delete rest[category];
+  const baseline = check(rest).errors;
   const products = all.filter(
     (p) =>
       (!finish || finish === p.color) &&
@@ -75,6 +88,10 @@ export function Picker({
         </span>
       </h3>
       <PartTip category={category} build={build} />
+      <details className="part-terms">
+        <summary>What do these specs mean?</summary>
+        <p>{glossary[category]}</p>
+      </details>
       {category === "coolers" && (
         <div className="flex gap-2 mt-4" role="group" aria-label="Cooling type">
           {["All", "Air", "Liquid AIO"].map((t) => (
@@ -92,6 +109,7 @@ export function Picker({
       <div className="search-parts">
         <Search size={17} />
         <input
+          id="part-search"
           aria-label="Search parts"
           type="search"
           placeholder="Search model, brand or specs"
@@ -189,10 +207,12 @@ export function Picker({
         />
       )}
       <div className="part-grid">
-        {products.map((p) => (
+        {products.map((p) => {
+          const issues = check({ ...build, [category]: p }).errors.filter((t) => !baseline.includes(t));
+          return (
           <article
             key={p.id}
-            className={"product " + (selected?.id === p.id ? "chosen" : "")}
+            className={"product " + (selected?.id === p.id ? "chosen " : "") + (issues.length ? "has-conflict" : "")}
           >
             <ProductPhoto
               part={p}
@@ -202,6 +222,7 @@ export function Picker({
             />
             <div className="part-info">
               <small>{p.brand}</small>
+              {issues.length > 0 && <span className="fit-flag">Conflict</span>}
               <h3>{p.name}</h3>
               <div className="flex items-center gap-2 mt-2 text-sm text-slate-300">
                 {p.color !== "Standard" && (
@@ -235,9 +256,7 @@ export function Picker({
                 </p>
               </details>
               {category !== "coolers" &&
-                check({ ...build, [category]: p })
-                  .errors.filter((t) => !baseline.includes(t))
-                  .map((t) => (
+                issues.map((t) => (
                     <p key={t} className="!text-rose-300">
                       {t}
                     </p>
@@ -285,7 +304,8 @@ export function Picker({
               </button>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

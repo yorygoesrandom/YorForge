@@ -43,11 +43,13 @@ function Flow({
   p,
   d,
   speed,
+  travel = 0.68,
   hot = false,
 }: {
   p: XYZ;
   d: XYZ;
   speed: number;
+  travel?: number;
   hot?: boolean;
 }) {
   const ref = useRef<T.Group>(null!),
@@ -57,7 +59,7 @@ function Flow({
     phase.current = (phase.current + dt * speed * 0.015) % 1;
     ref.current.position
       .set(...p)
-      .addScaledVector(direction, phase.current * 0.68);
+      .addScaledVector(direction, phase.current * travel);
   });
   const color = hot ? "#ff914f" : "#00fbd1";
   return (
@@ -71,24 +73,24 @@ function Flow({
     >
       <mesh renderOrder={30}>
         <cylinderGeometry args={[0.046, 0.046, 0.4, 10]} />
-        <meshBasicMaterial transparent depthTest={false} color="#092439" />
+        <meshBasicMaterial transparent depthWrite={false} color="#092439" />
       </mesh>
       <mesh renderOrder={30} position-y={0.26}>
         <coneGeometry args={[0.131, 0.24, 12]} />
-        <meshBasicMaterial transparent depthTest={false} color="#092439" />
+        <meshBasicMaterial transparent depthWrite={false} color="#092439" />
       </mesh>
       <mesh renderOrder={31}>
         <cylinderGeometry args={[0.027, 0.027, 0.38, 10]} />
         <meshBasicMaterial
           transparent
           opacity={0.88}
-          depthTest={false}
+          depthWrite={false}
           color={color}
         />
       </mesh>
       <mesh renderOrder={31} position-y={0.26}>
         <coneGeometry args={[0.096, 0.19, 12]} />
-        <meshBasicMaterial transparent depthTest={false} color={color} />
+        <meshBasicMaterial transparent depthWrite={false} color={color} />
       </mesh>
     </group>
   );
@@ -152,10 +154,26 @@ const impeller = new T.ExtrudeGeometry(outline, {
   bevelSize: 0.008,
   bevelSegments: 1,
 });
+// One shared, open frame for stock fans. The rotor sits inside the bore.
+const stockFrame = (() => {
+  const frame = new T.Shape();
+  frame.moveTo(-1, -1);
+  frame.lineTo(1, -1);
+  frame.lineTo(1, 1);
+  frame.lineTo(-1, 1);
+  frame.closePath();
+  const bore = new T.Path();
+  bore.absarc(0, 0, 0.93, 0, Math.PI * 2, true);
+  frame.holes.push(bore);
+  return new T.ExtrudeGeometry(frame, {
+    depth: 0.31, bevelEnabled: false, curveSegments: 20,
+  }).translate(0, 0, -0.21);
+})();
 function Fan({
   p,
   r,
   side = false,
+  upward = false,
   lit = false,
   frame = "#151720",
   blade = "#343944",
@@ -168,6 +186,7 @@ function Fan({
   p: XYZ;
   r: number;
   side?: boolean;
+  upward?: boolean;
   lit?: boolean;
   frame?: string;
   blade?: string;
@@ -180,16 +199,22 @@ function Fan({
   const reverse = insert?.name.includes("Reverse");
   const rotor = useRotor((reverse ? 1 : -1) * speed * 0.22);
   return (
-    <group position={p} rotation-y={side ? Math.PI / 2 : 0} scale={r}>
+    <group position={p} rotation-y={side ? Math.PI / 2 : 0}
+      rotation-x={upward ? -Math.PI / 2 : 0} scale={r}>
       {insert ? (
         <Hardware part={insert} />
       ) : (
-        <Block p={[0, 0, -0.15]} s={[2, 2, 0.25]} c={frame} />
+        <>
+          <mesh geometry={stockFrame}>
+            <meshStandardMaterial color={frame} />
+          </mesh>
+          {[-1, 1].map((sign) => (
+            <group key={sign} rotation-z={sign * Math.PI / 4}>
+              <Block p={[0, 0, -0.14]} s={[2.66, 0.065, 0.05]} c={frame} />
+            </group>
+          ))}
+        </>
       )}
-      <mesh position-z={-0.066}>
-        <circleGeometry args={[0.94, 40]} />
-        <meshStandardMaterial color="#080a11" />
-      </mesh>
       {lit && (
         <mesh position-z={0.18} raycast={() => {}}>
           <planeGeometry args={[3.1, 3.1]} />
@@ -753,10 +778,11 @@ export default function Tower({
   const customFans = layout?.caseId === cases.id && layout.kitId === fans.id;
   const firstFan = customFans ? layout.start : 0;
   function fanPosition(i: number): XYZ {
+    if (sideIntake && i === 3) return [0.78, -1.08, 0.22];
     return i === frontCount
       ? [left + 0.202, 1.26, 0.304]
       : sideIntake
-        ? [right - 0.62, 1.412 - i * 1.25, -0.57]
+        ? [right - 0.32, 1.412 - i * 1.25, -0.73]
         : [
             right + 0.196,
             ((Math.min(frontCount, caseFanCount) - 1) / 2 - i) * 1.235,
@@ -881,16 +907,16 @@ export default function Tower({
             ) : (
               <Glass
                 w={width / 100 - 0.062}
-                h={4.39}
-                p={[right + 0.424, 0, 1.13 - width / 200]}
+                h={sideIntake ? 3.46 : 4.39}
+                p={[right + 0.424, sideIntake ? 0.465 : 0, 1.13 - width / 200]}
                 side
               />
             )}
             {!assembly && (
               <Glass
                 w={w + (sideIntake ? 0.4 : 0)}
-                h={4.39}
-                p={[sideIntake ? 0.195 : 0, 0, 1.14]}
+                h={sideIntake ? 3.46 : 4.39}
+                p={[sideIntake ? 0.195 : 0, sideIntake ? 0.465 : 0, 1.14]}
               />
             )}
             {velox && (
@@ -1192,6 +1218,7 @@ export default function Tower({
         "fans",
         repeat(caseFanCount, (i) => {
           const rear = i === frontCount,
+            shroud = sideIntake && i === 3,
             stock =
               (i - firstFan + caseFanCount) % caseFanCount >= fans.specs.count,
             reverse = customFans && !stock && layout.reverse;
@@ -1200,9 +1227,14 @@ export default function Tower({
             <group key={i}>
               {showFlow && (
                 <Flow
-                  p={pos}
+                  p={sideIntake && !rear && !reverse
+                    ? shroud ? [pos[0], -1.49, pos[2]] : [pos[0], pos[1], -1.53]
+                    : pos}
+                  travel={sideIntake && !rear && !shroud && !reverse ? 1.37 : 0.68}
                   d={
-                    rear || !sideIntake
+                    shroud
+                      ? [0, reverse ? -1 : 1, 0]
+                      : rear || !sideIntake
                       ? [reverse ? 1 : -1, 0, 0]
                       : [0, 0, reverse ? -1 : 1]
                   }
@@ -1213,6 +1245,7 @@ export default function Tower({
               <Fan
                 p={pos}
                 side={rear || !sideIntake}
+                upward={shroud}
                 r={0.59}
                 insert={stock ? undefined : fans}
                 frame={stock ? shell : paint(fans)}
@@ -1224,7 +1257,7 @@ export default function Tower({
                 }
                 halo={stock ? velox : halo}
                 speed={reverse ? -speed : speed}
-                led={zones[rear ? 0 : i + 3]}
+                led={zones[rear ? 0 : shroud ? 5 : i + 3]}
               />
             </group>
           );

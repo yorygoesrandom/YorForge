@@ -101,6 +101,34 @@ const each = (n, fn) => {
   for (let i = 0; i < n; i++) fn(i);
 };
 const signs = [-1, 1];
+// Work in panel coordinates so that both skins of a vent share the same
+// aperture. The grille uses real gaps instead of black paint on solid steel.
+function ventPanel(axis, c, center, size, opening, grille = true) {
+  const [u, v, n] = axis === "x" ? [2, 1, 0] : axis === "y" ? [0, 2, 1] : [0, 1, 2];
+  const [x, y, w, h] = opening;
+  function strip(color, a, b, width, height, depth = size[n]) {
+    if (width <= 0 || height <= 0) return;
+    const pos = [...center], dims = [...size];
+    pos[u] = a;
+    pos[v] = b;
+    dims[u] = width;
+    dims[v] = height;
+    dims[n] = depth;
+    box(color, ...pos, ...dims);
+  }
+  for (const s of signs) {
+    const dx = (size[u] - w) / 2 + s * (center[u] - x);
+    const dy = (size[v] - h) / 2 + s * (center[v] - y);
+    strip(c, x + s * (w + dx) / 2, center[v], dx, size[v]);
+    strip(c, x, y + s * (h + dy) / 2, w, dy);
+  }
+  if (!grille) return;
+  const cols = Math.ceil(w / 0.074), rows = Math.ceil(h / 0.074);
+  for (let i = 1; i < cols; i++)
+    strip(c, x + w * (i / cols - 0.5), y, 0.016, h, 0.016);
+  for (let i = 1; i < rows; i++)
+    strip(c, x, y + h * (i / rows - 0.5), w, 0.016, 0.013);
+}
 function chassis(p, c) {
   const [depth, width, height] = dimensions[p.name];
   const sky = p.brand === "Montech",
@@ -114,10 +142,19 @@ function chassis(p, c) {
     mid = 1.13 - b / 2,
     z = 1.13 - b;
   // Main folded steel shell, rear cable chamber, base, collars and standoffs.
-  box(c, 0.2, 0, z + 0.035, w + 0.46, 4.62, 0.07, 0.024);
-  box(c, 0, 0.08, -0.985, w - 0.04, 4.27, 0.058);
+  if (sky) {
+    const intake = [r - 0.32, 0.787, 1.22, 2.46];
+    ventPanel("z", c, [0.2, 0, z + 0.035], [w + 0.46, 4.62, 0.07], intake);
+    // End the motherboard tray before the side fan bracket.
+    box(c, -0.47, 0.08, -0.91, w - 0.98, 4.27, 0.058);
+  } else {
+    box(c, 0.2, 0, z + 0.035, w + 0.46, 4.62, 0.07, 0.024);
+    box(c, 0, 0.08, -0.985, w - 0.04, 4.27, 0.058);
+  }
   for (const s of signs) {
-    box(c, 0.2, 2.246 * s, mid, w + 0.46, 0.162, b, 0.034);
+    if (s === 1)
+      ventPanel("y", c, [0.2, 2.246, mid], [w + 0.46, 0.162, b], [0.1, 0.22, 3.6, 1.36]);
+    else box(c, 0.2, -2.246, mid, w + 0.46, 0.162, b, 0.034);
     box(c, 0.2, 2.129 * s, 1.054, w + 0.43, 0.07, 0.107);
     box(carbon, 0.2, 2.177 * s, 1.12, w + 0.4, 0.018, 0.017);
     for (const x of [l + 0.24, r + 0.12]) {
@@ -143,19 +180,29 @@ function chassis(p, c) {
       box(alloy, r + 0.427, 0, s * 0.91, 0.044, 4.37, 0.064, 0.009);
     box(c, l + 0.03, 0, s === 1 ? 1.036 : z + 0.1, 0.109, 4.39, 0.15, 0.018);
   }
-  box(c, l + 0.014, 0, mid, 0.076, 4.44, b - 0.025);
+  ventPanel("x", c, [l + 0.014, 0, mid], [0.076, 4.44, b - 0.025],
+    [0.304, 1.26, 1.13, 1.13], false);
   if (!sky) box(c, r - 0.027, 0, 1.057, 0.084, 4.37, 0.096);
   if (!dual) {
-    box(c, 0.015, -1.264, 0.01, w - 0.07, 0.092, 2.08, 0.018);
-    box(c, r - 0.043, -1.74, 0, 0.068, 0.95, 2.1);
+    if (sky) {
+      ventPanel("y", c, [0.015, -1.264, 0.01], [w - 0.07, 0.092, 2.08],
+        [0.78, 0.22, 1.18, 1.18]);
+      ventPanel("x", c, [r + 0.397, -1.74, 0], [0.05, 0.95, 2.1],
+        [0, -1.74, 1.91, 0.76]);
+    } else {
+      box(c, 0.015, -1.264, 0.01, w - 0.07, 0.092, 2.08, 0.018);
+      box(c, r - 0.043, -1.74, 0, 0.068, 0.95, 2.1);
+    }
     box(c, 0.05, -1.386, 1.018, w - 0.15, 0.15, 0.08);
     box(c, 0.05, -2.093, 1.018, w - 0.15, 0.164, 0.08);
-    box(c, 0.94, -1.74, 1.018, w - 1.93, 0.59, 0.08);
+    if (sky) ventPanel("z", c, [1.12, -1.74, 1.018], [2.36, 0.59, 0.08],
+      [1.12, -1.74, 2.28, 0.56]);
+    else box(c, 0.94, -1.74, 1.018, w - 1.93, 0.59, 0.08);
     box(c, l + 0.15, -1.74, 1.018, 0.205, 0.59, 0.08);
-    each(15, (i) =>
+    if (!sky) each(15, (i) =>
       box(carbon, 0.32 + i * 0.087, -1.733, 1.061, 0.032, 0.4, 0.012, 0, -0.34),
     );
-    each(36, (i) =>
+    if (!sky) each(36, (i) =>
       box(
         dark,
         l + 0.18 + (i * (w - 0.36)) / 35,
@@ -181,18 +228,6 @@ function chassis(p, c) {
     box(carbon, r - 0.53, 0, -0.9, 0.89, 3.89, 0.04);
   }
   // Lid rails and front I/O.
-  box(alloy, 0.03, 2.334, mid - 0.19, w - 0.32, 0.017, 1.53);
-  each(54, (i) =>
-    box(
-      dark,
-      l + 0.284 + (i * (w - 0.5)) / 53,
-      2.347,
-      mid - 0.19,
-      0.041,
-      0.012,
-      1.442,
-    ),
-  );
   const ioX = r + 0.095,
     ioZ = 0.933;
   disc(carbon, ioX, 2.333, ioZ, 0.117, 0.028, "y", 36);
@@ -230,14 +265,15 @@ function chassis(p, c) {
       ),
     );
   });
-  disc(carbon, l - 0.031, 1.304, 0.325, 0.61, 0.03, "x", 40);
+  for (const angle of [-pi / 4, pi / 4])
+    add(new T.BoxGeometry(0.024, 1.64, 0.026), steel, l - 0.037, 1.26, 0.304, [angle, 0, 0]);
   each(7, (i) =>
     add(
       new T.TorusGeometry(0.12 + i * 0.073, 0.012, 4, 32),
       steel,
       l - 0.056,
-      1.304,
-      0.325,
+      1.26,
+      0.304,
       [0, pi / 2, 0],
     ),
   );

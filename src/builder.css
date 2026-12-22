@@ -370,6 +370,12 @@
     width: auto;
   }
 }
+/* On wide layouts the parts list already shows Check compatibility. */
+@media (min-width: 881px) {
+  .builder .review-shortcut {
+    display: none;
+  }
+}
 @media (max-width: 880px) {
   .builder .layout {
     grid-template-columns: minmax(0, 1fr);

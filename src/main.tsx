@@ -1,6 +1,6 @@
 import { Loading } from "./Yory";
 import Library, { useBuildCount } from "./Library";
-import { FolderOpen, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import Guide from "./Guide";
 import { Compatibility } from "./Compatibility";
 import { BuildSummary } from "./BuildSummary";
@@ -43,6 +43,7 @@ import { check } from "./check";
 import "./style.css";
 import "./builder.css";
 import "./navigation.css";
+import "./refinements.css";
 const icons = {
   cpus: Cpu,
   gpus: Gpu,
@@ -196,6 +197,21 @@ function App() {
   const report = check(build),
     { total, watts, errors, missing, warnings, ok } = report,
     count = 9 - missing.length;
+  const nextPart = keys.find((k) => !build[k]);
+  // Use the same checks as the compatibility report, including combined load.
+  const conflicts = new Map<Key, string[]>();
+  if (errors.length && (page === "PC Builder" || review)) {
+    for (const k of keys) {
+      if (!build[k]) continue;
+      const rest = { ...build };
+      delete rest[k];
+      const remaining = check(rest).errors;
+      const resolved = errors.filter((e) => !remaining.includes(e) &&
+        (!e.startsWith("Estimated load exceeds") ||
+          !remaining.some((other) => other.startsWith("Estimated load exceeds"))));
+      if (resolved.length) conflicts.set(k, resolved);
+    }
+  }
   const status = errors.length
     ? "Incompatible"
     : missing.length
@@ -247,6 +263,7 @@ function App() {
           </button>
           <button
             className="build-link"
+            title="Open Build Library"
             aria-current={current === "My Build" ? "page" : undefined}
             aria-haspopup="dialog"
             onClick={() => showLibrary(true)}
@@ -274,15 +291,9 @@ function App() {
                 <em>See it in 3D.</em>
               </h1>
               <p>
-                Build a virtual PC with real parts. Pick them yourself or let
-                YorForge suggest a PC for your budget.
+                Pick real parts and check how they fit, or use Auto Builder
+                to find a PC within your budget.
               </p>
-              <button
-                className="begin-help"
-                onClick={() => openDestination("How It Works")}
-              >
-                <CircleHelp /> New here? Start with the guide <ArrowRight />
-              </button>
               <div className="flex gap-3 flex-wrap">
                 <button className="primary" onClick={builder}>
                   Start Building <ArrowRight />
@@ -297,14 +308,10 @@ function App() {
                 </button>
               </div>
               <button
-                className="plain smart"
-                onClick={() => go("Auto Builder")}
+                className="begin-help"
+                onClick={() => openDestination("How It Works")}
               >
-                <Sparkles />
-                Auto Builder <ArrowRight />
-              </button>
-              <button className="plain smart" onClick={() => showLibrary(true)}>
-                <FolderOpen /> Build Library
+                <CircleHelp /> New here? Start with the guide <ArrowRight />
               </button>
             </div>
           </section>
@@ -360,11 +367,6 @@ function App() {
                 )}
               </button>
             )}
-            {!count && !sim && page !== "Auto Builder" && (
-              <button onClick={() => showLibrary(true)}>
-                <FolderOpen /> Build Library
-              </button>
-            )}
             {page === "Demo" && (
               <button className="primary" onClick={shuffle}>
                 <Shuffle />
@@ -372,7 +374,10 @@ function App() {
               </button>
             )}
             {(page === "PC Builder" || (page === "Demo" && count > 0)) && (
-              <button onClick={startDemo}>
+              <button
+                className={count && !ok ? "review-shortcut" : undefined}
+                onClick={startDemo}
+              >
                 {ok
                   ? "View my PC in 3D"
                   : count
@@ -385,12 +390,12 @@ function App() {
               <button onClick={builder}>
                 Open builder <ArrowRight />
               </button>
-            ) : (
+            ) : count > 0 ? (
               <button onClick={reset}>
                 <RotateCcw />
                 Reset Build
               </button>
-            )}
+            ) : null}
           </div>
           {page === "Auto Builder" ? (
             <AutoBuilder
@@ -452,8 +457,11 @@ function App() {
                     className="mobile-build"
                     onClick={() => go("Compatibility")}
                   >
-                    {count} of 9 parts · {watts} W <b>{money(total)}</b>
-                    <ArrowRight />
+                    <span>{count}/9 parts · {watts} W
+                      <strong>{errors.length ? "Review conflicts" : nextPart ? "Next · " + label(nextPart) : "Review build"}</strong>
+                    </span>
+                    <b>{money(total)}</b><ArrowRight />
+                    <progress aria-label="Parts selected" value={count} max={9} />
                   </button>
 
                   <aside>
@@ -463,8 +471,9 @@ function App() {
                       return (
                         <button
                           key={k}
-                          className={key === k ? "chosen" : ""}
+                          className={(key === k ? "chosen " : "") + (conflicts.has(k) ? "has-conflict" : "")}
                           aria-pressed={key === k}
+                          title={conflicts.get(k)?.join(" ")}
                           ref={(el) => {
                             if (el && key === k && el.parentElement) {
                               const rail = el.parentElement;
@@ -480,7 +489,9 @@ function App() {
                         >
                           <Icon />
                           <span>{label(k)}</span>
-                          {build[k] ? (
+                          {conflicts.has(k) ? (
+                            <span aria-hidden="true" className="conflict-mark">!</span>
+                          ) : build[k] ? (
                             <Check color="aquamarine" />
                           ) : (
                             <ChevronRight />
@@ -501,15 +512,24 @@ function App() {
                         window.scrollTo(0, 0);
                       }}
                     />
-                    <button onClick={() => go("Compatibility")}>
-                      Compatibility Check <ArrowRight />
-                    </button>
                   </section>
                 </>
               ) : null}
               <article className="build-list">
                 <h3>{count} of 9 parts selected</h3>
-                <progress value={count} max={9} />
+                <progress aria-label="Parts selected" value={count} max={9} />
+                {!review && !errors.length && nextPart && (
+                  <button className="next-part" onClick={() => {
+                    choose(nextPart);
+                    requestAnimationFrame(() => {
+                      const search = document.getElementById("part-search");
+                      search?.focus({ preventScroll: true });
+                      search?.scrollIntoView({ block: "center" });
+                    });
+                  }}>
+                    Next · {label(nextPart)} <ArrowRight />
+                  </button>
+                )}
                 {!review && (
                   <div className="build-state" aria-live="polite">
                     <span
@@ -522,7 +542,7 @@ function App() {
                       }
                     >
                       {errors.length
-                        ? errors.length + " conflict(s)"
+                        ? errors.length + (errors.length === 1 ? " conflict" : " conflicts")
                         : ok
                           ? status
                           : missing.length + " left"}
@@ -533,13 +553,14 @@ function App() {
                 {keys.map((k) => {
                   const p = build[k];
                   return (
-                    <div className={"row " + (p ? "filled" : "")} key={k}>
+                    <div className={"row " + (p ? "filled" : "") + (conflicts.has(k) ? " has-conflict" : "")} key={k}>
                       {p && !review && <img alt="" src={p.image} />}
                       <button
                         className="plain text-left flex-1"
                         onClick={() => edit(k)}
                       >
                         <span>{label(k)}</span>
+                        {conflicts.has(k) && <small className="conflict-text">Check fit</small>}
                         {p
                           ? p.brand + " " + p.name + " · " + p.color
                           : "+ Select"}

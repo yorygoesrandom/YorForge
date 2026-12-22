@@ -39,9 +39,14 @@ try {
   await page.getByRole("heading", { name: "Compatibility" }).waitFor();
   assert.equal(await page.locator("header b").innerText(), "0 complete");
   await page.reload();
-  await click("Build Library");
+  await page.getByRole("button", { name: /^My Builds/ }).click();
   const rows = page.locator(".vault-item");
   assert.equal(await rows.count(), 2);
+  await click("Complete · 0");
+  assert.equal(await rows.count(), 0);
+  await click("Drafts · 2");
+  assert.equal(await rows.count(), 2);
+  await click("All · 2");
   await click("Rename");
   await input.fill("Gaming • RTX 5070");
   await click("Save name");

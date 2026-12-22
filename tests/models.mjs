@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { Box3 } from "three";
+import { Box3, Raycaster, Vector3 } from "three";
 import { catalog, showroom } from "../src/catalog.ts";
 import { check } from "../src/check.ts";
 import models from "../src/three/models.json" with { type: "json" };
@@ -20,6 +20,32 @@ test("all SKU references resolve to readable meshes with finite bounds", async (
       "",
     );
     const bounds = new Box3().setFromObject(scene);
+    if (p.category === catalog.cases[0].category) {
+      // Probe a patch rather than the hub or an individual grille wire.
+      function checkVent(label, center, normal, axis, across, distance) {
+        let clear = 0;
+        for (let i = -8; i <= 8; i++) {
+          for (let j = -8; j <= 8; j++) {
+            const start = new Vector3(...center);
+            // Stagger the samples to avoid lining up with the grille pitch.
+            start[axis] += (i + j / 17) * 0.043;
+            start[across] += (j - i / 17) * 0.043;
+            const ray = new Raycaster(start, new Vector3(...normal), 0, distance);
+            if (!ray.intersectObject(scene, true).length) clear++;
+          }
+        }
+        assert(clear > 144, p.name + " blocked " + label + " (" + clear + "/289 clear)");
+      }
+      const left = -(asset.mm[0] / 100 - 0.46) / 2;
+      checkVent("rear", [left - 0.2, 1.26, 0.304], [1,0,0], "y", "z", 0.4);
+      checkVent("roof", [0, 2.5, 0.315], [0,-1,0], "x", "z", 0.45);
+      if (p.name === "Sky Two") {
+        for (const y of [1.412, 0.162])
+          checkVent("side", [1.6, y, -1.3], [0,0,1], "x", "y", 0.6);
+        checkVent("lower front", [2.6, -1.74, 0], [-1,0,0], "y", "z", 1.8);
+        checkVent("shroud", [0.78, -1.5, 0.22], [0,1,0], "x", "z", 0.5);
+      }
+    }
     assert(
       !bounds.isEmpty() &&
         [...bounds.min.toArray(), ...bounds.max.toArray()].every(

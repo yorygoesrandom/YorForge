@@ -2,6 +2,7 @@ import { partRoles } from "./Guide";
 import type { ReactNode } from "react";
 import type { Build, Key } from "./catalog";
 import { Workshop } from "./Workshop";
+import { check } from "./check";
 import "./yory.css";
 
 export function Tip({ children }: { children: ReactNode }) {
@@ -66,11 +67,26 @@ export function PartTip({ build, category }: { build: Build; category: Key }) {
           : "unverified") +
         "."
       : "Check socket support and case clearance before choosing a cooler.",
-    fans: "Check the mount size and fan count. Plan an intake path and an exhaust path.",
+    fans: build.cases?.name === "Sky Two"
+      ? "Your SKY TWO draws air from the side and below the graphics card. Keep the rear fan blowing out."
+      : "Check the mount size and fan count. Plan an intake path and an exhaust path.",
   };
+  const report = check(build);
+  const without = { ...build };
+  delete without[category];
+  const otherIssues = check(without).errors;
+  const issue = report.errors.find((error) => !otherIssues.includes(error));
+  const fitsAll = !otherIssues.length;
   return (
     <Tip>
-      {partRoles[category]} {tips[category]}
+      {issue && build[category] ? (
+        <>
+          <strong>{issue}</strong>{" "}
+          {fitsAll ? "Try “Only show compatible choices” below to find a replacement." : tips[category]}
+        </>
+      ) : (
+        <>{partRoles[category]} {tips[category]}</>
+      )}
     </Tip>
   );
 }

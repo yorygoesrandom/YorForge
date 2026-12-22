@@ -30,7 +30,7 @@ try {
   await page.locator(".photo>button").first().click();
   await click("Close");
   await click("Select");
-  await click("Review my build");
+  await click("Check compatibility");
   await page.getByRole("heading", { name: "Compatibility" }).waitFor();
   await click("Edit parts");
   await shot("catalog");
@@ -57,6 +57,10 @@ try {
   await shot("gpu");
   await click("Power on");
   await click("Power off");
+  const controls = page.locator(".studio-fold summary").filter({ hasText: "Fan speed" });
+  await controls.click();
+  assert.equal(await page.getByRole("button", { name: "Purple" }).isVisible(), false);
+  await controls.click();
   await click("Purple");
   await page.locator("input[type=range]").press("ArrowRight");
   assert(await page.getByText("Fan speed · 51%").isVisible());
@@ -145,7 +149,8 @@ try {
   await click("PC Case");
   await page.getByRole("searchbox").fill("Forge 120A");
   await click("Replace");
-  await click("Review my build");
+  assert.equal(await page.locator(".build-list .has-conflict").count(), 2);
+  await click("Check compatibility");
   await page.getByText(/cannot mount a 360 mm/).waitFor();
   await click("Edit parts");
   await click("CPU Cooler");

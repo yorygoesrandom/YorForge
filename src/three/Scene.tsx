@@ -543,6 +543,23 @@ export default function Scene({
                 <span className="text-cyan-300">Intake</span> ·{" "}
                 <span className="text-orange-300">Warm air</span> · Illustrative
                 paths at simulated fan speeds
+                {side && (fanLayout.reverse
+                  ? " · Kit direction reversed. Stock fans keep their original direction."
+                  : " · Side vents feed the case. Lower mesh feeds the fan below the graphics card.")}
+                {side && supported && (
+                  <button
+                    className="plain text-cyan-300"
+                    onClick={() => {
+                      if (angle === "Vents") return preset("Interior");
+                      setAngle("Vents");
+                      resetView((v) => v + 1);
+                      update({ auto: false });
+                      rig.glide([4.5, 1.4, -10]);
+                    }}
+                  >
+                    {angle === "Vents" ? "Show interior" : "Show side vents"}
+                  </button>
+                )}
               </>
             )}
           </p>
@@ -633,7 +650,9 @@ export default function Scene({
                             <option value={i} key={i}>
                               {i === frontCount
                                 ? "Rear"
-                                : (side ? "Side " : "Front ") + (i + 1)}
+                                : side && i === 3
+                                  ? "Above power supply"
+                                  : (side ? "Side " : "Front ") + (i + 1)}
                             </option>
                           ))}
                         </select>
@@ -795,8 +814,8 @@ export default function Scene({
               </div>
             )}
             {supported && (
-              <div className="preview-picker">
-                <small>Cooling preview</small>
+              <details open className="preview-picker studio-fold">
+                <summary>Cooling preview</summary>
                 <div className="flex gap-1 mt-2">
                   {(["Stock", "Loop", "Tank"] as const).map((mode, i) => (
                     <button
@@ -905,7 +924,7 @@ export default function Scene({
                     )}
                   </>
                 )}
-              </div>
+              </details>
             )}
             {supported && (
               <>
@@ -952,7 +971,8 @@ export default function Scene({
             </button>
             {!experimental && (
               <>
-                <small className="zone-title">Cooling & lighting</small>
+                <details open className="studio-fold">
+                <summary>Fan speed & lighting</summary>
                 <div className="flex gap-1 my-3 flex-wrap">
                   {(["All", "Case", "CPU", "GPU", "Memory"] as const).map(
                     (z) => (
@@ -1094,6 +1114,7 @@ export default function Scene({
                     Sync all zones
                   </button>
                 )}
+                </details>
                 <p>
                   {demoMode ? "Example PC" : "Your selected parts"} ·
                   Illustrative 3D models. Select a part for its product photo.
