@@ -2,6 +2,35 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { check, fixes } from "../src/check.ts";
 import { catalog, demo, showroom } from "../src/catalog.ts";
+import { mountPlan, chassisProfiles } from "../src/chassis.ts";
+test("Factory mounts, kit rotation and roof replacement", () => {
+  const forge = "MAG Forge 120A Airflow";
+  assert.equal(mountPlan(forge, 1, false).length, 6);
+  assert.equal(mountPlan(forge, 3, true).length, 4);
+  assert.equal(mountPlan("Lancool 205M Mesh", 1, false)[1].size, 140);
+  assert.equal(mountPlan("6500D Airflow", 0, false).length, 0);
+  assert.deepEqual(mountPlan("Sky Two", 0, false).map(m => m.face), ["Side", "Side", "Rear", "Shroud"]);
+  for (const item of catalog.cases) {
+    assert(chassisProfiles[item.name]);
+    for (const kit of [1, 3]) for (const liquid of [true, false]) {
+      const plan = mountPlan(item.name, kit, liquid);
+      for (let i = 0; i < plan.length; i++) {
+        const rotated = mountPlan(item.name, kit, liquid, i);
+        assert.equal(rotated.filter(m => !m.stock).length, kit);
+        assert(!rotated[i].stock);
+        assert(!liquid || !rotated.some(m => m.face === "Roof"));
+      }
+    }
+  }
+});
+test("GPU envelopes reject a blocked shroud fan or front fan", () => {
+  const card = (length, thickness) => ({ ...demo.gpus, specs: { ...demo.gpus.specs, length, thickness } });
+  const sky = catalog.cases.find(p => p.name === "Sky Two");
+  assert(check({ cases: sky, gpus: card(280, 110) }).errors.some(s => s.includes("shroud fan")));
+  const forge = catalog.cases.find(p => p.name.includes("Forge"));
+  const cases = { ...forge, specs: { ...forge.specs, gpuMM: 500 } };
+  assert(check({ cases, fans: demo.fans, gpus: card(390, 45) }).errors.some(s => s.includes("front fan")));
+});
 
 test("DIMMs use the correct modeled sockets for each board and kit", () => {
   for (const motherboards of catalog.motherboards)

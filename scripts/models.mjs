@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { catalog } from "../src/catalog.ts";
+import { chassisProfiles, rearY, roofSpan, roofX, roofZ } from "../src/chassis.ts";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as icons from "simple-icons";
@@ -34,16 +35,7 @@ for (const [brand, id] of Object.entries({
   markings[brand] = { path, source };
 }
 writeFileSync("src/three/marks.json", JSON.stringify(markings, null, 2));
-const dimensions = {
-  "MPG Velox 100R": [474, 231, 490],
-  "Sky Two": [430, 215, 490],
-  "MPG Gungnir 300R": [505, 235, 510],
-  "MAG Forge 120A Airflow": [411.6, 210, 498],
-  "6500D Airflow": [481, 328, 496],
-  "3200D RS": [458, 219, 495],
-  "3200D RS ARGB": [458, 219, 495],
-  "Lancool 205M Mesh": [415, 210, 400],
-};
+const dimensions = Object.fromEntries(Object.entries(chassisProfiles).map(([name, p]) => [name, p.mm]));
 const pi = Math.PI,
   steel = 0x747c8a,
   alu = 0xb2bac7,
@@ -131,10 +123,9 @@ function ventPanel(axis, c, center, size, opening, grille = true) {
 }
 function chassis(p, c) {
   const [depth, width, height] = dimensions[p.name];
-  const sky = p.brand === "Montech",
-    dual = p.name.startsWith("6500"),
-    velox = p.name.includes("Velox"),
-    compact = height === 400;
+  const profile = chassisProfiles[p.name];
+  const { side: sky, dual, compact } = profile;
+  const velox = profile.glass && !sky, span = roofSpan(profile);
   const w = depth / 100 - 0.46,
     l = -w / 2,
     r = w / 2,
@@ -144,16 +135,30 @@ function chassis(p, c) {
   // Main folded steel shell, rear cable chamber, base, collars and standoffs.
   if (sky) {
     const intake = [r - 0.32, 0.787, 1.22, 2.46];
-    ventPanel("z", c, [0.2, 0, z + 0.035], [w + 0.46, 4.62, 0.07], intake);
-    // End the motherboard tray before the side fan bracket.
-    box(c, -0.47, 0.08, -0.91, w - 0.98, 4.27, 0.058);
+    ventPanel("z", c, [0.2, 0, z + 0.009], [w + 0.46, 4.62, 0.018], intake);
+  } else if (width <= 219) {
+    box(c, 0.2, 0, z + 0.006, w + 0.46, 4.62, 0.012);
   } else {
     box(c, 0.2, 0, z + 0.035, w + 0.46, 4.62, 0.07, 0.024);
-    box(c, 0, 0.08, -0.985, w - 0.04, 4.27, 0.058);
   }
+  // Clear the two cable routes beside the board and above the EPS header.
+  const trayEnd = sky ? r - 0.96 : r - 0.02;
+  const trayStart = l + 0.02;
+  const trayZ = width <= 219 ? -0.91 : -0.93;
+  const trayBottom = dual ? -1.24 : -2.062;
+  ventPanel("z", c, [(trayStart + trayEnd) / 2, (trayBottom + 1.928) / 2, trayZ],
+    [trayEnd - trayStart, 1.928 - trayBottom, 0.044], [l + 2.70, 1.04, 0.22, 0.92], false);
+  if (dual) ventPanel("z", c, [0, -1.65, trayZ], [w - 0.04, 0.82, 0.044],
+    [-0.16, -1.65, 0.58, 0.42], false);
+  ventPanel("z", c, [(trayStart + trayEnd) / 2, 2.03, trayZ],
+    [trayEnd - trayStart, 0.204, 0.044], [l + 0.65, 2.024, 0.4, 0.14], false);
+  for (const s of signs)
+    box(carbon, l + 2.70 + s * 0.115, 1.04, -0.897, 0.028, 0.94, 0.036);
   for (const s of signs) {
     if (s === 1)
-      ventPanel("y", c, [0.2, 2.246, mid], [w + 0.46, 0.162, b], [0.1, 0.22, 3.6, 1.36]);
+      ventPanel("y", c, [0.2, 2.246, mid], [w + 0.46, 0.162, b], [roofX(span), roofZ, span, 1.36]);
+    else if (dual)
+      ventPanel("y", c, [0.2, -2.246, mid], [w + 0.46, 0.162, b], [0, 0.08, 3.6, 1.5]);
     else box(c, 0.2, -2.246, mid, w + 0.46, 0.162, b, 0.034);
     box(c, 0.2, 2.129 * s, 1.054, w + 0.43, 0.07, 0.107);
     box(carbon, 0.2, 2.177 * s, 1.12, w + 0.4, 0.018, 0.017);
@@ -162,9 +167,12 @@ function chassis(p, c) {
       box(c, x, -2.374, fz, 0.38, 0.134, 0.35, 0.029);
       box(dark, x, -2.468, fz, 0.34, 0.053, 0.31, 0.021);
     }
-    if (!sky)
+    if (velox)
+      ventPanel("z", c, [r + 0.185, 0, mid + s * (b / 2 - 0.1)],
+        [0.458, 4.35, 0.2], [r + 0.262, 0, 0.24, 3.94]);
+    else if (!sky)
       box(c, r + 0.185, 0, mid + s * (b / 2 - 0.1), 0.458, 4.35, 0.2, 0.024);
-    if (!sky)
+    if (!sky && !velox)
       each(27, (i) =>
         box(
           carbon,
@@ -181,16 +189,20 @@ function chassis(p, c) {
     box(c, l + 0.03, 0, s === 1 ? 1.036 : z + 0.1, 0.109, 4.39, 0.15, 0.018);
   }
   ventPanel("x", c, [l + 0.014, 0, mid], [0.076, 4.44, b - 0.025],
-    [0.304, 1.26, 1.13, 1.13], false);
+    [0.304, rearY, 1.13, 1.13], false);
   if (!sky) box(c, r - 0.027, 0, 1.057, 0.084, 4.37, 0.096);
   if (!dual) {
+    // Separate power lead slot from the SKY TWO shroud fan opening.
+    const start = 0.015 - (w - 0.07) / 2, end = start + w - 0.07;
+    ventPanel("y", c, [(start + 0.15) / 2, -1.264, 0.01],
+      [0.15 - start, 0.092, 2.08], [-0.16, 0.80, 0.48, 0.23], false);
     if (sky) {
-      ventPanel("y", c, [0.015, -1.264, 0.01], [w - 0.07, 0.092, 2.08],
+      ventPanel("y", c, [(0.15 + end) / 2, -1.264, 0.01], [end - 0.15, 0.092, 2.08],
         [0.78, 0.22, 1.18, 1.18]);
       ventPanel("x", c, [r + 0.397, -1.74, 0], [0.05, 0.95, 2.1],
         [0, -1.74, 1.91, 0.76]);
     } else {
-      box(c, 0.015, -1.264, 0.01, w - 0.07, 0.092, 2.08, 0.018);
+      box(c, (0.15 + end) / 2, -1.264, 0.01, end - 0.15, 0.092, 2.08);
       box(c, r - 0.043, -1.74, 0, 0.068, 0.95, 2.1);
     }
     box(c, 0.05, -1.386, 1.018, w - 0.15, 0.15, 0.08);
@@ -225,18 +237,24 @@ function chassis(p, c) {
         1.45,
       ),
     );
-    box(carbon, r - 0.53, 0, -0.9, 0.89, 3.89, 0.04);
+    box(carbon, r - 0.53, 0, -0.88, 0.89, 3.89, 0.04);
   }
   // Lid rails and front I/O.
   const ioX = r + 0.095,
     ioZ = 0.933;
   disc(carbon, ioX, 2.333, ioZ, 0.117, 0.028, "y", 36);
   disc(steel, ioX, 2.356, ioZ, 0.09, 0.023, "y", 36);
-  for (const offset of [0.31, 0.56, 0.79]) {
+  const ports = dual ? 4 : p.name.startsWith("3200D") ? 1 : 2;
+  for (let i = 0; i < ports; i++) {
+    const offset = 0.31 + i * 0.22;
     box(dark, ioX - offset, 2.333, ioZ, 0.16, 0.017, 0.076);
     box(0x224993, ioX - offset, 2.344, ioZ, 0.113, 0.01, 0.028);
   }
-  for (const t of [1, 1.17]) disc(dark, ioX - t, 2.34, ioZ, 0.043, 0.018, "y");
+  const usbC = sky || dual || p.name.startsWith("3200D") || velox || p.name.includes("Gungnir");
+  if (usbC) box(dark, ioX - 0.31 - ports * 0.22, 2.34, ioZ, 0.106, 0.022, 0.044, 0.01);
+  const audio = 0.31 + (ports + Number(usbC)) * 0.22;
+  disc(dark, ioX - audio, 2.34, ioZ, 0.043, 0.018, "y");
+  if (!p.brand.includes("Corsair")) disc(dark, ioX - audio - 0.15, 2.34, ioZ, 0.043, 0.018, "y");
   // Rear I/O shield, expansion slots, socket and dust vents.
   box(alloy, l - 0.033, 1.24, -0.663, 0.045, 1.5, 0.46);
   each(7, (i) => {
@@ -266,13 +284,13 @@ function chassis(p, c) {
     );
   });
   for (const angle of [-pi / 4, pi / 4])
-    add(new T.BoxGeometry(0.024, 1.64, 0.026), steel, l - 0.037, 1.26, 0.304, [angle, 0, 0]);
+    add(new T.BoxGeometry(0.024, 1.64, 0.026), steel, l - 0.037, rearY, 0.304, [angle, 0, 0]);
   each(7, (i) =>
     add(
       new T.TorusGeometry(0.12 + i * 0.073, 0.012, 4, 32),
       steel,
       l - 0.056,
-      1.26,
+      rearY,
       0.304,
       [0, pi / 2, 0],
     ),
@@ -303,6 +321,22 @@ function motherboard(p, c) {
     top = h / 2,
     stone = p.color === "White" ? alu : alloy;
   box(0x12161c, 0, 0, 0, w, h, 0.039);
+  // Paired pin rows in the ATX, CPU power and fan header housings.
+  function header(x, y, pins, vertical) {
+    const length = pins * 0.042 + 0.03;
+    box(carbon, x, y, 0.095, vertical ? 0.118 : length, vertical ? length : 0.118, 0.124);
+    for (const sign of signs) each(pins, i => {
+      const offset = (i - (pins - 1) / 2) * 0.042;
+      const a = x + (vertical ? sign * 0.022 : offset);
+      const b = y + (vertical ? offset : sign * 0.022);
+      box(dark, a, b, 0.16, 0.036, 0.036, 0.012);
+      box(gold, a, b, 0.17, 0.011, 0.011, 0.02);
+    });
+  }
+  header(w / 2 - 0.075, top - 0.845, 12, true);
+  header(left + 0.53, top - 0.075, 4, false);
+  box(carbon, 0.43, top - 0.067, 0.061, 0.133, 0.056, 0.07);
+  each(4, i => box(gold, 0.39 + i * 0.026, top - 0.067, 0.125, 0.008, 0.008, 0.072));
   const socket = left + (w < 2.1 ? 1.03 : 1.26);
   box(steel, socket, top - 0.85, 0.062, 0.556, 0.58, 0.06);
   box(stone, left + 0.188, top - 0.665, 0.141, 0.34, 1.269, 0.245, 0.028);
@@ -500,7 +534,10 @@ function cooling(p, c) {
   const s = p.specs;
   if (s.radiator) {
     const span = s.radiator / 100;
-    box(c, 0, 0, 0, span + 0.24, 0.25, 1.21, 0.024);
+    ventPanel("y", c, [0, 0, 0], [span + 0.24, 0.25, 1.21], [0, 0, span, 1.1], false);
+    const fins = Math.round(span * 32);
+    each(fins, i => box(alloy, (i + 0.5) * span / fins - span / 2, 0, 0, 0.009, 0.224, 1.1));
+    each(6, i => box(dark, 0, 0, -0.5 + i * 0.2, span, 0.244, 0.028));
     box(dark, 0, 0, 0.598, span - 0.08, 0.169, 0.025);
     each(35, (i) =>
       box(

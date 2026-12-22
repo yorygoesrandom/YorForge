@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { Box3, Raycaster, Vector3 } from "three";
 import { catalog, showroom } from "../src/catalog.ts";
 import { check } from "../src/check.ts";
+import { rearY, roofZ, roofX, roofSpan, chassisProfiles } from "../src/chassis.ts";
 import models from "../src/three/models.json" with { type: "json" };
 test("showroom parts pass compatibility", () => assert(check(showroom).ok));
 test("all SKU references resolve to readable meshes with finite bounds", async () => {
@@ -37,8 +38,15 @@ test("all SKU references resolve to readable meshes with finite bounds", async (
         assert(clear > 144, p.name + " blocked " + label + " (" + clear + "/289 clear)");
       }
       const left = -(asset.mm[0] / 100 - 0.46) / 2;
-      checkVent("rear", [left - 0.2, 1.26, 0.304], [1,0,0], "y", "z", 0.4);
-      checkVent("roof", [0, 2.5, 0.315], [0,-1,0], "x", "z", 0.45);
+      checkVent("rear", [left - 0.2, rearY, 0.304], [1,0,0], "y", "z", 0.4);
+      const profile = chassisProfiles[p.name];
+      const span = roofSpan(profile);
+      for (let i = 0; i < Math.round(span / 1.2); i++)
+        checkVent("roof", [roofX(span) - span/2 + 0.6 + i*1.2, 2.5, roofZ], [0,-1,0], "x", "z", 0.45);
+      for (const [dx, y] of [[2.7, 1.04], [0.65, 2.024]]) {
+        const ray = new Raycaster(new Vector3(left + dx, y, -0.8), new Vector3(0,0,-1), 0, 0.155);
+        assert.equal(ray.intersectObject(scene, true).length, 0, p.name + " cable pass-through");
+      }
       if (p.name === "Sky Two") {
         for (const y of [1.412, 0.162])
           checkVent("side", [1.6, y, -1.3], [0,0,1], "x", "y", 0.6);

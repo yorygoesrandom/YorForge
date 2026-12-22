@@ -1,4 +1,5 @@
-import { useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { roofX, roofZ } from "../chassis";
 import { useFrame } from "@react-three/fiber";
 import * as T from "three";
 import { Mark } from "./Details";
@@ -133,6 +134,30 @@ function Pipe({ points, lab, on }: { points: V[]; lab: Lab; on: boolean }) {
     </>
   );
 }
+function LoopRadiator() {
+  const fins = useRef<T.InstancedMesh>(null!);
+  useLayoutEffect(() => {
+    const matrix = new T.Matrix4();
+    for (let i = 0; i < 120; i++)
+      fins.current.setMatrixAt(i, matrix.makeTranslation((i - 59.5) * 0.03, 0, 0));
+    fins.current.instanceMatrix.needsUpdate = true;
+  }, []);
+  return (
+    <group position={[roofX(3.6), 2.02, roofZ]}>
+      <instancedMesh ref={fins} args={[undefined, undefined, 120]}>
+        <boxGeometry args={[0.009, 0.24, 1.1]} />
+        <meshStandardMaterial color="#363b43" metalness={0.65} />
+      </instancedMesh>
+      {[-1, 1].map(sign => (
+        <group key={sign}>
+          <Box p={[sign * 1.89, 0, 0]} size={[0.18, 0.29, 1.21]} />
+          <Box p={[0, 0, sign * 0.577]} size={[3.6, 0.29, 0.056]} />
+        </group>
+      ))}
+      <Mark text="CORSAIR   /   XR5 360" p={[0, 0, 0.61]} w={1.24} h={0.12} />
+    </group>
+  );
+}
 export function Loop({
   lab,
   x,
@@ -150,6 +175,7 @@ export function Loop({
 }) {
   const r = right - 0.55,
     z = 0.74 + lab.route * 0.0015;
+  const port = roofX(3.6) + 1.89;
   const paths: V[][] = [
     [
       [r - 0.117, 0.27, lab.flat ? 0.68 : 0.77],
@@ -169,13 +195,13 @@ export function Loop({
       [x - 0.15, 1.24, -0.31],
       [x - 0.15, 1.24, .98],
       [x - 0.15, 1.46, .98],
-      [1.85, 1.46, .98],
-      [1.85, 1.46, 0.6],
-      [1.85, 1.93, 0.6],
+      [port, 1.46, .98],
+      [port, 1.46, 0.6],
+      [port, 1.89, 0.6],
     ],
     [
-      [1.85, 1.93, 0.02],
-      [1.85, 1.52, 0.02],
+      [port, 1.89, 0.02],
+      [port, 1.52, 0.02],
       [r, 1.52, 0.02],
       [r, 1.52, 0.5],
       [r, 1.43, 0.5],
@@ -191,13 +217,7 @@ export function Loop({
     ]);
   return (
     <>
-      <Box p={[0, 2.06, 0.31]} size={[3.96, 0.29, 1.21]} />
-      <Mark
-        text="CORSAIR   /   XR5 360"
-        p={[0, 2.05, 0.93]}
-        w={1.24}
-        h={0.12}
-      />
+      <LoopRadiator />
       <Box p={[x, 1.09, -0.49]} size={[0.68, 0.64, 0.33]} />
       {[-1, 1].map((i) => (
         <group key={i}>

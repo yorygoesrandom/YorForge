@@ -128,10 +128,12 @@ export function PCB({
 }
 export function Grille({
   brand,
+  model,
   x,
   finish,
 }: {
   brand: string;
+  model: string;
   x: number;
   finish: string;
 }) {
@@ -139,34 +141,28 @@ export function Grille({
     ctx.fillStyle = finish;
     ctx.fillRect(0, 0, 768, 384);
     ctx.globalCompositeOperation = "destination-out";
-    const spacing =
-      brand === "Corsair" ? 24 : brand === "Cooler Master" ? 12 : 7;
+    const spacing = model.includes("6500D") ? 13 : model.startsWith("3200D") ? 17 :
+      model.includes("Gungnir") ? 8 : model.includes("Forge") ? 11 : 7;
     for (let y = 0; y < 384; y += spacing)
       for (let u = 0; u < 768; u += spacing) {
         ctx.beginPath();
-        if (brand === "Corsair") {
+        if (model.startsWith("3200D")) {
           ctx.moveTo(u, y);
-          ctx.lineTo(u + 21, y + 10);
-          ctx.lineTo(u, y + 21);
-        } else
-          ctx.arc(
-            u,
-            y,
-            spacing *
-              (brand === "Cooler Master" &&
-              (Math.floor(u / 72) + Math.floor(y / 72)) % 2
-                ? 0.31
-                : 0.47),
-            0,
-            Math.PI * 2,
-          );
+          ctx.lineTo(u + 15, y + 7);
+          ctx.lineTo(u, y + 15);
+        } else if (model.includes("6500D")) {
+          ctx.roundRect(u, y, 10, 10, 2);
+        } else {
+          const offset = (y / spacing) % 2 ? spacing / 2 : 0;
+          ctx.arc(u + offset, y, spacing * 0.43, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
-  }, brand + finish);
+  }, model + finish);
   return (
     <group position={[x, 0, 0]} rotation-y={Math.PI / 2}>
       <mesh rotation-z={Math.PI / 2} raycast={() => {}}>
-        <planeGeometry args={[4.35, 1.94]} />
+        <planeGeometry args={[4.35, model.includes("6500D") ? 2.13 : 1.94]} />
         <meshStandardMaterial
           transparent
           opacity={0.78}

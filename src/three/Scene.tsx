@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Performance } from "../Performance";
 import { initial, type Lab } from "./Lab";
+import { mountPlan } from "../chassis";
 import { placement } from "../placement";
 import { Suspense, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
@@ -101,13 +102,20 @@ export default function Scene({
   const update = (change: Partial<Settings>) => adjust({ ...s, ...change });
   const [zone, target] = useState<Zone | "All">("All");
   const active = zone === "All" ? s : tune(s, zone);
-  const { fanCount, frontCount, side } = placement(build);
+  const { fanCount, side } = placement(build);
   const caseId = build.cases!.id,
     kitId = build.fans!.id;
   const fanLayout =
     s.fanLayout?.caseId === caseId && s.fanLayout.kitId === kitId
-      ? s.fanLayout
+      ? { ...s.fanLayout, start: s.fanLayout.start % fanCount }
       : { caseId, kitId, start: 0, reverse: false };
+  const mounts = mountPlan(build.cases!.name, build.fans!.specs.count,
+    !!build.coolers!.specs.radiator, fanLayout.start);
+  const exhausting = (m: (typeof mounts)[number]) => m.exhaust !== (!m.stock && fanLayout.reverse);
+  const running = tune(s, "Case").speed > 0 ? mounts : [];
+  const intakes = running.filter((m) => !exhausting(m)).length;
+  const radiatorFans = tune(s, "CPU").speed && build.coolers!.specs.radiator
+    ? build.coolers!.specs.fans : 0;
   const lit =
     zone === "All" ||
     (zone === "CPU"
@@ -540,9 +548,10 @@ export default function Scene({
               "Power off · Airflow paused"
             ) : (
               <>
-                <span className="text-cyan-300">Intake</span> ·{" "}
-                <span className="text-orange-300">Warm air</span> · Illustrative
-                paths at simulated fan speeds
+                <span className="text-cyan-300">Intake · {intakes}</span>{" / "}
+                <span className="text-orange-300">Exhaust · {running.length - intakes + (loop ? (tune(s, "CPU").speed ? 3 : 0) : radiatorFans)}</span>
+                {" · Active case and radiator fans. Illustrative paths only."}
+                {build.cases?.name.includes("Velox") && " · Air passes around the front glass through side vents."}
                 {side && (fanLayout.reverse
                   ? " · Kit direction reversed. Stock fans keep their original direction."
                   : " · Side vents feed the case. Lower mesh feeds the fan below the graphics card.")}
@@ -646,13 +655,10 @@ export default function Scene({
                             })
                           }
                         >
-                          {Array.from({ length: fanCount }, (_, i) => (
+                          {mounts.map(({face}, i) => (
                             <option value={i} key={i}>
-                              {i === frontCount
-                                ? "Rear"
-                                : side && i === 3
-                                  ? "Above power supply"
-                                  : (side ? "Side " : "Front ") + (i + 1)}
+                              {face === "Shroud" ? "Above power supply" : face === "Rear" ? face
+                                : face + " " + (1 + mounts.slice(0, i).filter((m) => m.face === face).length)}
                             </option>
                           ))}
                         </select>
@@ -670,8 +676,8 @@ export default function Scene({
                             })
                           }
                         >
-                          <option value="0">Intake · rear exhaust</option>
-                          <option value="1">Exhaust · rear intake</option>
+                          <option value="0">Standard direction</option>
+                          <option value="1">Reverse selected kit</option>
                         </select>
                       </label>
                     </fieldset>
@@ -681,7 +687,9 @@ export default function Scene({
                       ? "Tank fit unverified"
                       : tank && current === "motherboards"
                         ? build.motherboards?.specs.format
-                        : placement(build).notes[current]}
+                        : current === "fans" && fanLayout.start
+                          ? "Kit begins at " + mounts[fanLayout.start].face.toLowerCase() + " mount"
+                          : placement(build).notes[current]}
                   </p>
                 </>
               ) : (
@@ -797,18 +805,25 @@ export default function Scene({
                     <p>
                       {focus && (
                         <strong className="block text-sky-300">
-                          {placement(build).notes[focus]}
+                          {focus === "fans" ? fanCount + " mounted case fans" : placement(build).notes[focus]}
                         </strong>
                       )}
                       {specs(p)}{" "}
                       {focus === "gpus" && " · Card rotated for inspection"}{" "}
                       {focus === "cpus" && " · Cooler hidden for inspection"}
-                      {focus === "fans" &&
-                        " · Selected fans replace stock positions first. Remaining factory fans may be visible."}
+                      {focus === "fans" && " · Kit replaces factory fans at the selected mounts."}
                       {focus === "psus" &&
                         build.cases?.name.includes("6500D") &&
                         " · PSU moved out of the rear chamber for inspection"}
                     </p>
+                    {focus === "fans" && <ul className="mount-list">
+                      {mounts.map((m, i) => <li key={i}>
+                        <span>{m.face} · {m.size} mm · {m.stock ? "Stock" : "Kit"}</span>
+                        <b className={exhausting(m) ? "text-orange-300" : "text-cyan-300"}>
+                          {exhausting(m) ? "Exhaust" : "Intake"}
+                        </b>
+                      </li>)}
+                    </ul>}
                   </>
                 )}
               </div>

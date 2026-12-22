@@ -1,4 +1,5 @@
 import type { Build, Key } from "./catalog";
+import { chassisProfiles, mountPlan, roofSpan, roofX } from "./chassis.ts";
 
 export function placement(b: Build) {
   const m = b.motherboards?.specs,
@@ -9,16 +10,23 @@ export function placement(b: Build) {
   const notes: Partial<Record<Key, string>> = {},
     manual: string[] = [],
     warnings: string[] = [];
-  const name = b.cases?.name ?? "",
-    compact = name.includes("205M"),
-    side = name.includes("Sky Two"),
-    dual = name.includes("6500D");
+  const name = b.cases?.name ?? "";
+  const profile = chassisProfiles[name];
+  const { compact = false, side = false, dual = false } = profile ?? {};
   const frontCount = compact || side ? 2 : 3;
   const kit = b.fans?.specs.count ?? 0;
-  const fanCount = Math.max(
-    kit,
-    dual ? 0 : side ? 4 : frontCount + Number(b.cases?.brand === "MSI"),
-  );
+  const mounts = mountPlan(name, kit, !!f?.radiator);
+  const fanCount = mounts.length;
+  const collisions: string[] = [];
+  if (profile && f?.radiator) {
+    const span = f.radiator / 100;
+    const halfDepth = profile.mm[0] / 200 - 0.23;
+    // Allow 12 mm at each end for the modeled end tanks.
+    if (span <= roofSpan(profile) &&
+        (roofX(span) - span / 2 - 0.12 < -halfDepth ||
+         roofX(span) + span / 2 + 0.12 > halfDepth + 0.42))
+      collisions.push("Radiator end tanks intersect the modeled case frame.");
+  }
   // Model coordinates in 100 mm units. Socket positions match scripts/models.mjs.
   const dimms =
     m && r
@@ -57,6 +65,18 @@ export function placement(b: Build) {
   }
   if (g && h) {
     const remaining = Number((h.gpuMM - g.length).toFixed(2));
+    if (profile && remaining >= 0) {
+      const cardEnd = -profile.mm[0] / 200 + 0.23 + 0.105 + g.length / 100;
+      const bottom = 0.056 - g.thickness / 100;
+      const front = mounts.find((m) => m.face === "Front");
+      if (front && cardEnd > front.position[0] - 0.125)
+        collisions.push("GPU intersects the front fan frame in the modeled case.");
+      if (!dual && bottom < (side ? -0.97 : -1.218))
+        collisions.push(side ? "GPU intersects the shroud fan." : "GPU intersects the power supply cover.");
+      const cableSpace = Math.floor(181.8 - g.width);
+      if (cableSpace < 35)
+        warnings.push("About " + cableSpace + " mm from the modeled GPU edge to the glass. Verify the plug and cable bend.");
+    }
     // The model puts the primary connector at the second rear opening.
     const rows = Math.ceil(g.thickness / 20),
       available = compact ? 3 : 6;
@@ -113,7 +133,9 @@ export function placement(b: Build) {
       (kit > frontCount ? " + 1 rear" : "") +
       " · " +
       (fanCount - kit) +
-      " stock positions retained in model";
+      " stock positions retained in model" +
+      (profile?.roof ? (f?.radiator ? " · Radiator replaces both roof fans" : " · Two roof exhausts") : "") +
+      (compact && kit === 1 ? " · One 140 mm front fan retained" : "");
     manual.push(
       "Check fan header current limits" +
         (b.fans.specs.lighting === "ARGB"
@@ -125,6 +147,8 @@ export function placement(b: Build) {
     notes,
     manual,
     warnings,
+    collisions,
+    mounts,
     dimms,
     dimmOffsets,
     gpuY,

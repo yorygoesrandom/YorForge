@@ -101,6 +101,7 @@ export function check(b: Build) {
   if (c && f && !f.sockets?.includes(c.socket))
     errors.push("Cooler lacks a " + c.socket + " mount.");
   const plan = placement(b);
+  errors.push(...plan.collisions);
   warnings.push(...plan.warnings);
   if (b.storage && m && b.storage.specs.interface !== "M.2 NVMe")
     errors.push("This board layout requires M.2 NVMe storage.");

@@ -1,3 +1,4 @@
+import { mountPlan, roofX, roofZ } from "../chassis";
 import { usePlacement, type Placement } from "./usePlacement";
 import { useRotor } from "./useRotor";
 import { Loop, Tank, type Lab } from "./Lab";
@@ -42,12 +43,14 @@ export function tune(s: Settings, key: Zone): Tune {
 function Flow({
   p,
   d,
+  route,
   speed,
   travel = 0.68,
   hot = false,
 }: {
   p: XYZ;
   d: XYZ;
+  route?: XYZ[];
   speed: number;
   travel?: number;
   hot?: boolean;
@@ -55,8 +58,17 @@ function Flow({
   const ref = useRef<T.Group>(null!),
     phase = useRef(0);
   const direction = useMemo(() => new T.Vector3(...d), [d]);
+  const path = useMemo(() => route && new T.CatmullRomCurve3(
+    route.map((point) => new T.Vector3(...point)),
+  ), [route]);
+  const up = useMemo(() => new T.Vector3(0, 1, 0), []);
   useFrame((_, dt) => {
     phase.current = (phase.current + dt * speed * 0.015) % 1;
+    if (path) {
+      path.getPointAt(phase.current, ref.current.position);
+      ref.current.quaternion.setFromUnitVectors(up, path.getTangentAt(phase.current, direction));
+      return;
+    }
     ref.current.position
       .set(...p)
       .addScaledVector(direction, phase.current * travel);
@@ -315,6 +327,7 @@ function LiquidCooler({
 }) {
   const count = part.specs.fans,
     span = count * 1.2,
+    center = roofX(span),
     lit = part.specs.lighting === "ARGB";
   const white = part.color === "White",
     tube = white ? "#d0d4dd" : "#191b25";
@@ -322,14 +335,14 @@ function LiquidCooler({
     square = part.brand === "MSI";
   return (
     <group name="AIO">
-      <Hardware part={part} p={[0, 2.037, 0.315]} />
+      <Hardware part={part} p={[center, 2.037, roofZ]} />
       <Mark
-        p={[0, 2.04, 0.954]}
+        p={[center, 2.04, roofZ + 0.639]}
         text={part.brand.toUpperCase()}
         w={0.99}
         h={0.124}
       />
-      <group rotation-x={Math.PI / 2} position={[0, 1.76, 0.315]}>
+      <group rotation-x={Math.PI / 2} position={[center, 1.79, roofZ]}>
         {repeat(count, (i) => (
           <Fan
             key={i}
@@ -406,15 +419,16 @@ function LiquidCooler({
         )}
       </group>
       {repeat(2, (i) => {
-        const u = span / 2 - 0.06 - i * 0.15;
+        const u = center + span / 2 + 0.048;
+        const outlet = roofZ + 0.43 - i * 0.24;
         const path = new T.CatmullRomCurve3(
           [
             [x + 0.07 + i * 0.15, 0.76, -0.34],
             [x + 0.24 + i * 0.14, 0.47 + i * 0.09, 0.18],
-            [x + 0.78 + i * 0.14, 0.4 + i * 0.16, 0.67],
-            [u - 0.27, 0.97 + i * 0.14, 0.78],
-            [u, 1.43, 0.83],
-            [u, 1.95, 0.835],
+            [x + 0.78 + i * 0.14, 0.4 + i * 0.16, 0.84 - i * 0.22],
+            [u - 0.32, 0.97 + i * 0.14, outlet + 0.18],
+            [u, 1.39, outlet],
+            [u, 1.93, outlet],
           ].map(([x, y, z]) => new T.Vector3(x, y, z)),
         );
         return (
@@ -423,8 +437,8 @@ function LiquidCooler({
               <tubeGeometry args={[path, 40, 0.052, 10, false]} />
               <Sleeve color={white ? tube : "#333742"} />
             </mesh>
-            <mesh position={[u, 1.874, 0.835]}>
-              <cylinderGeometry args={[0.078, 0.078, 0.15, 16]} />
+            <mesh position={[u, 1.874, outlet]}>
+              <cylinderGeometry args={[0.055, 0.055, 0.15, 16]} />
               <meshStandardMaterial color="#727987" />
             </mesh>
           </group>
@@ -689,11 +703,10 @@ export default function Tower({
   const {
     side: sideIntake,
     dual,
-    frontCount,
     fanCount: caseFanCount,
     gpuY,
     dimmOffsets,
-  } = placement({ cases, ram, gpus, motherboards, fans });
+  } = placement({ cases, ram, gpus, motherboards, fans, coolers });
   const [length, width, height] = assets[cases.model].mm!;
   const velox = cases.name.includes("Velox");
   const w = lab.mode === "Tank" ? 4.52 : length / 100 - 0.46,
@@ -776,19 +789,8 @@ export default function Tower({
   const x = left + (bw < 2.1 ? 1.15 : 1.38);
   const layout = settings.fanLayout;
   const customFans = layout?.caseId === cases.id && layout.kitId === fans.id;
-  const firstFan = customFans ? layout.start : 0;
-  function fanPosition(i: number): XYZ {
-    if (sideIntake && i === 3) return [0.78, -1.08, 0.22];
-    return i === frontCount
-      ? [left + 0.202, 1.26, 0.304]
-      : sideIntake
-        ? [right - 0.32, 1.412 - i * 1.25, -0.73]
-        : [
-            right + 0.196,
-            ((Math.min(frontCount, caseFanCount) - 1) / 2 - i) * 1.235,
-            0,
-          ];
-  }
+  const firstFan = customFans ? layout.start % caseFanCount : 0;
+  const mounts = mountPlan(cases.name, fans.specs.count, loop || !!coolers.specs.radiator, firstFan);
   function part(k: Key, children: ReactNode) {
     const mount: XYZ | undefined =
       k === "motherboards"
@@ -812,7 +814,7 @@ export default function Tower({
         cpus: [x, 1.09, -0.743],
         storage: [x, 0.285, -0.754],
         ram: [x + dimmOffsets[0], 1.14, -0.83 + ramHeight / 2],
-        fans: fanPosition(firstFan),
+        fans: mounts[firstFan].position,
         coolers: [x, 1.09, -0.39],
         gpus: [left + 0.105 + gpu / 2, gpuY, gpuZ],
       };
@@ -853,6 +855,7 @@ export default function Tower({
   const bendZ = Math.min(1.055, portZ + 0.46);
   const bendY = portY - 0.38;
   const boardX = left + bw;
+  const behindTray = width <= 219 ? -0.945 : -0.968;
 
   return (
     <group
@@ -865,11 +868,13 @@ export default function Tower({
             <Flow
               key={i}
               p={[
-                (i - ((loop ? 3 : coolers.specs.fans) - 1) / 2) * 1.2,
+                roofX(loop ? 3.6 : coolers.specs.fans * 1.2) +
+                  (i - ((loop ? 3 : coolers.specs.fans) - 1) / 2) * 1.2,
                 1.68,
-                0.315,
+                roofZ,
               ]}
               d={[0, 1, 0]}
+              travel={1.12}
               speed={cpuSpeed}
               hot
             />
@@ -903,7 +908,7 @@ export default function Tower({
           <>
             <Hardware part={cases} />
             {!frontGlass ? (
-              <Grille brand={cases.brand} finish={shell} x={right + 0.43} />
+              <Grille brand={cases.brand} model={cases.name} finish={shell} x={right + 0.43} />
             ) : (
               <Glass
                 w={width / 100 - 0.062}
@@ -1024,7 +1029,7 @@ export default function Tower({
                 y={gpuY}
                 on={settings.on}
               />
-              <group rotation-x={Math.PI / 2} position={[0, 1.76, 0.315]}>
+              <group rotation-x={Math.PI / 2} position={[roofX(3.6), 1.79, roofZ]}>
                 {repeat(3, (i) => (
                   <Fan
                     key={i}
@@ -1199,6 +1204,14 @@ export default function Tower({
           )}
         </group>,
       )}
+      {!assembly && !tank && !focus && !wetGPU && cases.name.startsWith("3200D") && (
+        <group position={[left + gpu - 0.06, -1.218, portZ - 0.07]}>
+          <Block p={[0, 0.033, 0]} s={[0.19, 0.066, 0.14]} c={shell} />
+          <Block p={[0, (1.22 - thickness) / 2, 0]}
+            s={[0.068, 1.22 - thickness, 0.078]} c="#657185" />
+          <Block p={[0, 1.247 - thickness, 0]} s={[0.18, 0.054, 0.125]} c="#252b33" />
+        </group>
+      )}
       {part(
         "psus",
         <group
@@ -1216,37 +1229,38 @@ export default function Tower({
       )}
       {part(
         "fans",
-        repeat(caseFanCount, (i) => {
-          const rear = i === frontCount,
-            shroud = sideIntake && i === 3,
-            stock =
-              (i - firstFan + caseFanCount) % caseFanCount >= fans.specs.count,
-            reverse = customFans && !stock && layout.reverse;
-          const pos = fanPosition(i);
+        mounts.map(({ face, position: pos, size, stock, exhaust }, i) => {
+          const rear = face === "Rear", shroud = face === "Shroud", roof = face === "Roof";
+          const reverse = !!(customFans && !stock && layout.reverse);
+          const horizontal = roof || shroud;
+          const dir = reverse ? -1 : 1;
+          const axis: XYZ = horizontal ? [0, dir, 0] : face === "Side" ? [0, 0, dir] : [-dir, 0, 0];
+          const lead = face === "Side" ? 0.74 : face === "Front" && velox ? 0.13 : 0.39;
+          const route: XYZ[] | undefined = !showFlow ? undefined :
+            velox && face === "Front" ? [
+              [right + 0.285, pos[1], 1.46], [right + 0.285, pos[1], 0.91],
+              [right + 0.30, pos[1], 0.32], pos, [right - 0.73, pos[1], 0],
+            ] : shroud ? [
+              [right + 0.75, -1.73, 0.22], [right, -1.73, 0.22],
+              [0.9, -1.64, 0.22], pos, [0.78, Math.min(-0.36, gpuY - thickness / 2 - 0.15), 0.22],
+            ] : undefined;
           return (
             <group key={i}>
               {showFlow && (
                 <Flow
-                  p={sideIntake && !rear && !reverse
-                    ? shroud ? [pos[0], -1.49, pos[2]] : [pos[0], pos[1], -1.53]
-                    : pos}
-                  travel={sideIntake && !rear && !shroud && !reverse ? 1.37 : 0.68}
-                  d={
-                    shroud
-                      ? [0, reverse ? -1 : 1, 0]
-                      : rear || !sideIntake
-                      ? [reverse ? 1 : -1, 0, 0]
-                      : [0, 0, reverse ? -1 : 1]
-                  }
+                  route={reverse ? route?.reverse() : route}
+                  p={[pos[0]-axis[0]*lead, pos[1]-axis[1]*lead, pos[2]-axis[2]*lead]}
+                  travel={lead + (face === "Front" && velox && reverse ? 0.13 : 0.84)}
+                  d={axis}
                   speed={speed}
-                  hot={rear !== reverse}
+                  hot={exhaust !== reverse}
                 />
               )}
               <Fan
                 p={pos}
-                side={rear || !sideIntake}
-                upward={shroud}
-                r={0.59}
+                side={rear || face === "Front"}
+                upward={horizontal}
+                r={(size - 2) / 200}
                 insert={stock ? undefined : fans}
                 frame={stock ? shell : paint(fans)}
                 blade={stock ? "#8d97b9" : paint(fans, "#747c94")}
@@ -1257,7 +1271,7 @@ export default function Tower({
                 }
                 halo={stock ? velox : halo}
                 speed={reverse ? -speed : speed}
-                led={zones[rear ? 0 : shroud ? 5 : i + 3]}
+                led={zones[rear ? 0 : horizontal ? 5 : i + 3]}
               />
             </group>
           );
@@ -1270,10 +1284,18 @@ export default function Tower({
             <PowerPlug
               assembly={assembly}
               index={0}
-              anchor={[boardX + 0.08, 1.095, -0.78]}
+              anchor={[boardX + 0.045, 1.095, -0.665]}
             >
+              <Block p={[left + 0.65, 1.865, -0.66]} s={[0.19, 0.114, 0.15]} c={clip} />
+              {repeat(4, (i) => {
+                const pin = left + 0.65 + (i - 1.5) * 0.041;
+                return <Wire key={i} radius={0.018} white={whiteCable} points={[
+                  [pin, 1.865, -0.63], [pin, 1.91, -0.53], [pin, 2.018, -0.59],
+                  [pin, 2.024, -0.84], [pin, 2.024, behindTray],
+                ]} />;
+              })}
               <Block
-                p={[boardX + 0.08, 1.095, -0.78]}
+                p={[boardX + 0.045, 1.095, -0.665]}
                 s={[0.15, 0.55, 0.19]}
                 c={clip}
               />
@@ -1290,12 +1312,11 @@ export default function Tower({
                     white={whiteCable}
                     radius={0.0195}
                     points={[
-                      [boardX + 0.08, y, -0.73],
-                      [boardX + 0.1, y, -0.575],
+                      [boardX + 0.045, y, -0.71],
+                      [boardX + 0.045, y, -0.575],
                       [boardX + 0.185, y, -0.515],
-                      [boardX + 0.326, y, -0.51],
-                      [boardX + 0.45, y - 0.04, -0.66],
-                      [boardX + 0.46, y - 0.06, -1.01],
+                      [left + 2.70, y - 0.04, -0.655],
+                      [left + 2.70, y - 0.06, behindTray],
                     ]}
                   />
                 );
@@ -1322,7 +1343,7 @@ export default function Tower({
                 c={clip}
               />
               <Block
-                p={[portX + 0.211, -1.03, bendZ - 0.087]}
+                p={[-0.16, -1.03, 0.82]}
                 s={[0.362, 0.066, 0.094]}
                 c={clip}
               />
@@ -1338,10 +1359,10 @@ export default function Tower({
                       [a, portY, Math.min(portZ + 0.27, bendZ - 0.034)],
                       [a, portY - 0.096, bendZ - 0.019],
                       [a, bendY, bendZ],
-                      [a + 0.211, -1.03, bendZ - 0.087],
-                      [a + 0.3, -1.27, 0.66],
-                      [a + 0.32, -1.49, dual ? 0.29 : 0.62],
-                      ...(dual ? [[a + 0.34, -1.72, -1.15] as XYZ] : []),
+                      [a - portX - 0.16, -1.03, 0.82],
+                      [a - portX - 0.16, -1.27, 0.80],
+                      [a - portX - 0.16, -1.47, dual ? 0.29 : 0.72],
+                      ...(dual ? [[a - portX - 0.16, -1.72, -1.15] as XYZ] : []),
                     ]}
                   />
                 );

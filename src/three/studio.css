@@ -367,3 +367,12 @@ body:has(.immersive) {
     font-size: 16px;
   }
 }
+.mount-list li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-top: 1px solid #344363;
+  padding: 7px 0;
+  font-size: 13px;
+}
