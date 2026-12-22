@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo } from "react";
-import { useThree } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { useLoader, useThree } from "@react-three/fiber";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import * as T from "three";
 import models from "./models.json";
@@ -9,7 +9,7 @@ import type { Part } from "../catalog";
 export const assets: Record<string, { file: string; mm?: number[] }> = models;
 type XYZ = [number, number, number];
 export function Hardware({ part, p = [0, 0, 0] }: { part: Part; p?: XYZ }) {
-  const { scene } = useGLTF(assets[part.model].file, false, false);
+  const { scene } = useLoader(GLTFLoader, assets[part.model].file);
   const model = useMemo(() => {
     const copy = scene.clone();
     copy.traverse((o) => {
@@ -28,7 +28,9 @@ export function Studio({ lightMode }: { lightMode: boolean }) {
   useLayoutEffect(() => {
     const generator = new T.PMREMGenerator(gl);
     const room = new RoomEnvironment();
-    const env = generator.fromScene(room, 0.04);
+    const env = generator.fromScene(room, 0.04, 0.1, 100, {
+      size: lightMode ? 128 : 256,
+    });
     scene.environment = env.texture;
     scene.environmentIntensity = 0.49;
     room.dispose();
@@ -37,7 +39,7 @@ export function Studio({ lightMode }: { lightMode: boolean }) {
       scene.environment = null;
       env.dispose();
     };
-  }, [gl, scene]);
+  }, [gl, scene, lightMode]);
   return (
     <>
       <hemisphereLight args={["#dfe9ff", "#554f75", 0.42]} />

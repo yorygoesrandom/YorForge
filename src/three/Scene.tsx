@@ -19,7 +19,8 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { ProductPhoto } from "../ProductPhoto";
 import { useLayoutEffect } from "react";
 import type { PerspectiveCamera } from "three";
-import { OrbitControls, useProgress } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
+import { useProgress } from "@react-three/drei/core/Progress.js";
 import type { OrbitControls as Controls } from "three-stdlib";
 import {
   Power,
@@ -84,11 +85,18 @@ export default function Scene({
   const stageRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   useLayoutEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setVisible(entry.isIntersecting),
-    );
+    let inView = true;
+    const sync = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    document.addEventListener("visibilitychange", sync);
     observer.observe(stageRef.current!);
-    return () => observer.disconnect();
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      observer.disconnect();
+    };
   }, []);
   const update = (change: Partial<Settings>) => adjust({ ...s, ...change });
   const [zone, target] = useState<Zone | "All">("All");

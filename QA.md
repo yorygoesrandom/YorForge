@@ -2,7 +2,8 @@
 
 ## Results
 
-- 57 automated checks passed. Production build passed with the Vite chunk-size warning for the lazy-loaded 3D scene.
+- 57 automated checks passed. Production build passed without the Vite chunk-size warning. The largest 3D file was 376 kB minified. This measures one file, not the total simulator download.
+- After splitting the 3D code, the visitor and studio scripts passed against the local production preview. Verify cache headers on Vercel after deployment.
 - 17 browser scripts passed across the audit, including reruns after fixes. They cover home, navigation, beginner, builder, product, report, library, browser, studio, drag, summary, auto, assembly, lab, chassis, Yory and visitor flows. The final targeted reruns covered visitor, drag and beginner.
 - At 390 by 844 CSS pixels and device scale 2, the simulator rendered 134,415 pixels in Lightweight 3D and 419,874 at normal quality. The automated touch workflow confirmed that switching back and forth restored the expected canvas size.
 - 245 catalog records were checked locally. Manufacturer comparisons were targeted spot checks. The audit changed the MSI cooler socket list and the three ID-Cooling V2 heights, corrected both ARGB socket lists and regenerated the 3D models.

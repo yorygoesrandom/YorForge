@@ -1,7 +1,7 @@
 import { useRotor } from "./useRotor";
 import marks from "./marks.json";
 import { useMemo, useEffect } from "react";
-import { useTexture } from "@react-three/drei";
+import { useTexture } from "@react-three/drei/core/Texture.js";
 import * as T from "three";
 import type { Build } from "../catalog";
 type XYZ = [number, number, number];
