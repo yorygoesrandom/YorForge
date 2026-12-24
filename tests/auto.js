@@ -27,8 +27,10 @@ try {
   await page.waitForSelector("h1");
 
   await click("Auto Builder");
+  await page.getByText("Set minimum budget").waitFor();
   await shot("preferences");
   await page.setViewportSize({ width: 390, height: 844 });
+  await shot("budget-mobile");
   await click("Programming");
   assert.equal(await page.getByLabel("Gaming mode").count(), 0);
   await click("₱150k");
@@ -43,14 +45,14 @@ try {
   await page.getByLabel("Maximum budget").fill("100");
   await page.getByLabel("Gaming mode").selectOption("Ray tracing");
   await click("Generate builds");
-  await page.getByText(/lowest qualifying/).waitFor();
+  await page.getByText(/Budget below the workload minimum/).waitFor();
   await page.getByLabel("Maximum budget").fill("145000");
   await page.getByLabel("CPU cooling").selectOption("Liquid AIO");
   await page.getByLabel("Preferred finish").selectOption("White");
   await click("Generate builds");
-  await page.getByText("Balanced", { exact: true }).waitFor();
+  await page.locator(".bc-check input").first().waitFor();
   await shot("auto");
-  assert.equal(await page.locator("#matches article").count(), 10);
+  assert.equal(await page.locator("#matches .build-result").count(), 10);
   await click("Use & view in 3D");
   await page.getByRole("button", { name: "Guided assembly" }).waitFor();
   assert.equal(await page.locator("header b").innerText(), "1 complete");
@@ -65,7 +67,7 @@ try {
   await page.getByRole("button", { name: /Performance lab/ }).click();
   const picker = page.getByLabel("Compare a GPU");
   await picker.selectOption(
-    await picker.locator("option").last().getAttribute("value"),
+    await picker.locator("option").filter({hasText:/ROG Astral RTX 5090/}).first().getAttribute("value"),
   );
   const swap = page.getByRole("button", { name: "Use comparison GPU" });
   assert(await swap.isDisabled());

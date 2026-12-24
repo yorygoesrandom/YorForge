@@ -103,7 +103,10 @@ export function check(b: Build) {
     errors.push("Cooler lacks a " + c.socket + " mount.");
   const plan = placement(b);
   if (!g && hasGraphics(b.cpus)) plan.manual.unshift("Connect the display to the motherboard video output. Integrated graphics share system memory.");
-  if (c?.family === "Ryzen 3000G" && m) warnings.push("Prime A520M-K needs BIOS 2803 or newer for this processor. Verify with the seller.");
+  if (c?.family === "Ryzen 3000G" && m?.families?.includes(c.family))
+    warnings.push(b.motherboards?.name === "Prime A520M-K"
+      ? "Prime A520M-K needs BIOS 2803 or newer for this processor. Verify with the seller."
+      : "Verify the exact board revision and installed BIOS support this Ryzen 3000G processor.");
   errors.push(...plan.collisions);
   warnings.push(...plan.warnings);
   if (b.storage && m && b.storage.specs.interface !== "M.2 NVMe")

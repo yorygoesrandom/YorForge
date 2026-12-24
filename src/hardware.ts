@@ -3,6 +3,7 @@ import { chassisProfiles, mountPlan, roofX } from "./chassis.ts";
 
 type PC = Required<Build>;
 export function boardSize(board: PC["motherboards"]) {
+  if (board.layout) return board.layout;
   const atx = board.specs.format === "ATX";
   if (board.name === "Prime A520M-K") return {width:221,height:226,socketOffset:103};
   if (board.name === "PRO H610M-E DDR4") return {width:200,height:236,socketOffset:96};

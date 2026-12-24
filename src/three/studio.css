@@ -266,43 +266,51 @@ body:has(.immersive) {
   }
 }
 
-.grab-part,
-.seat-part {
+.grab-part, .seat-part {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
   pointer-events: none;
-  user-select: none;
-  padding: 7px 10px;
-  border-radius: 18px;
-  font:
-    700 13px "Space Grotesk",
-    sans-serif;
-  box-shadow:
-    0 0 0 5px #6aa4ff33,
-    0 4px 14px #04091b88;
-  background: #174ea7;
-  color: white;
-  border: 1px solid #93dfff;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 1px 2px #020920);
+}
+.grab-part {
+  color: #8ddcff;
+  background:
+    linear-gradient(currentColor,currentColor) left top,
+    linear-gradient(currentColor,currentColor) right top,
+    linear-gradient(currentColor,currentColor) left bottom,
+    linear-gradient(currentColor,currentColor) right bottom;
+  background-size: 10px 2px;
+  background-repeat: no-repeat;
+}
+.grab-part::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: rotate(90deg);
 }
 .seat-part {
-  background: #052f32d9;
-  border: 2px dashed #59f1cc;
-  color: #b4ffe4;
-  box-shadow: 0 0 0 8px #56ffcb26;
-}
-.seat-part[data-state="far"] {
-  background: #431927;
-  border-color: #ff8397;
-  color: white;
-  box-shadow: 0 0 0 8px #ff687126;
+  border: 2px dashed #82ffe2;
+  border-radius: 50%;
 }
 .seat-part[data-state="near"] {
-  background: #006448;
-  border: 2px solid #72ffcf;
-  box-shadow: 0 0 24px #42ffbb;
+  border-style: solid;
+  border-color: #61ffc8;
+  box-shadow: 0 0 14px #42ffbb88;
 }
+.stage + .assembly-hint { color: #bce2ff; }
+.assembly-hint span { display:none; }
+.assembly-hint .pick-hint { display:inline; }
+.stage:has(.seat-part[data-state="far"]) + .assembly-hint .move-hint,
+.stage:has(.seat-part[data-state="near"]) + .assembly-hint .release-hint {
+  display:inline;
+  color:#80ffda;
+}
+.stage:has(.seat-part[data-state="far"],.seat-part[data-state="near"]) + .assembly-hint .pick-hint {display:none;}
 .stage .mount-action {
   position: absolute;
   top: 22%;
@@ -353,10 +361,6 @@ body:has(.immersive) {
   .stage .camera-dock button {
     min-width: 38px;
     min-height: 40px;
-  }
-  .stage .grab-part,
-  .stage .seat-part {
-    padding: 11px 13px;
   }
   .stage .viewbar button {
     min-height: 38px;

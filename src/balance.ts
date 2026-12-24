@@ -2,7 +2,7 @@ import type { Build } from "./catalog.ts";
 import { benchmark } from "./benchmarks.ts";
 
 // Screening rules for planning. Never turn model names or core counts into FPS.
-export function balance(pc: Build, resolution = "1440p", use = "Gaming") {
+export function balance(pc: Build, resolution = "1440p", use = "Gaming", render = "Raster") {
   const {cpus, gpus, ram} = pc;
   const memory = ram ? ram.specs.sticks * ram.specs.GB : 0;
   const graphics = benchmark(gpus);
@@ -20,7 +20,7 @@ export function balance(pc: Build, resolution = "1440p", use = "Gaming") {
   if (cpuRisk) reasons.push("CPU · This pairing may limit high frame rates. Consider a faster processor for CPU-heavy games.");
   if (gpus && !office && (heavy || resolution === "4K") && gpus.specs.GB <= 8)
     reasons.push("Video memory · 8 GB may limit large projects or high-resolution textures. Reduce detail or choose more VRAM.");
-  if (graphics && use === "Gaming" && graphics.raster[resolution === "4K" ? 2 : resolution === "1080p" ? 0 : 1] < 60)
-    reasons.push("GPU · The Ultra raster reference is below 60 FPS at " + resolution + ". Lower detail or resolution first.");
+  if (graphics && use === "Gaming" && graphics[render === "Ray tracing" ? "rt" : "raster"][resolution === "4K" ? 2 : resolution === "1080p" ? 0 : 1] < 60)
+    reasons.push("GPU · The Ultra " + render.toLowerCase() + " reference is below 60 FPS at " + resolution + ". Lower detail or resolution first.");
   return {cpuRisk, reasons};
 }

@@ -237,7 +237,7 @@ export async function download(pc: Required<Build>, name: string, img: string) {
     rule(y + 16.5);
   });
   text(
-    "Prices are a DynaQuest PC catalog snapshot. Confirm current prices, stock and fit before buying.",
+    "Prices are from DynaQuest PC and EasyPC catalog snapshots. Confirm current prices, stock and fit before buying.",
     13,
     270,
     8.5,

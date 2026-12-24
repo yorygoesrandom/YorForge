@@ -469,6 +469,7 @@ function App() {
             select={showOptions} review={() => go("Compatibility")} />}
           {page === "Auto Builder" ? (
             <AutoBuilder
+              current={build}
               simple={simple}
               existing={count > 0}
               install={(pc, view) => {
@@ -655,7 +656,7 @@ function App() {
                   Total <em>{money(total)}</em>
                 </h3>
                 <p>
-                  DynaQuest PC · PHP snapshot, Dec 22, 2026. Stock and prices
+                  DynaQuest PC and EasyPC · PHP snapshot. Stock and prices
                   may change.
                 </p>
                 {!review && (

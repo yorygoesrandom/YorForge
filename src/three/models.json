@@ -834,5 +834,35 @@
   },
   "dq-53617045373221": {
     "file": "/models/fans-1dfdc515ba8a.glb"
+  },
+  "dq-53931746853157": {
+    "file": "/models/gpus-15351c3e2bbc.glb"
+  },
+  "dq-52060530901285": {
+    "file": "/models/gpus-8dd67c398465.glb"
+  },
+  "dq-47401967321381": {
+    "file": "/models/gpus-eac2deded3da.glb"
+  },
+  "dq-47516307489061": {
+    "file": "/models/motherboards-0273f39201f5.glb"
+  },
+  "dq-52537499484453": {
+    "file": "/models/motherboards-df63d67035e4.glb"
+  },
+  "dq-50880136053029": {
+    "file": "/models/motherboards-8125fe845aad.glb"
+  },
+  "dq-51970701164837": {
+    "file": "/models/motherboards-380194609e39.glb"
+  },
+  "dq-47122933186853": {
+    "file": "/models/motherboards-df63d67035e4.glb"
+  },
+  "dq-50520715002149": {
+    "file": "/models/motherboards-1b238fdd8ecd.glb"
+  },
+  "dq-51768158847269": {
+    "file": "/models/motherboards-e88a973ef51f.glb"
   }
 }

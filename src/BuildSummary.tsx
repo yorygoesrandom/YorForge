@@ -135,7 +135,7 @@ export function BuildSummary({
               ))}
             </div>
             <p>
-              DynaQuest PC · Dec 22, 2026 price snapshot. Prices and stock may
+              DynaQuest PC and EasyPC · Price snapshot. Prices and stock may
               change.
             </p>
           </article>

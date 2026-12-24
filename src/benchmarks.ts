@@ -11,6 +11,8 @@ type Row = {
   rt: [number, number, number];
 };
 const records: Record<string, Row> = {
+  // The $249 launch RTX 3050 row is the original 8 GB card only.
+  "RTX 3050": { gb: 8, raster: [44.6,29.8,12.6], rt:[19.6,12.6,4.5] },
   "RTX 5050": { gb: 8, raster: [69.3, 45.2, 17], rt: [31.2, 18.7, 6.2] },
   "RTX 5060": { gb: 8, raster: [88.5, 59.8, 21.8], rt: [40.9, 24.6, 6.8] },
   "RTX 5060 Ti": {
@@ -37,6 +39,14 @@ const records: Record<string, Row> = {
     rt: [77.8, 55.5, 30.1],
   },
 };
+export function referenceLeader(resolution: string, render: string) {
+  const column = resolutions.findIndex(r=>r===resolution);
+  if (column < 0) return undefined;
+  const mode = render === "Raster" ? "raster" : "rt";
+  return Object.entries(records).map(([model,row])=>({model,fps:row[mode][column]}))
+    .sort((a,b)=>b.fps-a.fps)[0];
+}
+
 export function benchmark(card?: Card) {
   const model = card?.name.match(
     /\b(?:RTX|RX) \d{4}(?: Ti| XT| SUPER)*\b/i,

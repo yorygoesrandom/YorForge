@@ -481,5 +481,253 @@
       1,
       1
     ]
+  },
+  {
+    "id": "dq-47516307489061",
+    "name": "A520M K V2",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 3455,
+    "watts": 45,
+    "image": "/products/dq-47516307489061.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-a520m-k-v2-am4-motherboard?variant=47516307489061",
+    "model": "dq-47516307489061",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM4",
+      "families": [
+        "Ryzen 3000G",
+        "Ryzen 5000"
+      ],
+      "DDR": 4,
+      "slots": 2,
+      "maxGB": 64
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 198,
+      "height": 233,
+      "socketOffset": 94
+    }
+  },
+  {
+    "id": "dq-52537499484453",
+    "name": "B550M K",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 4765,
+    "watts": 45,
+    "image": "/products/dq-52537499484453.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-b550m-k-ultra-durable-am4-motherboard?variant=52537499484453",
+    "model": "dq-52537499484453",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM4",
+      "families": [
+        "Ryzen 3000G",
+        "Ryzen 5000"
+      ],
+      "DDR": 4,
+      "slots": 4,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 244,
+      "height": 244,
+      "socketOffset": 126
+    }
+  },
+  {
+    "id": "dq-50880136053029",
+    "name": "B650M-AYW WiFi",
+    "brand": "ASUS",
+    "category": "Motherboard",
+    "price": 7240,
+    "watts": 45,
+    "image": "/products/dq-50880136053029.webp",
+    "source": "https://dynaquestpc.com/products/asus-b650m-ayw-wifi-ddr5-pcie-5-0-m-2-matx-amd-motherboard?variant=50880136053029",
+    "model": "dq-50880136053029",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM5",
+      "families": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 96
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 221,
+      "height": 244,
+      "socketOffset": 103
+    }
+  },
+  {
+    "id": "dq-51970701164837",
+    "name": "B840M Eagle WiFi6",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 7590,
+    "watts": 45,
+    "image": "/products/dq-51970701164837.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-b840m-eagle-wifi6-ddr5-am5-motherboard?variant=51970701164837",
+    "model": "dq-51970701164837",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM5",
+      "families": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 244,
+      "height": 244,
+      "socketOffset": 116
+    }
+  },
+  {
+    "id": "dq-47122933186853",
+    "name": "Prime B650M-A II",
+    "brand": "ASUS",
+    "category": "Motherboard",
+    "price": 7985,
+    "watts": 45,
+    "image": "/products/dq-47122933186853.webp",
+    "source": "https://dynaquestpc.com/products/asus-prime-b650m-a-ii-4-ddr5-am5-motherboard?variant=47122933186853",
+    "model": "dq-47122933186853",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "AM5",
+      "families": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "DDR": 5,
+      "slots": 4,
+      "maxGB": 192
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 244,
+      "height": 244,
+      "socketOffset": 126
+    }
+  },
+  {
+    "id": "dq-50520715002149",
+    "name": "H610M-HDV/M.2+ D5",
+    "brand": "ASRock",
+    "category": "Motherboard",
+    "price": 4950,
+    "watts": 45,
+    "image": "/products/dq-50520715002149.webp",
+    "source": "https://dynaquestpc.com/products/asrock-h610m-hdv-m-2-d5-lga1700-motherboard?variant=50520715002149",
+    "model": "dq-50520715002149",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "LGA1700",
+      "families": [
+        "Core 12th Gen",
+        "Core 13th Gen",
+        "Core 14th Gen"
+      ],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 96
+    },
+    "color": "White",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 193,
+      "height": 220,
+      "socketOffset": 92
+    }
+  },
+  {
+    "id": "dq-51768158847269",
+    "name": "H810M K",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 5660,
+    "watts": 45,
+    "image": "/products/dq-51768158847269.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-h810m-k-ddr5-intel-ud-motherboard?variant=51768158847269",
+    "model": "dq-51768158847269",
+    "specs": {
+      "format": "Micro-ATX",
+      "socket": "LGA1851",
+      "families": [
+        "Core Ultra 200S"
+      ],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 185,
+      "height": 226,
+      "socketOffset": 90
+    }
   }
 ]

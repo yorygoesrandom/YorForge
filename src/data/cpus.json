@@ -746,5 +746,39 @@
       "cores": 4
     },
     "color": "Silver"
+  },
+  {
+    "id": "dq-51346703155493",
+    "name": "Ryzen 5 7400",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 8960,
+    "watts": 88,
+    "image": "/products/dq-51346703155493.jpeg",
+    "source": "https://dynaquestpc.com/products/amd-ryzen-5-7400-am5-processor-3-30-4-30ghz-6-core-12-threads-tray?variant=51346703155493",
+    "model": "dq-50308097409317",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6
+    },
+    "color": "Silver"
+  },
+  {
+    "id": "ep-47441330634923",
+    "name": "Ryzen 5 8400F",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 8950,
+    "watts": 88,
+    "image": "/products/ep-47441330634923.jpeg",
+    "source": "https://easypc.com.ph/products/amd-ryzen-5-8400f-4-2ghz-am5-socket-ddr5-processor-mpk?variant=47441330634923",
+    "model": "dq-47874700247333",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 8000",
+      "cores": 6
+    },
+    "color": "Silver"
   }
 ]

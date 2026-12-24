@@ -47,3 +47,15 @@ Meshes share a normalized vertical layout. One horizontal scene unit represents 
 The visualizer illustrates fan direction and selected paths. It does not calculate pressure, temperatures, turbulence or cooling performance. Custom loops and immersion remain concept previews.
 
 Run `npm run models` after changes to the generator or case dimensions. Run `npm test` to check the profiles, fit rules, cable openings and vent geometry. Run `node --experimental-strip-types tests/chassis.js` against the local server described in QA.md to review the rendered cases.
+
+## Item 018 · Budget motherboard references
+
+Retail IDs and PHP prices come from the DynaQuest snapshot. Dimensions are width × height in mm. Revision-specific firmware, power delivery and CPU support still need verification. Socket positions, board power and PCB details are illustrative.
+
+- [Gigabyte A520M K V2](https://www.gigabyte.com/Motherboard/A520M-K-V2-rev-10/sp) · AM4 · 198 × 233 · [Retail listing](https://dynaquestpc.com/products/gigabyte-a520m-k-v2-am4-motherboard?variant=47516307489061)
+- [Gigabyte B550M K](https://www.gigabyte.com/mn/Motherboard/B550M-K-rev-10/sp) · AM4 · 244 × 244 · [Retail listing](https://dynaquestpc.com/products/gigabyte-b550m-k-ultra-durable-am4-motherboard?variant=52537499484453)
+- [ASUS B650M-AYW WiFi](https://www.asus.com/motherboards-components/motherboards/all-series/b650m-ayw-wifi/techspec/) · AM5 · 221 × 244 · [Retail listing](https://dynaquestpc.com/products/asus-b650m-ayw-wifi-ddr5-pcie-5-0-m-2-matx-amd-motherboard?variant=50880136053029)
+- [Gigabyte B840M Eagle WiFi6](https://www.gigabyte.com/Motherboard/B840M-EAGLE-WIFI6-rev-10-11/sp) · AM5 · 244 × 244 · [Retail listing](https://dynaquestpc.com/products/gigabyte-b840m-eagle-wifi6-ddr5-am5-motherboard?variant=51970701164837)
+- [ASUS Prime B650M-A II](https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-a-ii/techspec/) · AM5 · 244 × 244 · [Retail listing](https://dynaquestpc.com/products/asus-prime-b650m-a-ii-4-ddr5-am5-motherboard?variant=47122933186853)
+- [ASRock H610M-HDV/M.2+ D5](https://www.asrock.com/mb/Intel/H610M-HDVM.2%2B%20D5/) · LGA1700 · 193 × 220 · [Retail listing](https://dynaquestpc.com/products/asrock-h610m-hdv-m-2-d5-lga1700-motherboard?variant=50520715002149)
+- [Gigabyte H810M K](https://www.gigabyte.com/uk/Motherboard/H810M-K/sp) · LGA1851 · 185 × 226 · [Retail listing](https://dynaquestpc.com/products/gigabyte-h810m-k-ddr5-intel-ud-motherboard?variant=51768158847269)

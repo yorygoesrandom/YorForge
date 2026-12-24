@@ -5,7 +5,7 @@ import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { catalog } from "../src/catalog.ts";
 import { boardSize, radiatorSize } from "../src/hardware.ts";
 import { chassisProfiles, rearY, roofSpan, roofX, roofZ } from "../src/chassis.ts";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as icons from "simple-icons";
 
@@ -35,7 +35,8 @@ for (const [brand, id] of Object.entries({
   const { path, source } = icons["si" + id];
   markings[brand] = { path, source };
 }
-writeFileSync("src/three/marks.json", JSON.stringify(markings, null, 2));
+const missingOnly = process.argv.includes("--missing");
+if (!missingOnly) writeFileSync("src/three/marks.json", JSON.stringify(markings, null, 2));
 const dimensions = Object.fromEntries(Object.entries(chassisProfiles).map(([name, p]) => [name, p.mm]));
 const pi = Math.PI,
   steel = 0x747c8a,
@@ -385,7 +386,8 @@ function motherboard(p, c) {
     for (const s of signs)
       box(steel, dx, top - 0.8 + s * 0.659, 0.15, 0.061, 0.079, 0.05);
   });
-  each(h > 2.6 ? 3 : 2, (i) => {
+  // Short boards lack clearance below the primary slot for another full-length slot.
+  each(p.layout && h < 2.37 ? 1 : h > 2.6 ? 3 : 2, (i) => {
     box(
       i ? carbon : steel,
       left + 1.05,
@@ -637,10 +639,11 @@ const builders = {
   coolers: cooling,
   fans: fan,
 };
-const models = {},
+const models = missingOnly ? JSON.parse(readFileSync("src/three/models.json","utf8")) : {},
   assets = new Set();
 for (const [category, parts] of Object.entries(catalog))
   for (const part of parts) {
+    if (missingOnly && models[part.model]) continue;
     layers = {};
     builders[category](part, finishes[part.color] ?? 0x20232d);
     const scene = new T.Scene();

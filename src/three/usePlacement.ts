@@ -37,16 +37,15 @@ export function usePlacement(
   useLayoutEffect(() => {
     const canvas = gl.domElement;
     const stage = canvas.closest(".stage")!;
-    function marker(cls: string, label: string) {
+    function marker(cls: string) {
       const el = document.createElement("div");
       el.className = cls;
       el.setAttribute("aria-hidden", "true");
-      el.textContent = label;
       stage.appendChild(el);
       return el;
     }
-    const h = (handle.current = marker("grab-part", "Drag"));
-    const t = (target.current = marker("seat-part", "Fit"));
+    const h = (handle.current = marker("grab-part"));
+    const t = (target.current = marker("seat-part"));
     const ray = new Raycaster();
     function coords(e: PointerEvent) {
       const r = canvas.getBoundingClientRect();
@@ -82,7 +81,6 @@ export function usePlacement(
       s.start.copy(p);
       s.delta.copy(s.grab).sub(p);
       s.point.copy(s.grab);
-      h.textContent = "Move";
       t.hidden = false;
       t.dataset.state = "far";
       canvas.style.cursor = "grabbing";
@@ -98,7 +96,6 @@ export function usePlacement(
           p.distanceTo(s.goal) < radius * 0.78) &&
         p.distanceTo(s.start) > 8;
       t.dataset.state = s.near ? "near" : "far";
-      t.textContent = s.near ? "Release" : "Fit";
       h.hidden = s.near;
     }
     function finish(e: PointerEvent) {
@@ -112,8 +109,6 @@ export function usePlacement(
       s.near = false;
       h.hidden = s.locked;
       t.hidden = s.locked || latest.current.free;
-      h.textContent = "Drag";
-      t.textContent = "Fit";
       t.dataset.state = "";
       if (s.locked) {
         if (rearEntry) origin.current.set(-0.86, 0, 0);

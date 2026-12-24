@@ -78,6 +78,16 @@ try {
   await page.getByRole("button", { name: /Auto install Motherboard/ }).click();
   await page.locator(".grab-part").waitFor();
   await select.selectOption("cpus");
+  await grab.waitFor();
+  assert.equal(await grab.textContent(), "");
+  await shot("freeCPU");
+  await page.mouse.move(...await center(grab));
+  await page.mouse.down();
+  assert.equal(await fit.textContent(), "");
+  await page.mouse.move(...await center(fit),{steps:6});
+  await page.locator(".seat-part[data-state=near]").waitFor();
+  await page.mouse.up();
+  await page.locator(".mount-action").click();
   await click("Exit guide");
   await page.setViewportSize({ width: 390, height: 844 });
   await click("Guided assembly");

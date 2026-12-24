@@ -33,6 +33,21 @@ for (let page = 1; ; page++) {
 const rows = Object.values(catalog)
   .flat()
   .filter((p) => p.id.startsWith("dq-"));
+// Offline stockN files contain only DynaQuest listings.
+const easy = catalog.cpus.filter(p=>p.id.startsWith("ep-"));
+if (folder && easy.length) console.warn("Offline audit skips EasyPC listings:",easy.length);
+if (!folder) for (const part of easy) {
+  const url=new URL(part.source);
+  url.search="";
+  url.pathname+=".js";
+  const response=await fetch(url,{signal:AbortSignal.timeout(30000)});
+  if (response.ok) {
+    const product=await response.json();
+    const variant=product.variants.find(v=>"ep-"+v.id===part.id);
+    if (variant) stock.set(part.id,{...variant,handle:product.handle,price:Number(variant.price)/100});
+  } else if (response.status!==404) throw Error("EasyPC audit failed: "+response.status);
+  rows.push(part);
+}
 for (const item of desk) rows.push({...item,id:"dq-"+new URL(item.source).searchParams.get("variant"),brand:"",color:""});
 let changes = 0;
 for (const part of rows) {

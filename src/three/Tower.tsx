@@ -1214,7 +1214,7 @@ export default function Tower({
             p={[gpu * 0.24, 0, depth / 2 + 0.034]}
             w={gpu * 0.45}
             h={0.168}
-            text={gpus.name.includes("RX ") ? "RADEON RX" : "GEFORCE RTX"}
+            text={gpus.name.startsWith("GT 1030") ? "GEFORCE GT" : gpus.name.includes("RX ") ? "RADEON RX" : "GEFORCE RTX"}
           />
           {!wetGPU && !tank && (
             <group rotation-x={Math.PI / 2} position-y={-thickness / 2}>

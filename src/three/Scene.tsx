@@ -549,9 +549,13 @@ export default function Scene({
             </>
           )}
         </div>
-        <p>
+        <p className={guided ? "assembly-hint" : undefined}>
           {guided
-            ? "Drag the part to fit · Orbit from empty space"
+            ? <>
+                <span className="pick-hint">Drag the part inside the blue brackets</span>
+                <span className="move-hint">Move to the dashed ring</span>
+                <span className="release-hint">Release to install</span>
+              </>
             : "Drag to orbit · Scroll to zoom"}{" "}
           {guided
             ? "· Power disconnected"
@@ -743,13 +747,12 @@ export default function Scene({
               <details key={step + "-" + missed} open={missed} className="studio-fold">
                 <summary>{missed ? "Missed the mount · Try again" : "What if it doesn’t fit?"}</summary>
                 <p>{part ? lessons[current] : tank ? "Keep the chamber sealed before starting circulation." : "Match the connector key and latch. CPU and GPU power leads are not interchangeable."}</p>
-                {missed && <p>Drag the blue marker to Fit and release when the target turns green.</p>}
+                {missed && <p>Drag the part to the dashed ring. Release when the ring turns solid.</p>}
               </details>
             )}
             {part && !moving && !waiting && (
               <p>
-                Drag the part or blue marker onto its mount. Release when it
-                turns green.
+                Drag inside the blue brackets. Release when the dashed ring turns solid. Orbit from empty space.
               </p>
             )}
 
