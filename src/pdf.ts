@@ -114,7 +114,7 @@ export async function download(pc: Required<Build>, name: string, img: string) {
       "F",
       true,
     );
-    text("Y O R F O R G E", 25, 14.8, 11, white, true);
+    text("YorForge", 25, 14.8, 11, white);
   }
   function image(data: string, x: number, y: number, w: number, h: number) {
     if (!data) return;
@@ -358,7 +358,7 @@ export async function download(pc: Required<Build>, name: string, img: string) {
   for (let i = 1; i <= pages; i++) {
     doc.setPage(i);
     rule(282);
-    text("YORFORGE    /    " + date.toUpperCase(), 13, 288, 8, muted, true);
+    text("YorForge    /    " + date.toUpperCase(), 13, 288, 8, muted);
     text("PAGE   " + i + "   /   " + pages, 197, 288, 8, blue, true, "right");
   }
   const file = title

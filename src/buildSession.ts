@@ -32,7 +32,7 @@ export function change(h: History, action: Snapshot | "undo" | "redo"): History 
   return { past: [...h.past.slice(-39),h.now], now: action, future: [] };
 }
 export function restoreDraft(): History {
-  let now: Snapshot = { pc: {}, name: "My YORFORGE PC" };
+  let now: Snapshot = { pc: {}, name: "My YorForge PC" };
   try {
     const draft = JSON.parse(localStorage.getItem(draftKey) || "null");
     const pc = typeof draft?.parts === "string" && decodeParts(draft.parts);

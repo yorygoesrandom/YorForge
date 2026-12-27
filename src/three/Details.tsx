@@ -56,7 +56,7 @@ export function Mark({
       ctx.fill(new Path2D(icon.path));
       ctx.restore();
     } else {
-      ctx.font = "bold 260px Arial";
+      ctx.font = text === "YorForge" ? "260px Arial" : "bold 260px Arial";
       ctx.fillText(text, 384, 208, 705);
     }
   }, [text, ink, base, w, h].join("/"));

@@ -83,12 +83,12 @@ const features = [
 const label = (k: Key) => catalog[k][0].category;
 function Logo() {
   return (
-    <strong>
+    <strong className="wordmark">
       <svg width="37" height="38" viewBox="0 0 38 38">
         <path fill="#388aff" d="M0 3h10l12 16v18l-9-6V21z" />
         <path fill="#785bff" d="M15 3h8l3 4 3-4h9L25 20 20 13l1-2z" />
       </svg>
-      YORFORGE
+      YorForge
     </strong>
   );
 }
@@ -221,7 +221,7 @@ function App() {
     resetDialog.current?.close();
     set({});
     notify("");
-    rename("My YORFORGE PC");
+    rename("My YorForge PC");
     adjust({ color: "Rainbow", speed: 50, on: true, auto: true });
     choose("cpus");
     go("Home");

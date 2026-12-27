@@ -564,6 +564,10 @@ footer strong,
 small {
   letter-spacing: 0.07em;
 }
+strong.wordmark {
+  font-weight: 500;
+  text-transform: none;
+}
 h3 {
   font-size: 19px;
   overflow-wrap: anywhere;

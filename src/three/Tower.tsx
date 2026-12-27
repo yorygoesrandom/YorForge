@@ -400,7 +400,7 @@ function LiquidCooler({
         {on && lcd ? (
           <>
             <Mark
-              text="YORFORGE"
+              text="YorForge"
               p={[0, 0.078, 0.267]}
               w={0.42}
               h={0.115}
