@@ -10,6 +10,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-b850-aorus-elite-wifi7-4-d5-atx-am5?variant=50080236896549",
     "model": "dq-50080236896549",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "AM5",
       "families": [
@@ -41,6 +43,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-b850-aorus-elite-wifi7-ice-4-d5-atx-am5?variant=50080311869733",
     "model": "dq-50080311869733",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "AM5",
       "families": [
@@ -72,6 +76,8 @@
     "source": "https://dynaquestpc.com/products/msi-b550-a-pro-am4-motherboard?variant=32696558026837",
     "model": "dq-32696558026837",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 6,
       "format": "ATX",
       "socket": "AM4",
       "families": [
@@ -101,6 +107,8 @@
     "source": "https://dynaquestpc.com/products/msi-mag-b650m-mortar-wifi-ddr5-am5-motherboard?variant=43733719646501",
     "model": "dq-43733719646501",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 6,
       "format": "Micro-ATX",
       "socket": "AM5",
       "families": [
@@ -132,6 +140,8 @@
     "source": "https://dynaquestpc.com/products/msi-pro-b760m-a-wifi-ddr4-lga1700-motherboard?variant=44317269360933",
     "model": "dq-44317269360933",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "LGA1700",
       "families": [
@@ -163,6 +173,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-b650-eagle-ax-am5-motherboard?variant=47868514402597",
     "model": "dq-47868514402597",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "AM5",
       "families": [
@@ -194,6 +206,8 @@
     "source": "https://dynaquestpc.com/products/msi-b650m-gaming-wifi-ddr5-matx-am5-motherboard?variant=50317287784741",
     "model": "dq-50317287784741",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM5",
       "families": [
@@ -225,6 +239,8 @@
     "source": "https://dynaquestpc.com/products/msi-pro-x870-p-wifi-ddr5-atx-am5-motherboard?variant=50317410795813",
     "model": "dq-50317410795813",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "AM5",
       "families": [
@@ -256,6 +272,8 @@
     "source": "https://dynaquestpc.com/products/msi-mag-b860-tomahawk-wifi-4-d5-atx-lga1851-motherboard?variant=50487187472677",
     "model": "dq-50487187472677",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "LGA1851",
       "families": [
@@ -285,6 +303,8 @@
     "source": "https://dynaquestpc.com/products/msi-mag-b860m-mortar-wifi-4-d5-matx-lga1851-motherboard?variant=50487191470373",
     "model": "dq-50487191470373",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "LGA1851",
       "families": [
@@ -314,6 +334,8 @@
     "source": "https://dynaquestpc.com/products/msi-b860-gaming-plus-wifi-4-d5-atx-lga1851-motherboard?variant=50487198122277",
     "model": "dq-50487198122277",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "LGA1851",
       "families": [
@@ -343,6 +365,8 @@
     "source": "https://dynaquestpc.com/products/msi-pro-b860-p-wifi-4-d5-atx-lga1851-motherboard?variant=50487215685925",
     "model": "dq-50487215685925",
     "specs": {
+      "m2Slots": 3,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "LGA1851",
       "families": [
@@ -372,6 +396,8 @@
     "source": "https://dynaquestpc.com/products/msi-mag-z890-tomahawk-wifi-4-d5-atx-lga1851-motherboard?variant=50487246553381",
     "model": "dq-50487246553381",
     "specs": {
+      "m2Slots": 4,
+      "sataPorts": 4,
       "format": "ATX",
       "socket": "LGA1851",
       "families": [
@@ -401,6 +427,8 @@
     "source": "https://dynaquestpc.com/products/msi-pro-b760m-p-ddr5-lga1700-motherboard?variant=53960490647845",
     "model": "dq-53960490647845",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "LGA1700",
       "families": [
@@ -432,6 +460,8 @@
     "source": "https://dynaquestpc.com/products/asus-prime-a520m-k-am4-motherboard?variant=32668915040341",
     "model": "dq-32668915040341",
     "specs": {
+      "m2Slots": 1,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM4",
       "families": [
@@ -462,6 +492,8 @@
     "source": "https://dynaquestpc.com/products/msi-pro-h610m-e-ddr4-lga-1700-motherboard?variant=40269302300757",
     "model": "dq-40269302300757",
     "specs": {
+      "m2Slots": 1,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "LGA1700",
       "families": [
@@ -493,6 +525,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-a520m-k-v2-am4-motherboard?variant=47516307489061",
     "model": "dq-47516307489061",
     "specs": {
+      "m2Slots": 1,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM4",
       "families": [
@@ -528,6 +562,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-b550m-k-ultra-durable-am4-motherboard?variant=52537499484453",
     "model": "dq-52537499484453",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM4",
       "families": [
@@ -563,6 +599,8 @@
     "source": "https://dynaquestpc.com/products/asus-b650m-ayw-wifi-ddr5-pcie-5-0-m-2-matx-amd-motherboard?variant=50880136053029",
     "model": "dq-50880136053029",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM5",
       "families": [
@@ -599,6 +637,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-b840m-eagle-wifi6-ddr5-am5-motherboard?variant=51970701164837",
     "model": "dq-51970701164837",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM5",
       "families": [
@@ -635,6 +675,8 @@
     "source": "https://dynaquestpc.com/products/asus-prime-b650m-a-ii-4-ddr5-am5-motherboard?variant=47122933186853",
     "model": "dq-47122933186853",
     "specs": {
+      "m2Slots": 2,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "AM5",
       "families": [
@@ -671,6 +713,8 @@
     "source": "https://dynaquestpc.com/products/asrock-h610m-hdv-m-2-d5-lga1700-motherboard?variant=50520715002149",
     "model": "dq-50520715002149",
     "specs": {
+      "m2Slots": 1,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "LGA1700",
       "families": [
@@ -707,6 +751,8 @@
     "source": "https://dynaquestpc.com/products/gigabyte-h810m-k-ddr5-intel-ud-motherboard?variant=51768158847269",
     "model": "dq-51768158847269",
     "specs": {
+      "m2Slots": 1,
+      "sataPorts": 4,
       "format": "Micro-ATX",
       "socket": "LGA1851",
       "families": [
@@ -728,6 +774,119 @@
       "width": 185,
       "height": 226,
       "socketOffset": 90
+    }
+  },
+  {
+    "id": "dq-32924071395413",
+    "name": "A520I AC",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 7340,
+    "watts": 45,
+    "image": "/products/dq-32924071395413.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-a520i-ac-am4-motherboard?variant=32924071395413",
+    "model": "dq-32924071395413",
+    "specs": {
+      "m2Slots": 1,
+      "sataPorts": 4,
+      "format": "Mini-ITX",
+      "socket": "AM4",
+      "families": [
+        "Ryzen 3000G",
+        "Ryzen 5000"
+      ],
+      "DDR": 4,
+      "slots": 2,
+      "maxGB": 64
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 170,
+      "height": 170,
+      "socketOffset": 85
+    }
+  },
+  {
+    "id": "dq-48848497148197",
+    "name": "Z790I AORUS ULTRA",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 19580,
+    "watts": 45,
+    "image": "/products/dq-48848497148197.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-z790i-aorus-ultra-ddr5-lga-1700-motherboard?variant=48848497148197",
+    "model": "dq-48848497148197",
+    "specs": {
+      "m2Slots": 3,
+      "sataPorts": 2,
+      "format": "Mini-ITX",
+      "socket": "LGA1700",
+      "families": [
+        "Core 12th Gen",
+        "Core 13th Gen",
+        "Core 14th Gen"
+      ],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 170,
+      "height": 170,
+      "socketOffset": 85
+    }
+  },
+  {
+    "id": "dq-48098901295397",
+    "name": "B650I AX",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 10740,
+    "watts": 45,
+    "image": "/products/dq-48098901295397.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-b650i-ax-am5-motherboard?variant=48098901295397",
+    "model": "dq-48098901295397",
+    "specs": {
+      "m2Slots": 1,
+      "sataPorts": 2,
+      "format": "Mini-ITX",
+      "socket": "AM5",
+      "families": [
+        "Ryzen 7000",
+        "Ryzen 8000",
+        "Ryzen 9000"
+      ],
+      "DDR": 5,
+      "slots": 2,
+      "maxGB": 128
+    },
+    "color": "Black",
+    "texture": "",
+    "uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "layout": {
+      "width": 170,
+      "height": 170,
+      "socketOffset": 85
     }
   }
 ]

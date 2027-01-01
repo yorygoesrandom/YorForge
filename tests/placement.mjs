@@ -123,3 +123,12 @@ test("Suggested swaps reduce conflicts and leave original selections untouched",
   }
   assert.deepEqual(fixes(demo), []);
 });
+
+test("Budget cases keep the glass front clear and model distinct factory fan kits", () => {
+  assert.deepEqual(mountPlan("Masid", 0, false), []);
+  assert.deepEqual(mountPlan("Masid", 3, false).map(m => m.face), ["Rear", "Roof", "Roof"]);
+  assert.deepEqual(mountPlan("Neo M2 Steel", 0, false).map(m => m.size), [120, 120, 120]);
+  assert.deepEqual(mountPlan("Neo M2 Omni", 0, false).map(m => m.size), [140, 140, 120]);
+  for (const name of ["Timber M Ash", "Titan M"])
+    assert.deepEqual(mountPlan(name, 0, false).map(m => m.size), [120, 120, 120, 120]);
+});

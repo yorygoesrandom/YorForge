@@ -6,6 +6,9 @@
   "scripts": {
     "test": "node --experimental-strip-types --test tests/*.mjs",
     "dev": "vite",
+    "prices:check": "node scripts/retailer-review.mjs check",
+    "prices:review": "node scripts/retailer-review.mjs review",
+    "prices:apply": "node scripts/retailer-review.mjs apply",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "models": "node scripts/models.mjs"

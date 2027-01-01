@@ -2,9 +2,10 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { bundledCoolers } from "../src/includedCoolers.ts";
 import { catalog } from "../src/catalog.ts";
 import { boardSize, radiatorSize } from "../src/hardware.ts";
-import { chassisProfiles, rearY, roofSpan, roofX, roofZ } from "../src/chassis.ts";
+import { sceneMM, chassisProfiles, rearY, roofSpan, roofX, roofZ } from "../src/chassis.ts";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as icons from "simple-icons";
@@ -123,8 +124,33 @@ function ventPanel(axis, c, center, size, opening, grille = true) {
   for (let i = 1; i < rows; i++)
     strip(c, x, y + h * (i / rows - 0.5), w, 0.016, 0.013);
 }
+// Board coordinates are shared with Tower. A quarter turn places the rear I/O at the base.
+function verticalCase(c) {
+  const mid = 0.83;
+  for (const s of signs) {
+    const y = mid + s * 1.22;
+    ventPanel("y", c, [0.08,y,0.04], [3.38,0.06,2], [0.08,0.04,3.12,1.76]);
+    for (const z of [-0.92,1]) box(c,0.08,y,z,3.46,0.085,0.08,0.018);
+    for (const x of [-1.62,1.82]) {
+      box(c,x,y,0.04,0.1,0.09,1.98,0.014);
+      box(c,x,mid,0.04+s*0.96,0.1,2.46,0.08,0.016);
+    }
+  }
+  ventPanel("x", c, [-1.695,mid,0.04],[0.045,2.46,1.95],[0.04,1.07,1.45,1.33]);
+  ventPanel("x", c, [1.84,mid,0.04],[0.04,2.46,1.95],[0.04,mid,1.67,2.23]);
+  ventPanel("z", c, [0.09,mid,-0.937],[3.42,2.48,0.045],[0.09,mid,3.16,2.23]);
+  ventPanel("x",carbon,[-1.817,mid,0.04],[0.26,2.47,1.98],[0.04,1.07,1.45,1.33],false);
+  for (const y of [-0.22,1.86]) for (const z of [-0.76,0.84]) box(carbon,-1.99,y,z,0.09,0.22,0.19,0.02);
+  box(dark,-1.807,mid,1.032,0.211,2.32,0.016,0.008);
+  for (const y of [-0.21,0,0.21]) box(steel,-1.57,y,0.09,0.055,0.176,1.49,0.013);
+  for (const y of [0.39,1.26]) box(0x3adacb,-1.82,y,1.047,0.082,0.058,0.018);
+  for (const y of [0.06,0.27,0.48]) box(dark,1.52,y,1.013,0.07,0.136,0.03);
+  box(c,1.52,0.30,0.976,0.27,1.32,0.074,0.018);
+  disc(0x18bca7,1.52,0.76,1.023,0.073,0.028);
+}
 function chassis(p, c) {
-  const [depth, width, height] = dimensions[p.name];
+  if (chassisProfiles[p.name].vertical) return verticalCase(c);
+  const [depth, width, height] = sceneMM(chassisProfiles[p.name]);
   const profile = chassisProfiles[p.name];
   const { side: sky, dual, compact } = profile;
   const velox = profile.glass && !sky, span = roofSpan(profile);
@@ -340,7 +366,8 @@ function motherboard(p, c) {
   box(carbon, 0.43, top - 0.067, 0.061, 0.133, 0.056, 0.07);
   each(4, i => box(gold, 0.39 + i * 0.026, top - 0.067, 0.125, 0.008, 0.008, 0.072));
   const socket = left + board.socketOffset / 100;
-  const plated = /AORUS|Mortar|Tomahawk/i.test(p.name);
+  const itx = p.specs.format === "Mini-ITX";
+  const plated = !itx && /AORUS|Mortar|Tomahawk/i.test(p.name);
   if (plated) {
     box(stone, left + 1.18, top - 1.637, 0.104, 0.93, 0.22, 0.086, 0.014);
     each(6,i=>box(p.color === "White" ? steel : alloy,left+0.85+i*0.1,top-1.637,0.152,0.04,0.18,0.012,0,-0.32));
@@ -386,6 +413,13 @@ function motherboard(p, c) {
     for (const s of signs)
       box(steel, dx, top - 0.8 + s * 0.659, 0.15, 0.061, 0.079, 0.05);
   });
+  if (itx) {
+    box(steel,0,top-1.604,0.086,1.57,0.109,0.11);
+    box(carbon,0,top-1.604,0.145,1.49,0.027,0.013);
+    box(stone,0,top-1.375,0.057,0.96,0.21,0.07);
+    for (const x of [-0.79,0.79]) for (const y of [-0.78,0.78]) screw(x,y,0.06);
+    return;
+  }
   // Short boards lack clearance below the primary slot for another full-length slot.
   each(p.layout && h < 2.37 ? 1 : h > 2.6 ? 3 : 2, (i) => {
     box(
@@ -522,6 +556,14 @@ function memory(p, c) {
   each(4, (i) => box(c, 0, -0.55 + i * 0.357, h / 2, 0.097, 0.048, 0.027));
 }
 function psu(p, c) {
+  if (p.specs.format === "SFX") {
+    box(c,0,0,0,1,0.635,1.25,0.024);
+    box(carbon,0,0,0.623,0.89,0.48,0.022,0.014);
+    for (const s of signs) for (const t of signs) screw(0.424*s,0.2*t,0.641);
+    disc(carbon,0,0.317,0,0.45,0.018,"y");
+    each(13,i=>box(alloy,(i-6)*0.065,0.334,0,0.024,0.016,2*Math.sqrt(0.44**2-((i-6)*0.065)**2)));
+    return;
+  }
   box(c, 0, 0, 0, 1.4, 0.81, 1.5, 0.034);
   box(carbon, 0, 0, 0.749, 1.23, 0.53, 0.023, 0.011);
   for (const s of signs)
@@ -543,13 +585,51 @@ function cpu(p) {
       box(gold, -0.16 + i * 0.08, h * 0.52 * s, 0.029, 0.035, 0.012, 0.011),
     );
 }
-function drive() {
+function drive(p) {
+  if (p.specs.bay) {
+    // Face up in the tray, with separate keyed SATA power and data connectors.
+    const hdd = p.specs.interface === "SATA HDD";
+    const w = hdd ? 1.016 : 0.699, h = hdd ? 1.47 : 1.0;
+    const d = hdd ? (p.name.includes("BarraCuda") ? 0.202 : 0.261) : 0.07;
+    box(carbon, 0, 0, 0, w, h, d, 0.022);
+    box(hdd ? 0x9ba4aa : dark, 0, 0.014, d/2, w-0.025, h-0.054, 0.014, 0.018);
+    box(hdd ? 0xe1e5e0 : 0x22334a, 0, 0.03, d/2+0.009, w-0.16, h*0.66, 0.006);
+    for (const sign of [-1, 1]) for (const end of [-1, 1])
+      screw(sign*(w/2-0.05), end*(h/2-0.08), d/2+0.014);
+    for (const [x, pins] of [[-0.11, 15], [0.15, 7]]) {
+      box(dark, x, -h/2, 0, pins*0.019+0.03, 0.05, 0.052);
+      each(pins, i => box(gold, x+(i-(pins-1)/2)*0.019, -h/2-0.026, 0, 0.011, 0.009, 0.025));
+    }
+    return;
+  }
   box(0x1c2226, 0, 0, 0, 0.8, 0.22, 0.035, 0.011);
   each(4, (i) => box(carbon, -0.27 + i * 0.169, 0, 0.029, 0.158, 0.196, 0.039));
   screw(-0.366, 0, 0.044);
   each(7, (i) => box(gold, 0.382, -0.09 + i * 0.03, 0.019, 0.041, 0.015, 0.01));
 }
 function cooling(p, c) {
+  if (p.model.startsWith("included-")) {
+    const h = p.specs.height / 100, prism = p.model === "included-prism";
+    const bottom = -h/2, sink = h-0.21;
+    box(0xba7442,0,0,bottom+0.025,0.39,0.39,0.05);
+    if (prism) {
+      each(32,i=>box(alu,0,(i-15.5)*0.028,-0.06,0.94,0.012,sink-0.09));
+      for (const side of signs) each(4,i=>disc(0xb67440,0.38*side,(i-1.5)*0.2,-0.085,0.032,sink));
+    } else {
+      disc(steel,0,0,-0.08,0.18,sink-0.05,"z",40);
+      each(60,i=>{
+        const a=i*pi/30;
+        box(alu,0.29*Math.cos(a),0.29*Math.sin(a),-0.08,0.27,0.013,sink-0.05,0,a);
+      });
+      for(const x of signs) for(const y of signs) {
+        const intel=p.model==="included-rm2";
+        const dx=x*(intel?0.39:0.45),dy=y*(intel?0.39:0.27);
+        disc(carbon,dx,dy,-0.05,0.054,sink);
+        screw(dx,dy,sink/2-0.05);
+      }
+    }
+    return;
+  }
   const s = p.specs;
   if (s.radiator) {
     const span = s.radiator / 100;
@@ -641,7 +721,7 @@ const builders = {
 };
 const models = missingOnly ? JSON.parse(readFileSync("src/three/models.json","utf8")) : {},
   assets = new Set();
-for (const [category, parts] of Object.entries(catalog))
+for (const [category, parts] of Object.entries({...catalog,coolers:[...catalog.coolers,...bundledCoolers]}))
   for (const part of parts) {
     if (missingOnly && models[part.model]) continue;
     layers = {};

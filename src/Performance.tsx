@@ -2,6 +2,7 @@ import { balance } from "./balance";
 import "./performance.css";
 import { Activity, Plus, Minus } from "lucide-react";
 import { useState } from "react";
+import { isCurrentCandidate } from "./lifecycle";
 import { catalog, money, type Build } from "./catalog";
 import { check } from "./check";
 import { benchmark, resolutions, modes, simulate, source } from "./benchmarks";
@@ -43,7 +44,8 @@ export function Performance({
   const key = rt ? "rt" : "raster",
     fps = base[key][index],
     scenario = simulate(fps, cap);
-  const alt = catalog.gpus.find((c) => c.id === id && c.id !== card.id),
+  const options = catalog.gpus.filter(p => isCurrentCandidate(p));
+  const alt = options.find((c) => c.id === id && c.id !== card.id),
     other = benchmark(alt),
     next = { ...build, gpus: alt },
     report = alt ? check(next) : undefined;
@@ -170,11 +172,11 @@ export function Performance({
                   onChange={(e) => compare(e.target.value)}
                 >
                   <option value="">Current card only</option>
-                  {catalog.gpus
+                  {options
                     .filter((c) => c.id !== card.id && benchmark(c))
                     .map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.brand} {c.name} · {c.color} · {money(c.price)}
+                        {c.brand} {c.name} · {c.color} · {money(c.price)}{c.previewOnly ? " · Out of stock" : ""}
                       </option>
                     ))}
                 </select>

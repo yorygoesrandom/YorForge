@@ -1,3 +1,5 @@
+import { kitsOf } from "./memory";
+import { drivesOf, withPick } from "./drives";
 import { useEffect, useRef, useState } from "react";
 import { X, ShieldCheck, ShieldAlert, ScanSearch } from "lucide-react";
 import { check } from "./check";
@@ -9,9 +11,13 @@ export default function Comparison({
   category,
   build,
   close,
+  blocked,
+  storageSlot,
   onPick,
 }: {
   pair: Part[];
+  blocked?: (p:Part)=>boolean;
+  storageSlot?: number;
   category: Key;
   build: Build;
   close: () => void;
@@ -22,8 +28,8 @@ export default function Comparison({
   useEffect(() => {
     ref.current?.showModal();
   }, []);
-  const selected = build[category];
-  const reports = pair.map((p) => check({ ...build, [category]: p }));
+  const selected = storageSlot === undefined ? build[category] : category==="ram" ? kitsOf(build.ram)[storageSlot] : drivesOf(build.storage)[storageSlot];
+  const reports = pair.map((p) => check(withPick(build, category, p, storageSlot)));
   const high = Math.max(...pair.map((p) => p.price));
   const rows = [
     { label: "Finish", values: pair.map((p) => p.color) },
@@ -148,14 +154,14 @@ export default function Comparison({
               <span>Build total</span> <b>{money(reports[i].total)}</b>
               <button
                 className="primary"
-                disabled={selected?.id === p.id}
+                disabled={selected?.id === p.id || blocked?.(p)}
                 onClick={() => {
                   ref.current?.close();
                   close();
                   onPick(p);
                 }}
               >
-                {selected?.id === p.id
+                {blocked?.(p) ? "Over budget" : selected?.id === p.id
                   ? "Selected"
                   : selected
                     ? "Replace"

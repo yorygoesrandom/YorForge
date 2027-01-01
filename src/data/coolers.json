@@ -428,5 +428,30 @@
       "size": "120 mm",
       "lighting": "None"
     }
+  },
+  {
+    "id": "dq-50228888830245",
+    "model": "dq-50228888830245",
+    "name": "MAG CoreLiquid A13 240",
+    "brand": "MSI",
+    "category": "CPU Cooler",
+    "color": "Black",
+    "image": "/products/dq-50228888830245.webp",
+    "price": 3570,
+    "source": "https://dynaquestpc.com/products/msi-mag-coreliquid-a13-240-black-liquid-cooler?variant=50228888830245",
+    "watts": 20,
+    "specs": {
+      "type": "Liquid AIO",
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "AM4",
+        "AM5"
+      ],
+      "radiator": 240,
+      "fans": 2,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    }
   }
 ]

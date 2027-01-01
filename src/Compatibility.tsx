@@ -1,3 +1,4 @@
+import { gpuLimit } from "./hardware";
 import { Tip } from "./Yory";
 import { useState } from "react";
 import {
@@ -74,6 +75,7 @@ export function Compatibility({
     g = build.gpus?.specs,
     f = build.coolers?.specs,
     p = build.psus?.specs.output;
+  const radiators = h?.sideRadiators ?? h?.topRadiators;
   const Icon = errors.length
     ? ShieldAlert
     : !ok
@@ -111,7 +113,7 @@ export function Compatibility({
       {missing.length > 0 && (
         <p>
           Still needed ·{" "}
-          {missing.map((k) => catalog[k as keyof Build][0].category).join(", ")}
+          {missing.map((k) => catalog[k as keyof typeof catalog][0].category).join(", ")}
         </p>
       )}
       {errors.map((t) => (
@@ -173,29 +175,29 @@ export function Compatibility({
       )}
       <section>
         <h3>Case clearance</h3>
-        <Gauge title="GPU length" value={g?.length} limit={h?.gpuMM} />
+        <Gauge title="GPU length" value={g?.length} limit={h && gpuLimit(h,build.psus)} />
         {f?.type === "Liquid AIO" ? (
           <div
             className={
               "fit-meter " +
-              (!h?.topRadiators?.length || !f.radiator
+              (!radiators?.length || !f.radiator
                 ? "pending"
-                : h.topRadiators.includes(f.radiator)
+                : radiators.includes(f.radiator)
                   ? "pass"
                   : "fail")
             }
           >
-            Top radiator · {f.radiator} mm
+            {h?.sideRadiators ? "Side" : "Top"} radiator · {f.radiator} mm
             <span>
-              {!h?.topRadiators?.length || !f.radiator
+              {!radiators?.length || !f.radiator
                 ? "Unverified"
-                : h.topRadiators.includes(f.radiator)
+                : radiators.includes(f.radiator)
                   ? "Fits"
                   : "Unsupported"}
             </span>
             <small>
-              Supported sizes · {h?.topRadiators?.join(" / ") || "Unknown"}{" "}
-              {h?.topRadiators?.length ? "mm" : ""}
+              Supported sizes · {radiators?.join(" / ") || "Unknown"}{" "}
+              {radiators?.length ? "mm" : ""}
             </small>
           </div>
         ) : (

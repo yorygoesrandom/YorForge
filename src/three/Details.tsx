@@ -170,6 +170,12 @@ export function Grille({
           depthWrite={false}
         />
       </mesh>
+      {model === "Timber M Ash" && Array.from({ length: 15 }, (_, i) => (
+        <mesh key={i} position={[(i - 7) * 0.128, 0.13, 0.02]}>
+          <boxGeometry args={[0.057, 4.04, 0.038]} />
+          <meshStandardMaterial color={i % 3 === 0 ? "#af8056" : "#c99c70"} roughness={0.82} />
+        </mesh>
+      ))}
       {brand === "Fractal Design" &&
         [0, 1, 2, 3].map((i) => (
           <mesh

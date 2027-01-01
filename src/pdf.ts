@@ -1,3 +1,6 @@
+import { wireless } from "./adapters";
+import { owned, ownershipLabel } from "./ownership";
+import { memoryGB } from "./memory";
 import { benchmark, source, resolutions } from "./benchmarks";
 import { jsPDF } from "jspdf";
 import { requiredKeys, specs, type Build, type Key } from "./catalog";
@@ -24,7 +27,7 @@ async function photo(url: string, size: number) {
   }
 }
 
-export async function download(pc: Required<Build>, name: string, img: string) {
+export async function download(pc: import("./catalog").TowerBuild, name: string, img: string) {
   const keys = requiredKeys(pc);
   const doc = new jsPDF({ unit: "mm", format: "a4" }),
     r = check(pc);
@@ -159,8 +162,9 @@ export async function download(pc: Required<Build>, name: string, img: string) {
     wrap(title, 99, size, true).forEach((s, i) =>
       text(s, 13, 34 + i * 8, size, white, true),
     );
-  text("ESTIMATED PARTS TOTAL", 13, 50, 8, "#a4c9ff", true);
+  text(r.ownedValue ? "PURCHASE TOTAL" : "ESTIMATED PARTS TOTAL", 13, 50, 8, "#a4c9ff", true);
   text(cash(r.total), 13, 59, 19, white, true);
+  if(r.ownedValue) text("Parts value "+cash(r.catalogTotal)+"  -  Already owned "+cash(r.ownedValue),13,64,7,"#baccf1",true);
   const hero = img || photos[keys.indexOf("cases")];
   box(118, 6, 79, 53, img ? "#172747" : white, 3);
   image(hero, 120, 7, 75, 51);
@@ -228,16 +232,18 @@ export async function download(pc: Required<Build>, name: string, img: string) {
       lines = wrap(detail, 100, n - 1);
     const top = y + 9.3 - (model.length + lines.length - 1) * 1.8;
     model.forEach((l, j) => text(l, 63, top + j * 3.6, n, blue, true));
-    if (p.source.startsWith("https://"))
+    if (!(k === "storage" && pc.storage.drives) && !(k === "ram" && pc.ram.kits) && p.source.startsWith("https://"))
       doc.link(63, top - 3, 99, 3.6 * model.length, { url: p.source });
     lines.forEach((l, j) =>
       text(l, 63, top + (model.length + j) * 3.6, n - 1, muted),
     );
-    text(cash(p.price), 194, y + 6.6, 9, ink, true, "right");
+    text(ownershipLabel(p)==="Owned"?"Owned":cash(p.price), 194, y + 6.6, 9, ink, true, "right");
     rule(y + 16.5);
   });
+  const usb=Object.values(wireless(pc));
+  if(usb.length) text("USB adapters: "+usb.map(p=>p.category+" TP-Link "+p.name+" ("+(owned(p)?"Owned":cash(p.price))+")").join("   /   "),13,266,8,ink,true);
   text(
-    "Prices are from DynaQuest PC and EasyPC catalog snapshots. Confirm current prices, stock and fit before buying.",
+    "Catalog prices are estimates. Confirm current prices, stock, USB ports and fit before buying.",
     13,
     270,
     8.5,
@@ -353,6 +359,51 @@ export async function download(pc: Required<Build>, name: string, img: string) {
       true,
     );
     doc.link(18, y + 60, 75, 6, { url: source });
+  }
+  if(pc.desk){
+    doc.addPage();
+    box(0,0,210,30,navy);
+    brand();
+    text("Accessories",13,25,17,white,true);
+    text(cash(pc.desk.price),197,24,11,white,true,"right");
+    const images=await Promise.all(pc.desk.items.map(p=>photo(p.image,144)));
+    pc.desk.items.forEach((p,i)=>{
+      const y=40+32*i;
+      image(images[i],15,y,22,22);
+      text(p.type,42,y+4,9,muted,true);
+      text(p.name,42,y+11,10,blue,true);
+      text(p.detail,42,y+18,8,ink);
+      text(cash(p.price),194,y+11,10,ink,true,"right");
+      doc.link(42,y+6,120,7,{url:p.source});
+      rule(y+26);
+    });
+    text("Included in the purchase total on page 1.",13,183,10,ink);
+  }
+  for (const group of [
+    {name:"Memory",items:pc.ram.kits,capacity:memoryGB(pc.ram)+" GB",price:pc.ram.price},
+    {name:"Storage",items:pc.storage.drives,capacity:pc.storage.specs.capacity,price:pc.storage.price}
+  ]) {
+    if (!group.items) continue;
+    doc.addPage();
+    box(0, 0, 210, 30, navy);
+    brand();
+    text(group.name+" breakdown", 13, 25, 17, white, true);
+    text(group.capacity + " TOTAL", 197, 24, 11, white, true, "right");
+    const drives = group.items;
+    const images = await Promise.all(drives.map(d => photo(d.image, 144)));
+    drives.forEach((d, i) => {
+      const y = 39 + 22 * i;
+      if (i % 2) box(13, y, 184, 22, "#f4f7fc");
+      image(images[i], 15, y + 3, 16, 16);
+      text(group.name==="Memory" ? "KIT "+(i+1) : i ? "DRIVE " + (i+1) : "SYSTEM DRIVE", 36, y+6, 8, muted, true);
+      text(d.brand + " " + d.name, 36, y+11, 10, blue, true);
+      text(specs(d) + "  /  " + d.watts + " W", 36, y+17, 8, ink);
+      text(owned(d)?"Owned":cash(d.price), 194, y+11, 10, ink, true, "right");
+      doc.link(36, y+6, 120, 7, { url: d.source });
+      rule(y+22);
+    });
+    text(group.name+" subtotal", 13, 271, 11, ink, true);
+    text(cash(group.price), 194, 271, 11, blue, true, "right");
   }
   const pages = doc.getNumberOfPages();
   for (let i = 1; i <= pages; i++) {

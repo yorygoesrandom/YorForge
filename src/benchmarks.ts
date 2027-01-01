@@ -11,6 +11,8 @@ type Row = {
   rt: [number, number, number];
 };
 const records: Record<string, Row> = {
+  "Arc B570": { gb: 10, raster: [63.5, 44.3, 19.6], rt: [19.8, 13.1, 3.3] },
+  "Arc B580": { gb: 12, raster: [71.5, 50.7, 27.6], rt: [34.9, 23.1, 3.8] },
   // The $249 launch RTX 3050 row is the original 8 GB card only.
   "RTX 3050": { gb: 8, raster: [44.6,29.8,12.6], rt:[19.6,12.6,4.5] },
   "RTX 5050": { gb: 8, raster: [69.3, 45.2, 17], rt: [31.2, 18.7, 6.2] },
@@ -49,7 +51,7 @@ export function referenceLeader(resolution: string, render: string) {
 
 export function benchmark(card?: Card) {
   const model = card?.name.match(
-    /\b(?:RTX|RX) \d{4}(?: Ti| XT| SUPER)*\b/i,
+    /\b(?:(?:RTX|RX) \d{4}|Arc B\d{3})(?: Ti| XT| SUPER)*\b/i,
   )?.[0];
   if (!model || !card || records[model]?.gb !== card.specs.GB) return;
   return { model, ...records[model] };

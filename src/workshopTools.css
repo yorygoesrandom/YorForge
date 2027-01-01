@@ -49,3 +49,12 @@
   .work-tools button svg { display:none; }
   .work-tools { padding:6px; }
 }
+
+.work-tools .complete-action {background:#123f48;border-color:#32776f;color:#a1ffe9}
+.completion-preview {margin-top:12px;border-top:1px solid #34476c;padding:14px 4px 4px;overflow-wrap:anywhere}
+.completion-preview strong,.completion-preview b {color:#8cebdc}
+.completion-preview p {margin:8px 0}
+.completion-preview>div {display:grid;align-items:center;grid-template-columns:135px minmax(0,1fr) auto;gap:10px;border-bottom:1px solid #2c405d;padding:8px 0}
+.completion-preview small {color:#a2bee1}
+.completion-preview button {margin:5px 8px 0 0}
+@media(max-width:560px){.completion-preview>div{grid-template-columns:minmax(0,1fr) auto;gap:4px}.completion-preview small{grid-column:1/-1}}

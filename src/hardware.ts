@@ -1,7 +1,17 @@
 import type { Build } from "./catalog.ts";
-import { chassisProfiles, mountPlan, roofX } from "./chassis.ts";
+import { sceneMM, chassisProfiles, mountPlan, roofX } from "./chassis.ts";
 
 type PC = Required<Build>;
+type Enclosure = PC["cases"]["specs"];
+export function gpuLimit(box: Enclosure, psu?: PC["psus"]) {
+  return psu?.specs.format === "ATX" && box.atxGpuMM ? box.atxGpuMM : box.gpuMM;
+}
+export function supplyFits(box: Enclosure, psu: PC["psus"], gpu?: PC["gpus"]) {
+  const {format,depthMM} = psu.specs;
+  return (format === "ATX" || format === "SFX") &&
+    (!box.maxPsuMM || (!!depthMM && depthMM <= box.maxPsuMM)) &&
+    (!gpu || gpu.specs.length <= gpuLimit(box, psu));
+}
 export function boardSize(board: PC["motherboards"]) {
   if (board.layout) return board.layout;
   const atx = board.specs.format === "ATX";
@@ -31,12 +41,19 @@ export function clearances(build: Build) {
   const profile = cases && chassisProfiles[cases.name];
   const issues: string[] = [];
   if (!profile) return issues;
-  const right = profile.mm[0]/2 - 23;
+  if (profile.vertical) {
+    if (gpus && gpus.specs.width > cases.specs.gpuWidthMM!)
+      issues.push("CH170 Digital supports graphics cards up to 138 mm wide.");
+    if (gpus && gpus.specs.thickness > cases.specs.gpuThicknessMM!)
+      issues.push("CH170 Digital supports graphics cards up to 65 mm thick.");
+    return issues;
+  }
+  const right = sceneMM(profile)[0]/2 - 23;
   const mounts = mountPlan(cases.name, fans?.specs.count ?? 0, !!coolers?.specs.radiator);
   const front = mounts.find(m => m.face === "Front");
   const fanDepth = fans?.name.includes("Flex") ? 28 : 25;
   const frontPlane = front ? front.position[0]*100 - fanDepth/2 : right+42;
-  if (coolers?.specs.radiator && cases.specs.topRadiators?.includes(coolers.specs.radiator)) {
+  if (coolers?.specs.radiator && (cases.specs.topRadiators as readonly number[] | undefined)?.includes(coolers.specs.radiator)) {
     const rad = radiatorSize(coolers);
     if (rad.center*100 - rad.length/2 < -right+5.2 || rad.center*100 + rad.length/2 > frontPlane)
       issues.push("Radiator end tanks intersect the modeled case or front fan frame.");

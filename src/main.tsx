@@ -1,5 +1,11 @@
+import {MiniPreview} from "./MiniPreview";
+import { budgetBalance } from "./budgetLimits";
+import { ManualBudget, useManualBudget } from "./ManualBudget";
 import { Loading } from "./Yory";
 import { BuilderTools, Share, Upgrades } from "./WorkshopTools";
+import {DeskList} from "./DeskList";
+import { WirelessOptions, WirelessList } from "./WirelessOptions";
+import { ownershipLabel } from "./ownership";
 import { change, decodeParts, draftKey, encodeParts, restoreDraft, sharePrefix } from "./buildSession";
 import Library, { useBuildCount } from "./Library";
 import { Save } from "lucide-react";
@@ -11,6 +17,8 @@ import { randomBuild } from "./randomBuild";
 import { Performance, Bottlenecks } from "./Performance";
 import { AutoBuilder } from "./AutoBuilder";
 import type { Settings } from "./three/Tower";
+import { syncFans } from "./factoryFans";
+import { syncIncluded } from "./includedCoolers";
 import { Picker } from "./Picker";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -100,6 +108,14 @@ const destinations = [
   ["How It Works", CircleHelp],
 ] as const;
 function App() {
+  const [compactPreview,setCompactPreview]=useState(()=>matchMedia("(max-width: 880px)").matches);
+  useEffect(()=>{
+    const media=matchMedia("(max-width: 880px)");
+    const update=()=>setCompactPreview(media.matches);
+    media.addEventListener("change",update);
+    return ()=>media.removeEventListener("change",update);
+  },[]);
+  const budget=useManualBudget();
   const [library, showLibrary] = useState(false);
   const [page, setPage] = useState("Home"),
     [demo, setDemo] = useState<Build>({}),
@@ -122,7 +138,7 @@ function App() {
     receive(null);
   }
   useEffect(() => {
-    const parts = encodeParts(build);
+    const parts = encodeParts(build,true);
     try {
       if (parts) localStorage.setItem(draftKey, JSON.stringify({parts, name}));
       else if (history.past.length || history.future.length) localStorage.removeItem(draftKey);
@@ -141,23 +157,26 @@ function App() {
     on: true,
     auto: true,
   });
-  const [notice, notify] = useState("");
+  const [notice, setNotice] = useState<{text:string} | null>(null);
+  const notify = (text:string) => setNotice(text ? {text} : null);
   useEffect(() => {
     if (!notice) return;
-    const timer = setTimeout(() => notify(""), 2500);
+    const timer = setTimeout(() => setNotice(null), 3000);
     return () => clearTimeout(timer);
   }, [notice]);
   const set = (pc: Build) => {
+    if (pc.cases?.id !== build.cases?.id && pc.fans?.id === build.fans?.id) pc = syncFans(pc);
+    if (pc.cpus?.id !== build.cpus?.id && pc.coolers?.id === build.coolers?.id) pc = syncIncluded(pc);
     const changes = keys.filter((k) => build[k]?.id !== pc[k]?.id);
     if (changes.length === 1) {
       const k = changes[0];
       notify(
-        label(k) +
-          (pc[k] ? (build[k] ? " replaced" : " added") : " removed") +
+        (k === "storage" && pc.storage?.drives ? pc.storage.name :
+          label(k) + (pc[k] ? (build[k] ? " replaced" : " added") : " removed")) +
           " · " +
           money(check(pc).total),
       );
-    } else notify("");
+    } else notify(changes.length && page === "PC Builder" && budget.limit ? "Build updated · "+money(check(pc).total) : "");
     capture("");
     dismiss(false);
     commit(h => change(h, {pc, name: h.now.name}));
@@ -245,7 +264,7 @@ function App() {
   }
   const report = check(build),
     { total, watts, errors, missing, warnings, ok } = report,
-    needed = requiredKeys(build), count = needed.length - missing.length;
+    hasSelections=!!encodeParts(build), needed = requiredKeys(build), count = needed.length - missing.length;
   const nextPart = needed.find((k) => !build[k]);
   // Use the same checks as the compatibility report, including combined load.
   const conflicts = new Map<Key, string[]>();
@@ -412,10 +431,10 @@ function App() {
             <h2>
               {page === "Demo" ? "3D Demo" : summary ? "Build Summary" : page}
             </h2>
-            {count > 0 && page !== "Demo" && page !== "Auto Builder" && (
+            {hasSelections && page !== "Demo" && page !== "Auto Builder" && (
               <Share key={encodeParts(build)} pc={build} />
             )}
-            {count > 0 && page !== "Demo" && page !== "Auto Builder" && (
+            {hasSelections && page !== "Demo" && page !== "Auto Builder" && (
               <button
                 className="save-pc"
                 onClick={savedCurrent ? () => showLibrary(true) : saveToLibrary}
@@ -456,14 +475,15 @@ function App() {
               <button onClick={builder}>
                 Open builder <ArrowRight />
               </button>
-            ) : count > 0 ? (
+            ) : hasSelections ? (
               <button type="button" className="reset-build" aria-haspopup="dialog" onClick={() => resetDialog.current?.showModal()}>
                 <RotateCcw aria-hidden="true" />
                 Reset Build
               </button>
             ) : null}
           </div>
-          {page === "PC Builder" && <BuilderTools pc={build} saved={saved}
+          {page === "PC Builder" && <BuilderTools key={encodeParts(build,true)+"-"+budget.limit} pc={build} saved={saved}
+            budget={budget.limit} apply={next=>{set(next);go("Compatibility")}}
             undo={history.past.length ? () => travel("undo") : undefined}
             redo={history.future.length ? () => travel("redo") : undefined}
             select={showOptions} review={() => go("Compatibility")} />}
@@ -471,7 +491,7 @@ function App() {
             <AutoBuilder
               current={build}
               simple={simple}
-              existing={count > 0}
+              existing={hasSelections}
               install={(pc, view) => {
                 set(pc);
                 choose("cpus");
@@ -494,7 +514,7 @@ function App() {
                 finish={(img) => {
                   if (page === "Demo") {
                     if (
-                      count &&
+                      hasSelections &&
                       !confirm(
                         "Replace your current parts with this demo build?",
                       )
@@ -512,7 +532,7 @@ function App() {
             </Suspense>
           ) : summary && ok ? (
             <BuildSummary
-              pc={build as Required<Build>}
+              pc={build as import("./catalog").TowerBuild}
               name={name}
               rename={rename}
               shot={shot}
@@ -524,17 +544,18 @@ function App() {
             <div className={"layout " + (review ? "report" : "")}>
               {!review ? (
                 <>
-                  <button
-                    className="mobile-build"
+                  <div className="mobile-preview-bar">
+                  {compactPreview && count>0 && <MiniPreview pc={build} settings={settings} mobile/>}
+                  <button className="mobile-build"
                     onClick={() => go("Compatibility")}
                   >
                     <span>{count}/{needed.length} parts · {watts} W
                       <strong>{errors.length ? "Review conflicts" : nextPart ? "Next · " + label(nextPart) : "Review build"}</strong>
                     </span>
-                    <b>{money(total)}</b><ArrowRight />
+                    <b>{money(total)}{budget.limit>0 && <small className="budget-balance" data-over={total>budget.limit}>{budgetBalance(budget.limit,total)}</small>}</b><ArrowRight />
                     <progress aria-label="Parts selected" value={count} max={needed.length} />
                   </button>
-
+                  </div>
                   <aside>
                     <small>Components</small>
                     {keys.map((k) => {
@@ -573,13 +594,29 @@ function App() {
                   </aside>
                   <section>
                     {!needed.includes("gpus") && <p className="mb-3 rounded-xl border border-teal-700 p-3 text-teal-200">Using integrated graphics · ₱0 extra. Connect your monitor to the motherboard. You can add a GPU later.{key === "gpus" && <button className="mt-2" onClick={()=> nextPart ? choose(nextPart) : go("Compatibility")}>Keep integrated graphics</button>}</p>}
-                    <Picker
+                    <ManualBudget budget={budget} total={total} ownedValue={report.ownedValue} />
+                    <WirelessOptions pc={build} total={total} limit={budget.limit} apply={set}/>
+                    <Picker updateBuild={set} limitPHP={budget.limit} total={total}
                       key={key}
                       category={key}
                       build={build}
+                      onMemory={ram=>{
+                        const next={...build};
+                        if(ram) next.ram=ram;
+                        else delete next.ram;
+                        set(next);
+                      }}
+                      onDrives={storage => {
+                        const next = { ...build };
+                        if (storage) next.storage = storage;
+                        else delete next.storage;
+                        set(next);
+                      }}
+                      onContinue={() => nextPart ? choose(nextPart) : go("Compatibility")}
                       onPick={(p) => {
-                        set({ ...build, [key]: p });
-                        const next = (key === "cpus" ? keys : requiredKeys({ ...build, [key]: p })).find((k) => k !== key && !build[k]);
+                        const updated = syncFans(syncIncluded({ ...build, [key]: p }));
+                        set(updated);
+                        const next = requiredKeys(updated).find(k => k !== key && !updated[k]);
                         if (next) choose(next);
                         window.scrollTo(0, 0);
                       }}
@@ -588,6 +625,7 @@ function App() {
                 </>
               ) : null}
               <article className="build-list">
+                {!review && !compactPreview && <MiniPreview pc={build} settings={settings}/>}
                 <h3>{count} of {needed.length} parts selected</h3>
                 <progress aria-label="Parts selected" value={count} max={needed.length} />
                 {!review && !errors.length && nextPart && (
@@ -624,20 +662,22 @@ function App() {
                         className="plain text-left flex-1"
                         onClick={() => edit(k)}
                       >
-                        <span>{label(k)}</span>
+                        <span>{label(k)}{p && ownershipLabel(p) && " · "+ownershipLabel(p)}</span>
                         {conflicts.has(k) && <small className="conflict-text">Check fit</small>}
                         {p
                           ? p.brand + " " + p.name + " · " + p.color
                           : k === "gpus" && !needed.includes(k) ? "Integrated · Add optional GPU" : "+ Select"}
+                        {k === "storage" && build.storage?.drives?.map((d,i) => <small key={i} className="block">{i ? "Drive " + (i+1) : "System"} · {d.name}</small>)}
                         {p && review && <p>{specs(p)}</p>}
                       </button>
                       {p && (
                         <>
                           {money(p.price)}
                           <button
-                            aria-label={"Remove " + label(k)}
+                            aria-label={k === "storage" && build.storage?.drives ? "Manage drives" : "Remove " + label(k)}
                             className="plain"
                             onClick={() => {
+                              if (k === "storage" && build.storage?.drives) return edit(k);
                               const next = { ...build };
                               delete next[k];
                               set(next);
@@ -645,18 +685,21 @@ function App() {
                               window.scrollTo(0, 0);
                             }}
                           >
-                            <Trash2 />
+                            {k === "storage" && build.storage?.drives ? <ChevronRight /> : <Trash2 />}
                           </button>
                         </>
                       )}
                     </div>
                   );
                 })}
+                <WirelessList pc={build}/>
+                <DeskList pc={build} apply={set}/>
                 <h3 className="flex justify-between">
-                  Total <em>{money(total)}</em>
+                  {report.ownedValue ? "Purchase total" : "Total"} <em>{money(total)}</em>
                 </h3>
+                {budget.limit>0 && <p>Maximum {money(budget.limit)} · {budgetBalance(budget.limit,total)}</p>}
                 <p>
-                  DynaQuest PC and EasyPC · PHP snapshot. Stock and prices
+                  DynaQuest PC, EasyPC and RAKK · PHP snapshot. Stock and prices
                   may change.
                 </p>
                 {!review && (
@@ -742,7 +785,12 @@ function App() {
       {notice && (
         <div className="y-notice" role="status">
           <Check size={17} />
-          {notice}
+          <span>{notice.text}
+            {budget.limit>0 && (page==="PC Builder" || review) &&
+              <strong className="budget-balance" data-over={total>budget.limit}>
+                {budgetBalance(budget.limit,total)}
+              </strong>}
+          </span>
         </div>
       )}
       <footer className="wrap flex justify-between items-center flex-wrap">

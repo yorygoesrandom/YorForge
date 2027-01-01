@@ -1,0 +1,38 @@
+name: Retailer price and stock review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 23 * * *' # 07:17 in Manila
+permissions:
+  contents: read
+concurrency:
+  group: retailer-review
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check matched variants
+        run: npm run prices:check
+      - name: Show pending changes
+        if: always()
+        run: |
+          if test -f retailer-review.local/review.md; then
+            cat retailer-review.local/review.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: retailer-review
+          path: |
+            retailer-review.local/review.md
+            retailer-review.local/proposal.json
+          if-no-files-found: error
+          retention-days: 7

@@ -526,5 +526,160 @@
       "interface": "M.2 NVMe"
     },
     "color": "Standard"
+  },
+  {
+    "id": "dq-53032322138405",
+    "name": "NQ100 256GB",
+    "brand": "Lexar",
+    "category": "Storage",
+    "price": 2930,
+    "watts": 5,
+    "image": "/products/dq-53032322138405.webp",
+    "source": "https://dynaquestpc.com/products/lexar-nq100-256gb-sata-iii-2-5-6gb-s-550mb-s-read-ssd-lnq100x256g-rnnng?variant=53032322138405",
+    "model": "dq-53032322138405",
+    "specs": {
+      "capacity": "256GB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-45116355674405",
+    "name": "CX2 256GB",
+    "brand": "TeamGroup",
+    "category": "Storage",
+    "price": 3325,
+    "watts": 5,
+    "image": "/products/dq-45116355674405.webp",
+    "source": "https://dynaquestpc.com/products/teamgroup-cx2-256gb-2-5-solid-state-drive-t253x6256g0c101?variant=45116355674405",
+    "model": "dq-45116355674405",
+    "specs": {
+      "capacity": "256GB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-45116360229157",
+    "name": "CX2 512GB",
+    "brand": "TeamGroup",
+    "category": "Storage",
+    "price": 5810,
+    "watts": 5,
+    "image": "/products/dq-45116360229157.webp",
+    "source": "https://dynaquestpc.com/products/teamgroup-cx2-512gb-2-5-solid-state-drive-t253x6512g0c101?variant=45116360229157",
+    "model": "dq-45116360229157",
+    "specs": {
+      "capacity": "512GB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-47694671839525",
+    "name": "CX2 1TB",
+    "brand": "TeamGroup",
+    "category": "Storage",
+    "price": 7980,
+    "watts": 5,
+    "image": "/products/dq-47694671839525.webp",
+    "source": "https://dynaquestpc.com/products/teamgroup-cx2-1tb-2-5-solid-state-drive-t253x6001t0c101?variant=47694671839525",
+    "model": "dq-47694671839525",
+    "specs": {
+      "capacity": "1TB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-50258837274917",
+    "name": "CX2 2TB",
+    "brand": "TeamGroup",
+    "category": "Storage",
+    "price": 16750,
+    "watts": 5,
+    "image": "/products/dq-50258837274917.webp",
+    "source": "https://dynaquestpc.com/products/teamgroup-cx2-2tb-2-5-solid-state-drive-t253x6002t0c101?variant=50258837274917",
+    "model": "dq-50258837274917",
+    "specs": {
+      "capacity": "2TB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-39346027626581",
+    "name": "A400 960GB",
+    "brand": "Kingston",
+    "category": "Storage",
+    "price": 10995,
+    "watts": 5,
+    "image": "/products/dq-39346027626581.webp",
+    "source": "https://dynaquestpc.com/products/kingston-a400-ssd-960gb-2-5-sata-iii-sa400s37-960g?variant=39346027626581",
+    "model": "dq-39346027626581",
+    "specs": {
+      "capacity": "960GB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-32997618483285",
+    "name": "870 EVO 500GB",
+    "brand": "Samsung",
+    "category": "Storage",
+    "price": 12390,
+    "watts": 5,
+    "image": "/products/dq-32997618483285.webp",
+    "source": "https://dynaquestpc.com/products/samsung-870-evo-ssd-500gb-mz-77e500bw?variant=32997618483285",
+    "model": "dq-32997618483285",
+    "specs": {
+      "capacity": "500GB",
+      "interface": "SATA SSD",
+      "bay": "2.5-inch"
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-23103514476629",
+    "name": "BarraCuda ST2000DM008 2TB",
+    "brand": "Seagate",
+    "category": "Storage",
+    "price": 9240,
+    "watts": 12,
+    "image": "/products/dq-23103514476629.webp",
+    "source": "https://dynaquestpc.com/products/seagate-2tb-barracuda-st2000dm008-sata-6-gb-s?variant=23103514476629",
+    "model": "dq-23103514476629",
+    "specs": {
+      "capacity": "2TB",
+      "interface": "SATA HDD",
+      "bay": "3.5-inch",
+      "rpm": 7200
+    },
+    "color": "Standard"
+  },
+  {
+    "id": "dq-40365582614613",
+    "name": "IronWolf ST4000VN006 NAS 4TB",
+    "brand": "Seagate",
+    "category": "Storage",
+    "price": 14995,
+    "watts": 12,
+    "image": "/products/dq-40365582614613.webp",
+    "source": "https://dynaquestpc.com/products/seagate-ironwolf-4tb-64mb-5900rpm-st4000vn006-hard-disk-drive?variant=40365582614613",
+    "model": "dq-40365582614613",
+    "specs": {
+      "capacity": "4TB",
+      "interface": "SATA HDD",
+      "bay": "3.5-inch",
+      "rpm": 5400
+    },
+    "color": "Standard"
   }
 ]

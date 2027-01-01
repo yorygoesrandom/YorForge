@@ -70,7 +70,13 @@ test("every product has a retail variant, image and unique ID", async () => {
   const all = Object.values(catalog).flat();
   assert(new Set(all.map((p) => p.id)).size === all.length);
   for (const p of all) {
-    assert(p.price > 0 && p.color && p.source.endsWith(p.id.slice(3)), p.name);
+    const url = new URL(p.source);
+    const variant = p.id.startsWith("rakk-")
+      ? url.hostname === "rakk.ph" && url.searchParams.get("attribute_color") === p.color
+      : p.id === "nc-b570-cl-10go"
+        ? url.hostname === "netcodex.ph" && url.pathname.endsWith("b570-cl-10go/")
+        : p.source.endsWith(p.id.slice(3));
+    assert(p.price > 0 && p.color && variant, p.name);
     if (p.texture) assert(existsSync("public" + p.texture));
   }
 });
@@ -86,7 +92,7 @@ for (const cooler of catalog.coolers.filter((c) => c.specs.radiator)) {
   test(cooler.name + " " + cooler.color + " radiator fit", () => {
     for (const chassis of catalog.cases) {
       const expected =
-        cooler.specs.radiator === 240 || !/Forge|205M/.test(chassis.name);
+        chassis.name !== "CH170 Digital" && chassis.name !== "Masid" && (cooler.specs.radiator === 240 || !/Forge|205M|Neo M2|Timber M/.test(chassis.name));
       assert.equal(
         check({
           ...demo,

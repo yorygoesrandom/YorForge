@@ -34,8 +34,10 @@ const rows = Object.values(catalog)
   .flat()
   .filter((p) => p.id.startsWith("dq-"));
 // Offline stockN files contain only DynaQuest listings.
-const easy = catalog.cpus.filter(p=>p.id.startsWith("ep-"));
-if (folder && easy.length) console.warn("Offline audit skips EasyPC listings:",easy.length);
+const easy = [...catalog.cpus, ...catalog.gpus].filter(p=>/^(ep|db)-/.test(p.id));
+for (const p of catalog.gpus.filter(p=>p.id.startsWith("nc-")))
+  console.warn("Manual Netcodex stock check:", p.source);
+if (folder && easy.length) console.warn("Offline audit skips EasyPC and DataBlitz listings:",easy.length);
 if (!folder) for (const part of easy) {
   const url=new URL(part.source);
   url.search="";
@@ -43,9 +45,23 @@ if (!folder) for (const part of easy) {
   const response=await fetch(url,{signal:AbortSignal.timeout(30000)});
   if (response.ok) {
     const product=await response.json();
-    const variant=product.variants.find(v=>"ep-"+v.id===part.id);
+    const variant=product.variants.find(v=>part.id.slice(0,3)+v.id===part.id);
     if (variant) stock.set(part.id,{...variant,handle:product.handle,price:Number(variant.price)/100});
-  } else if (response.status!==404) throw Error("EasyPC audit failed: "+response.status);
+  } else if (response.status!==404) throw Error("Retailer audit failed: "+response.status);
+  rows.push(part);
+}
+const rakk = catalog.cases.filter(p => p.id.startsWith("rakk-"));
+if (folder && rakk.length) console.warn("Offline audit skips RAKK listings:", rakk.length);
+if (!folder) for (const part of rakk) {
+  const response = await fetch("https://rakk.ph/wp-json/wc/store/v1/products/" + part.id.slice(5),
+    { signal: AbortSignal.timeout(30000) });
+  if (response.ok) {
+    const item = await response.json();
+    const url = new URL(item.permalink);
+    if ("rakk-" + item.id === part.id && url.searchParams.get("attribute_color") === part.color)
+      stock.set(part.id, { available: item.is_in_stock && item.is_purchasable,
+        handle: url.pathname.slice(1), price: Number(item.prices.price) / 10 ** item.prices.currency_minor_unit });
+  } else if (response.status !== 404) throw Error("RAKK audit failed: " + response.status);
   rows.push(part);
 }
 for (const item of desk) rows.push({...item,id:"dq-"+new URL(item.source).searchParams.get("variant"),brand:"",color:""});
@@ -63,7 +79,7 @@ for (const part of rows) {
           : "";
   const archived = availability[part.id];
   if ((reason === "Listing missing" && archived === "DynaQuest listing missing") ||
-      (reason === "Unavailable" && archived === "Out of stock at DynaQuest")) continue;
+      (reason === "Unavailable" && archived?.startsWith("Out of stock at "))) continue;
   if (reason || archived) {
     changes++;
     console.log(reason || "Back in stock", part.brand, part.name, part.color, part.source);

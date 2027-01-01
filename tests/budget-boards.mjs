@@ -15,7 +15,7 @@ for (const [name, socket, DDR, slots, maxGB] of [
   ["H810M K", "LGA1851", 5, 2, 128],
 ]) test("Budget motherboard · " + name, () => {
   const board = catalog.motherboards.find(p => p.name === name);
-  assert.deepEqual(board.specs, {format:"Micro-ATX",socket,DDR,slots,maxGB,families:board.specs.families});
+  assert.deepEqual(board.specs, {m2Slots:["A520M K V2","H610M-HDV/M.2+ D5","H810M K"].includes(name)?1:2,sataPorts:4,format:"Micro-ATX",socket,DDR,slots,maxGB,families:board.specs.families});
   assert(boardSize(board).socketOffset + 55 + (slots-1)*8.3 + 4 < boardSize(board).width);
   const q = {...defaults,use:"Office & school",gpu:"Integrated",locks:{motherboards:board.id}};
   const budget = minimumQuote(q).total;

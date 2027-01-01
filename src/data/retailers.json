@@ -1,0 +1,750 @@
+{
+  "checked": "2026-12-29",
+  "listings": [
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-a650bn-bronze-650watts-80-power-supply?variant=39523550265429",
+        "price": 3065,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-mag-a650bn-650w-80-bronze-non-modular-power-supply?variant=44940588056735",
+        "price": 2950,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-650w-mag-a650bn-80-bronze-true-rated-power-supply?variant=44770580267306",
+        "price": 3400,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-a550bn-bronze-550w-80-power-supply?variant=39523572613205",
+        "price": 2630,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-mag-a550bn-550w-80-bronze-power-supply?variant=52486323437939",
+        "price": 2595,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-mag-550w-a550bn-80-bronze-power-supply?variant=50644185776426",
+        "price": 2850,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-990-pro-m-2-1tb-pcie-gen-4-0-x4-nvme-2-0-v7-v-nand-3bit-mlc-internal-solid-state-drive-ssd-mz-v9p1t0bw?variant=44212177797413",
+        "price": 18970,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-990-pro-1tb-pcie-4-0-nvme-m-2-ssd-mz-v9p1t0bw?variant=42866426413215",
+        "price": 17995,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-1tb-990-pro-nvme-m-2-solid-state-drive?variant=46449298178346",
+        "price": 17000,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/samsung-990-pro-1tb-nvme-m-2-solid-state-drive?variant=45939906150571",
+        "price": 11805,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-990-pro-ssd-2tb-gen-4-0-x4-nvme-internal-solid-state-drive-ssd-mz-v9p2t0bw?variant=44361539060005",
+        "price": 36590,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-990-pro-2tb-pcie-4-0-nvme-m-2-ssd-mz-v9p2t0bw?variant=44437207810207",
+        "price": 33850,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-2tb-990-pro-m-2-pcie-nvme-solid-state-drive?variant=47323570143530",
+        "price": 29000,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/kingston-nv3-pcie-4-0-nvme-m-2-internal-desktop-and-laptop-ssd-1tb-snv3s-1000g-2tb-snv3s-2000g?variant=49984001114405",
+        "price": 10850,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/kingston-500gb-nv3-m-2-2280-pcie-4-0-nvme-ssd-snv3s-500g?variant=47086863810719",
+        "price": 10850,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/kingston-1tb-nv3-m-2-pcie-nvme-solid-state-drive?variant=49437855252778",
+        "price": 10200,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/kingston-nv3-1tb-pcie-4-0-m-2-nvme-solid-state-drive?variant=44736011272363",
+        "price": 11445,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/kingston-nv3-pcie-4-0-nvme-m-2-internal-desktop-and-laptop-ssd-1tb-snv3s-1000g-2tb-snv3s-2000g?variant=49984001147173",
+        "price": 20970,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/kingston-500gb-nv3-m-2-2280-pcie-4-0-nvme-ssd-snv3s-500g?variant=47086863843487",
+        "price": 18995,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/kingston-2tb-nv3-m-2-pcie-nvme-solid-state-drive?variant=49681637277994",
+        "price": 19500,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/kingston-nv3-2tb-pcie-4-0-m-2-nvme-snv3s-solid-state-drive?variant=44970637918379",
+        "price": 22345,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/kingston-nv3-m-2-500gb-nvme-pcie-4-0-ssd-snv3s-500g?variant=49984092799269",
+        "price": 6690,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/kingston-500gb-nv3-m-2-2280-pcie-4-0-nvme-ssd-snv3s-500g?variant=47086863777951",
+        "price": 7695,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/kingston-500gb-nv3-m-2-pcie-nvme-solid-state-drive?variant=49681621713194",
+        "price": 6350,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/kingston-nv3-500gb-pcie-4-0-m-2-nvme-solid-state-drive?variant=44749279166635",
+        "price": 2242,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-990-evo-plus-m-2-1tb-nvme-pcie-4-0-ssd-mz-v9s1t0bw?variant=50258572083493",
+        "price": 15350,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-990-evo-plus-pcie-4-0-x4-5-0-x2-nvme-m-2-ssd-1tb-2tb-4tb?variant=52072586477939",
+        "price": 14995,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-1tb-990-evo-plus-gen4-nvme-solid-state-drive?variant=49608672969002",
+        "price": 16000,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/samsung-990-evo-plus-1tb-nmve-m-2-solid-state-drive?variant=45756083339435",
+        "price": 6710,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-990-evo-plus-m-2-2tb-nvme-pcie-4-0-ssd-mz-v9s2t0bw?variant=50258594595109",
+        "price": 28750,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-990-evo-plus-pcie-4-0-x4-5-0-x2-nvme-m-2-ssd-1tb-2tb-4tb?variant=52072586510707",
+        "price": 28750,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-2tb-990-evo-plus-gen4-nvmeᵀᴹ-solid-state-drive?variant=49609194832170",
+        "price": 28000,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/samsung-990-evo-plus-2tb-nvme-m-2-solid-state-drive?variant=45939906379947",
+        "price": 8850,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-9100-pro-m-2-nvme-ssd-pcie-5-0-x4-1tb-mz-vap1t0bw-2tb-mz-vap2t0bw?variant=50470075629861",
+        "price": 16995,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-9100-pro-pcie-5-0-x4-nvme-m-2-ssd-1tb-2tb-4tb-mz-vap1t0bw-mz-vap2t0bw-mz-vap4t0bw?variant=52520049541491",
+        "price": 16995,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-9100-pro-1tb-nvme-m-2-solid-state-drive?variant=50214200410410",
+        "price": 18000,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-9100-pro-m-2-nvme-ssd-pcie-5-0-x4-1tb-mz-vap1t0bw-2tb-mz-vap2t0bw?variant=50470075662629",
+        "price": 30250,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-9100-pro-pcie-5-0-x4-nvme-m-2-ssd-1tb-2tb-4tb-mz-vap1t0bw-mz-vap2t0bw-mz-vap4t0bw?variant=52520049574259",
+        "price": 28450,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-9100-pro-2tb-nvme-m-2-solid-state-drive?variant=50214207914282",
+        "price": 30000,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/kingston-a400-ssd-960gb-2-5-sata-iii-sa400s37-960g?variant=39346027626581",
+        "price": 10995,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/kingston-a400-480gb-sata-3-2-5-internal-ssd-sa400s37-480g?variant=52622176747891",
+        "price": 10495,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/kingston-a400-sata-2-5-960gb-solid-state-drive?variant=50855316685098",
+        "price": 9900,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/samsung-870-evo-ssd-500gb-mz-77e500bw?variant=32997618483285",
+        "price": 12390,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/samsung-870-evo-500gb-sata-iii-2-5-ssd-mz-77e500bw?variant=42461983899807",
+        "price": 12050,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/samsung-500gb-870-evo-solid-state-drive?variant=44770600780074",
+        "price": 12500,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/seagate-2tb-barracuda-st2000dm008-sata-6-gb-s?variant=23103514476629",
+        "price": 9240,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/seagate-barracuda-2tb-256mb-cache-sata-6-0gb-s-3-5-inch-internal-hard-drive-st2000dm008?variant=42664097939615",
+        "price": 9050,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/seagate-barracuda-2tb-3-5-hard-drive-st2000dm008?variant=44770605302058",
+        "price": 10250,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-b850-aorus-elite-wifi7-4-d5-atx-am5?variant=50080236896549",
+        "price": 16170,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-b850-aorus-elite-wifi7-amd-am5-ddr5-gaming-motherboard?variant=52331044962675",
+        "price": 16150,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-b850-aorus-elite-wifi7-ice-4-d5-atx-am5?variant=50080311869733",
+        "price": 16790,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-b850-aorus-elite-wifi7-ice-amd-am5-ddr5-gaming-motherboard?variant=52331012784499",
+        "price": 17250,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-b550-a-pro-am4-motherboard?variant=32696558026837",
+        "price": 7295,
+        "available": false
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-b550-a-pro-amd-motherboard?variant=42560276856991",
+        "price": 7295,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/msi-b550-a-pro-socket-am4-ddr4-motherboard?variant=42411741610155",
+        "price": 7437,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-b650m-mortar-wifi-ddr5-am5-motherboard?variant=43733719646501",
+        "price": 12950,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-mag-b650m-mortar-wifi-matx-motherboard?variant=47665042129194",
+        "price": 13150,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/msi-b650m-mortar-wifi-socket-am5-ddr5-motherboard?variant=42683277443243",
+        "price": 13750,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-b650-eagle-ax-am5-motherboard?variant=47868514402597",
+        "price": 11095,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-b650-eagle-ax-am5-ddr5-gaming-motherboard?variant=44938219290783",
+        "price": 11050,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-b650m-gaming-wifi-ddr5-matx-am5-motherboard?variant=50317287784741",
+        "price": 9170,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-b650m-gaming-wifi-matx-motherboard?variant=52374960079146",
+        "price": 8100,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-pro-h610m-e-ddr4-lga-1700-motherboard?variant=40269302300757",
+        "price": 4485,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-pro-h610m-e-ddr4-micro-atx-motheboard?variant=46036304363818",
+        "price": 4250,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/msi-pro-h610m-e-socket-lga-1700-ddr4-motherboard?variant=42128929161387",
+        "price": 4760,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-a520m-k-v2-am4-motherboard?variant=47516307489061",
+        "price": 3455,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/gigabyte-a520m-k-v2-micro-atx-motherboard?variant=49591677321514",
+        "price": 3050,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-b550m-k-ultra-durable-am4-motherboard?variant=52537499484453",
+        "price": 4765,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-b550m-k-ultra-durable-motherboard?variant=43101601333407",
+        "price": 4650,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-a520i-ac-am4-motherboard?variant=32924071395413",
+        "price": 7340,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-a520i-ac-mini-itx-ultra-durable-ddr4-amd-motherboard?variant=67417205080435",
+        "price": 7295,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/gigabyte-a520i-ac-wifi-mini-itx-socket-am4-ddr4-motherboard-1?variant=40014058520747",
+        "price": 6095,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-b650i-ax-am5-motherboard?variant=48098901295397",
+        "price": 10740,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-b650i-ax-amd-am5-ddr5-ultra-durable-motherboard?variant=44894108614815",
+        "price": 10095,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-coreliquid-a13-240-white-liquid-cooler?variant=50317515489573",
+        "price": 3695,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-mag-coreliquid-a13-240-cpu-liquid-cooler-black?variant=52424324284787",
+        "price": 3595,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-mag-coreliquid-a13-240-all-in-one-cpu-cooler-fan-white?variant=50033439539498",
+        "price": 3750,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/msi-mag-coreliquid-a13-240-cpu-liquid-cooler-white?variant=44849936695467",
+        "price": 3562,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-coreliquid-a13-240-black-liquid-cooler?variant=50228888830245",
+        "price": 3570,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-mag-coreliquid-a13-240-cpu-liquid-cooler-black?variant=52424324252019",
+        "price": 3495,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-mag-coreliquid-a13-240-all-in-one-cpu-cooler-fan-black?variant=50033435771178",
+        "price": 3750,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/msi-mag-coreliquid-a13-240-cpu-liquid-cooler-black?variant=44849935057067",
+        "price": 3333.33,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/aoc-22b40hm-71-21-5-va-120hz-fhd-1ms-vga-hdmi-monitor-wall-vesa-mountable?variant=52893343940901",
+        "price": 3790,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/aoc-21-5-22b40hm-71-120hz-monitor-black?variant=52467201638698",
+        "price": 3600,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-pro-mp225-e12vl-21-45-va-120hz-fhd-1920x1080-1ms-mprt-4ms-gtg-adaptive-sync-business-productivity-monitor-with-tilt-adjustment?variant=52375795040549",
+        "price": 3895,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-21-5-pro-mp225-e12vl-1920x1080-120hz-monitor-black?variant=52467194790186",
+        "price": 3800,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-245f-x24-23-8-ips-240hz-fhd-1920x1080-0-5ms-gtg-min-rapid-flat-gaming-monitor-with-tilt-adjustment?variant=51773499080997",
+        "price": 6670,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-mag-245f-x24-23-8-fhd-1920x1080-240hz-0-5ms-gtg-min-rapid-ips-flat-gaming-monitor-with-tilt-adjustment?variant=62292408172915",
+        "price": 6450,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/msi-23-8-mag-245f-x24-240hz-ips-gaming-monitor-black?variant=52118884024618",
+        "price": 6700,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/msi-mag-245f-x24-23-8-240hz-fhd-rapid-ips-monitor?variant=46166259794091",
+        "price": 6608,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-mag-275qf-e20-27-ips-200hz-wqhd-2560x1440-0-5ms-gtg-rapid-gaming-monitor-with-tilt-adjustment?variant=52271453798693",
+        "price": 11540,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-mag-275qf-e20-27-wqhd-2560x1440-200hz-0-5ms-gtg-rapid-ips-gaming-monitor-with-tilt-adjustment?variant=62674486329715",
+        "price": 11495,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/aoc-u27g4-27-ips-fhd-320hz-uhd-160hz-dual-mode-3840x2160-pivot-monitor?variant=52749194297637",
+        "price": 16985,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/aoc-u27g4-71-27-uhd-3840x2160-dual-mode-fhd-320hz-or-uhd-160hz-0-5ms-mprt-adaptive-sync-fast-ips-gaming-monitor-with-tilt-pivot-swivel-height-adjustment-black-red?variant=62157375832435",
+        "price": 17095,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-k120-usb-keyboard?variant=1070907457541",
+        "price": 445,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-k120-plug-and-play-usb-gamng-keyboard?variant=36648735146143",
+        "price": 475,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-k120-plug-and-play-usb-keyboard?variant=45322346987818",
+        "price": 540,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/logitech-k120-ergonomic-desktop-usb-adjustable-typing-angle-spill-resistant-design-full-sized-with-numpad-wired-keyboard?variant=39933373743275",
+        "price": 345,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-k270-wireless-keyboard?variant=1070914928645",
+        "price": 1075,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/logitech-k270-wireless-keyboard-black?variant=32679044874303",
+        "price": 995,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-m100r-optical-usb-wired-mouse?variant=1075788152837",
+        "price": 317,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/logitech-m100r-corded-mouse?variant=42610648383659",
+        "price": 236.67,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-m221-silent-charcoal-blue-red?variant=39373844578389",
+        "price": 630,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-m221-silent-wireless-mouse-charcoal?variant=37486135902367",
+        "price": 615,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-m221-silent-wireless-mouse-charcoal?variant=44770582692138",
+        "price": 760,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-m331-silent-plus-black-blue-red?variant=39482513784917",
+        "price": 895,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-m331-silent-plus-wireless-mouse-black?variant=33380563517575",
+        "price": 896,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-m331-silent-plus-wireless-mouse-black?variant=46079221661994",
+        "price": 1070,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-g102-lightsync-gaming-mouse-black-white?variant=32706116649045",
+        "price": 940,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-g102-lightsync-gaming-mouse-black?variant=34598276858015",
+        "price": 941,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-g102-lightsync-rgb-gaming-mouse-black?variant=44770583249194",
+        "price": 1060,
+        "available": false
+      },
+      {
+        "url": "https://easypc.com.ph/products/logitech-g102-lightsync-gaming-mouse-black?variant=45939906085035",
+        "price": 970,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-g304-lightspeed-wireless-gaming-mouse?variant=32706112946261",
+        "price": 1610,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-white?variant=35848365441183",
+        "price": 1599,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-g304-lightspeed-wireless-mouse-white?variant=46073984155946",
+        "price": 1780,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-h111-stereo-headset?variant=8500512227381",
+        "price": 445,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-h111-stereo-headset?variant=42956513116319",
+        "price": 465,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/logitech-h111-stereo-headset?variant=40518511165611",
+        "price": 375,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-h390-usb-computer-headset-w-noise-cancelling-mic?variant=32232736260181",
+        "price": 1590,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-h390-usb-computer-headset?variant=37127264862367",
+        "price": 1295,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-h390-usb-w-mic-headset?variant=45322316120362",
+        "price": 1980,
+        "available": true
+      },
+      {
+        "url": "https://easypc.com.ph/products/logitech-h390-digital-stereo-sound-noise-cancelling-mic-crystal-clear-audio-and-handy-in-line-control-usb-headset?variant=32487843463231",
+        "price": 1768,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/logitech-g335-black-gaming-headset?variant=39490985656405",
+        "price": 3045,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/logitech-g335-wired-gaming-headset-black?variant=40622733197471",
+        "price": 2995,
+        "available": true
+      },
+      {
+        "url": "https://pcx.com.ph/products/logitech-g335-wired-gaming-headset-black?variant=48047517401386",
+        "price": 3795,
+        "available": false
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-rtx-5070-12gb-ventus-2x-oc-graphics-card?variant=50403334783269",
+        "price": 59430,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-geforce-rtx-5070-12gb-ventus-2x-oc-graphics-card-black?variant=52486343098739",
+        "price": 59995,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/msi-rtx-5060-ventus-2x-black-8gb-oc-912-v537-017?variant=50528299090213",
+        "price": 32275,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/msi-geforce-rtx-5060-8gb-gddr7-ventus-2x-oc-graphics-card?variant=52602148880755",
+        "price": 32995,
+        "available": true
+      }
+    ],
+    [
+      {
+        "url": "https://dynaquestpc.com/products/gigabyte-rtx-5070-windforce-oc-sff-12gb-gv-n5070wf3oc-12gd-graphics-card?variant=50298124370213",
+        "price": 59180,
+        "available": true
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/gigabyte-geforce-rtx-5070-windforce-oc-sff-12gb-graphics-card?variant=52441701450099",
+        "price": 57995,
+        "available": true
+      }
+    ]
+  ]
+}

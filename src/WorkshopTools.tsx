@@ -1,6 +1,8 @@
+import { memoryGB } from "./memory.ts";
 import { useState } from "react";
-import { Bookmark, Link2, Undo2, Redo2, X, GraduationCap } from "lucide-react";
-import { catalog, requiredKeys, keys, money, type Build, type Key } from "./catalog";
+import { completeBuild } from "./recommend";
+import { Sparkles, Bookmark, Link2, Undo2, Redo2, X, GraduationCap } from "lucide-react";
+import { availableCatalog as catalog, requiredKeys, keys, money, type Build, type Key } from "./catalog";
 import { encodeParts, sharePrefix } from "./buildSession";
 import { check } from "./check";
 import { benchmark } from "./benchmarks";
@@ -27,7 +29,9 @@ export function Share({pc}: {pc: Build}) {
 }
 
 const tourKey = "yorforge.tour.v1";
-export function BuilderTools({pc, undo, redo, select, review, saved}: {
+type Completion=ReturnType<typeof completeBuild>;
+export function BuilderTools({pc, undo, redo, select, review, saved, budget, apply}: {
+  budget:number; apply:(next:Build)=>void;
   pc: Build; undo?: () => void; redo?: () => void; select: (k: Key) => void;
   review: () => void; saved: boolean;
 }) {
@@ -35,12 +39,18 @@ export function BuilderTools({pc, undo, redo, select, review, saved}: {
     try { return !localStorage.getItem(tourKey) && !Object.keys(pc).length; } catch { return false; }
   });
   const next = requiredKeys(pc).find(k => !pc[k]);
+  const [open,preview]=useState(false);
+  const [result,update]=useState<Completion>();
   function finish() {
     setTour(false);
     try { localStorage.setItem(tourKey,"done"); } catch { /* optional */ }
   }
   return <section className="work-tools" aria-label="Build tools">
     <div>
+      {next && <button className="complete-action" aria-expanded={open}
+        onClick={()=>{update(open ? undefined : completeBuild(pc,budget));preview(!open);finish()}}>
+        <Sparkles size={16}/> Auto Complete My Build
+      </button>}
       <button disabled={!undo} onClick={undo}><Undo2 /> Undo</button>
       <button disabled={!redo} onClick={redo}><Redo2 /> Redo</button>
       <button aria-expanded={tour} onClick={() => tour ? finish() : setTour(true)}>
@@ -48,9 +58,25 @@ export function BuilderTools({pc, undo, redo, select, review, saved}: {
       </button>
       <span><Bookmark /> {saved ? "Autosave on" : "Session only"}</span>
     </div>
+    {open && next && result && <section className="completion-preview" aria-live="polite">
+      {result.pc ? <>
+        <strong>Keep your selections and add {result.added.length} {result.added.length===1?"part":"parts"}</strong>
+        <p>Low-cost compatible options for the empty slots. No performance target is assumed.</p>
+        {result.added.map(k=>{
+          const part=result.pc[k];
+          if(!part) return null;
+          return <div key={k}><small>{part.category}</small><div>{part.brand} {part.name} · {part.color}</div><b>{money(part.price)}</b></div>;
+        })}
+        {!result.pc.gpus && <p>Uses the processor’s integrated graphics.</p>}
+        {result.warnings.map(w=><p className="text-amber-200" key={w}>{w}</p>)}
+        <p>Adding {money(result.extra)} · <b>{money(result.total)} total</b>{budget>0 && " · "+money(budget-result.total)+" left"}</p>
+        <button className="primary" onClick={()=>{preview(false);apply(result.pc)}}>Apply missing parts</button>
+      </> : <p>{result.error}</p>}
+      <button onClick={()=>preview(false)}>Cancel</button>
+    </section>}
     {tour && <div className="tour-step">
       <div aria-live="polite">
-        <b>{next ? "Step " + (1 + Object.keys(pc).length) + " of " + requiredKeys(pc).length + " · " + catalog[next][0].category : "Review your PC"}</b>
+        <b>{next ? "Step " + (1 + requiredKeys(pc).filter(k=>pc[k]).length) + " of " + requiredKeys(pc).length + " · " + catalog[next][0].category : "Review your PC"}</b>
         <p>{!next ? "Check the fit and power report, then open your PC in 3D." :
           !pc.cpus ? "Start with the processor. Choose a card below and press Select. You can undo any pick." :
           next === "gpus" ? "Choose a graphics card for your games or apps. Tap a product photo for details." :
@@ -66,7 +92,6 @@ export function BuilderTools({pc, undo, redo, select, review, saved}: {
 export function Upgrades({pc, apply}: {pc: Build; apply: (b: Build) => void}) {
   const [budget, setBudget] = useState("15000");
   const base = benchmark(pc.gpus);
-  const ram = pc.ram!.specs;
   const ceiling = Math.max(0, Number(budget));
   const gpu = catalog.gpus.flatMap(card => {
     const fps = benchmark(card)?.raster[1];
@@ -78,7 +103,7 @@ export function Upgrades({pc, apply}: {pc: Build; apply: (b: Build) => void}) {
   const memory = catalog.ram.flatMap(part => {
     const extra = part.price - pc.ram!.price;
     const gain = part.specs.sticks * part.specs.GB;
-    return gain > ram.sticks*ram.GB && extra <= ceiling ? [{part, extra, gain, next: {...pc,ram:part}}] : [];
+    return gain > memoryGB(pc.ram!) && extra <= ceiling ? [{part, extra, gain, next: {...pc,ram:part}}] : [];
   }).sort((a,b) => a.extra-b.extra || b.gain-a.gain);
   const fits = ({next}: {next: Build}) => {
     const result = check(next);

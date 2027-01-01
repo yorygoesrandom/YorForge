@@ -6,7 +6,7 @@ test("GPU references match model and VRAM or explicitly lack measurements", () =
   const missing=catalog.gpus.filter(p=>!benchmark(p));
   assert.deepEqual(missing.map(p=>p.name),["GT 1030 AERO ITX 4GD4 OC 4GB DDR4","RTX 3050 WINDFORCE OC V2 6GB"]);
   const refs = catalog.gpus.map(benchmark).filter(Boolean);
-  assert.equal(new Set(refs.map((b) => b.model)).size, 10);
+  assert.equal(new Set(refs.map((b) => b.model)).size, 12);
   for (const ref of refs)
     for (const row of [ref.raster, ref.rt]) {
       assert.equal(row.length, 3);

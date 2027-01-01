@@ -1,0 +1,98 @@
+{
+  "dq-52671952421157": {
+    "model": "Core i5-12400F",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50569294414117": {
+    "model": "Core i5-12400",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-51450530332965": {
+    "model": "Core i5-13400",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/230495/intel-core-i513400-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-49971564708133": {
+    "model": "Core Ultra 9 285K",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-49962337239333": {
+    "model": "Core Ultra 7 265KF",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50238096146725": {
+    "model": "Core Ultra 5 245K",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50238260871461": {
+    "model": "Core Ultra 9 285",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241061/intel-core-ultra-9-processor-285-36m-cache-up-to-5-60-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50489396396325": {
+    "model": "Core Ultra 5 225",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50489401311525": {
+    "model": "Core Ultra 5 225F",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50489407078693": {
+    "model": "Core Ultra 7 265",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241068/intel-core-ultra-7-processor-265-30m-cache-up-to-5-30-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50489415303461": {
+    "model": "Core Ultra 7 265F",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241064/intel-core-ultra-7-processor-265f-30m-cache-up-to-5-30-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50528540262693": {
+    "model": "Core i5-14400",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-51044076323109": {
+    "model": "Core i7-14700",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-51045641584933": {
+    "model": "Core i3-14100",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-52257279770917": {
+    "model": "Core i7-14700F",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
+    "checked": "2026-12-29"
+  },
+  "dq-50238167941413": {
+    "model": "Core Ultra 5 245KF",
+    "status": "Launched",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+    "checked": "2026-12-29"
+  }
+}

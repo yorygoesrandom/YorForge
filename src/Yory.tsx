@@ -58,7 +58,7 @@ export function PartTip({ build, category }: { build: Build; category: Key }) {
         card.length +
         " mm for your graphics card, plus room for cables."
       : "Check the board size, GPU clearance and cooler mounts.",
-    coolers: box
+    coolers: box?.sideRadiators ? "Use a 240 mm side radiator or an air cooler up to " + box.coolerMM + " mm tall." : box
       ? "Air cooler limit · " +
         box.coolerMM +
         " mm. Top radiator sizes · " +
@@ -67,7 +67,7 @@ export function PartTip({ build, category }: { build: Build; category: Key }) {
           : "unverified") +
         "."
       : "Check socket support and case clearance before choosing a cooler.",
-    fans: build.cases?.name === "Sky Two"
+    fans: box?.sideRadiators ? "The bottom fan draws air in. Leave the top bracket free for a SATA drive." : build.cases?.name === "Sky Two"
       ? "Your SKY TWO draws air from the side and below the graphics card. Keep the rear fan blowing out."
       : "Check the mount size and fan count. Plan an intake path and an exhaust path.",
   };

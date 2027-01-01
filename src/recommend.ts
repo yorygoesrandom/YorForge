@@ -1,8 +1,14 @@
+import { factoryFans, factoryOptions, isFactory } from "./factoryFans.ts";
+import { includedCooler, bundledCoolers, isIncluded } from "./includedCoolers.ts";
+import { gpuLimit, supplyFits } from "./hardware.ts";
+import { cpuMemory, memoryGB, resolveMemory } from "./memory.ts";
+import { resolveStorage } from "./drives.ts";
 import { profiles } from "./profiles.ts";
+import { accessoryId, isCurrentCandidate } from "./lifecycle.ts";
 import desk from "./data/desk.json" with {type:"json"};
 import { balance } from "./balance.ts";
 import { benchmark, resolutions, referenceLeader } from "./benchmarks.ts";
-import { availableCatalog as catalog, hasGraphics, keys, type Key, type Build, type Part } from "./catalog.ts";
+import { availableCatalog as catalog, gpuFamily, arcPreviews, hasGraphics, keys, type Key, type Build, type Part } from "./catalog.ts";
 import { check } from "./check.ts";
 
 export const workloads = {
@@ -47,12 +53,15 @@ export const defaults = {
   locks: {} as Partial<Record<Key,string>>,
   budget: 100000,
   peripherals: false,
+  separateInputs: false,
+  accessories: {} as Partial<Record<AccessoryType, string>>,
   resolution: "1440p",
   render: "Raster",
   use: "Gaming" as keyof typeof workloads,
   cpu: "Any",
   gpu: "Any",
   cooling: "Any",
+  caseFans: "Any",
   size: "Any",
   finish: "Mixed",
   lighting: "Any",
@@ -78,8 +87,11 @@ export function spendingPlan(q: Preferences) {
   return { cpu, gpu: 100 - cpu, integrated };
 }
 
-type PC = Omit<Required<Build>, "gpus"> & Pick<Build, "gpus">;
+import {wireless} from "./adapters.ts";
+type PC = Omit<Required<Pick<Build,Key>>, "gpus"> & Pick<Build, "gpus">;
 const tiers = {
+  "B570": 0.9,
+  "B580": 1.1,
   "1030": 0.1,
   "3050": 0.65,
   "5050": 1,
@@ -95,11 +107,33 @@ const tiers = {
 const size = (p: PC["storage"]) =>
   parseFloat(p.specs.capacity) * (p.specs.capacity.includes("TB") ? 1000 : 1);
 const storageTier = (p: PC["storage"]) => Math.round(Math.log2(size(p)) * 4);
-const memory = (p: PC["ram"]) => p.specs.GB * p.specs.sticks;
+const memory = memoryGB;
 const cheap = (a: Part, b: Part) => a.price - b.price;
-function findSeeds(request: Preferences) {
-  const bundles = desk.filter(p=>p.type==="Monitor").flatMap(m=>desk.filter(p=>p.type!=="Monitor").map(k=>({items:[m,k],price:m.price+k.price}))).sort((a,b)=>a.price-b.price);
-  const reserve = request.peripherals ? bundles[0].price : 0;
+export type AccessoryType = "Monitor" | "Keyboard + mouse" | "Keyboard" | "Mouse" | "Headset";
+export function accessoryOptions(type: AccessoryType) {
+  return desk.filter(p => p.type === type && isCurrentCandidate({id:accessoryId(p.source)})).sort((a,b) => a.price-b.price);
+}
+
+export function accessoryBundles(q: Preferences) {
+  if (!q.peripherals) return [];
+  const types: AccessoryType[] = q.separateInputs
+    ? ["Monitor","Keyboard","Mouse"] : ["Monitor","Keyboard + mouse"];
+  if (q.accessories.Headset) types.push("Headset");
+  let sets: (typeof desk)[] = [[]];
+  for (const type of types) {
+    const selected = q.accessories[type];
+    const choices = accessoryOptions(type).filter(p =>
+      (!selected || p.name === selected) &&
+      !(q.accessories.Headset && p.includesHeadset));
+    sets = sets.flatMap(items => choices.map(p => [...items,p]));
+  }
+  return sets.map(items => ({items,price:items.reduce((sum,p)=>sum+p.price,0)}))
+    .sort((a,b)=>a.price-b.price);
+}
+
+function findSeeds(request: Preferences, manual?: Build) {
+  const bundles = accessoryBundles(request);
+  const reserve = request.peripherals ? (bundles[0]?.price ?? Infinity) : 0;
   const q = {...request,budget:request.budget-reserve};
   const match = (choice: string, value: string) =>
     choice === "Any" || choice === value;
@@ -109,28 +143,49 @@ function findSeeds(request: Preferences) {
   const pool = Object.fromEntries(keys.map(key=>[key,
     catalog[key].filter(p=>q.locks[key] === undefined || q.locks[key] === p.id)
   ])) as typeof catalog;
+  // Historical Arc prices are opt-in, including when the user locks a preview.
+  if (q.gpu === "Intel Arc" || arcPreviews.some(p => p.id === q.locks.gpus))
+    pool.gpus = arcPreviews.filter(p => !q.locks.gpus || p.id === q.locks.gpus);
+  if (q.locks.ram?.includes("~")) {
+    const locked=resolveMemory(q.locks.ram);
+    pool.ram=locked?.kits?.every(k=>catalog.ram.includes(k)) ? [locked] : [];
+  }
+  if (q.locks.storage?.includes("~")) {
+    const locked = resolveStorage(q.locks.storage);
+    pool.storage = locked ? [locked] : [];
+  }
+  // A manual build has no workload target. Keep exact items, including saved
+  // bundles and historical listings, but only source new parts from the active pool.
+  if (manual) {
+    for (const key of keys)
+      if (manual[key]) Object.assign(pool,{[key]:[manual[key]]});
+  }
   const floor = requirements(q);
   const processors = pool.cpus.filter((p) => p.specs.cores >= floor.cores && match(q.cpu, p.brand));
   const cards = pool.gpus.filter((p) =>
     (!p.name.startsWith("GT 1030") || (["Office & school","Programming"].includes(q.use) && !floor.vram)) &&
-    p.specs.GB >= floor.vram && match(q.gpu, p.name.includes("RX ") ? "AMD" : "NVIDIA"),
+    p.specs.GB >= floor.vram && match(q.gpu, gpuFamily(p)),
   );
   const cases = pool.cases.filter((p) =>
-    match(q.size, p.specs.formats.includes("ATX") ? "ATX" : "Compact"),
+    q.size === "Mini-ITX" ? !!p.specs.maxPsuMM : match(q.size, p.specs.formats.includes("ATX") ? "ATX" : "Compact"),
   );
   const coolers = pool.coolers.filter((p) => match(q.cooling, p.specs.type));
   const ram = pool.ram.filter(p => memory(p) >= floor.ram).sort(cheap),
-    storage = pool.storage.filter(p => size(p) >= floor.storage).sort(cheap),
-    fans = [...pool.fans].sort(cheap),
+    storage = pool.storage.filter(p => !!manual?.storage || size(p) >= floor.storage && (p.specs.interface !== "SATA HDD" || q.locks.storage === p.id)).sort(cheap),
+    fans = q.caseFans === "Factory only" ? [] : [...pool.fans].sort(cheap),
     power = [...pool.psus].sort(cheap);
   const base: PC[] = [];
   let minimum = Infinity;
   // Cache compatible board, memory and enclosure combinations shared by CPU families.
   type Platform = Pick<PC, "motherboards" | "ram" | "cases" | "coolers">;
   const cache = new Map<string, Platform[]>();
-  for (const cpus of storage.length && fans.length ? processors : []) {
+  for (const cpus of storage.length ? processors : []) {
     const c = cpus.specs;
-    if (!cache.has(c.family)) {
+    const bundled = includedCooler(cpus);
+    const stock = bundled && ["Any","Air","Included"].includes(q.cooling) &&
+      (!q.locks.coolers || q.locks.coolers === bundled.id) ? bundled : undefined;
+    const cacheKey = c.family + (stock?.id ?? "");
+    if (!cache.has(cacheKey)) {
       const platforms: Platform[] = [];
       for (const motherboards of pool.motherboards) {
         const m = motherboards.specs;
@@ -138,18 +193,18 @@ function findSeeds(request: Preferences) {
         const kit = ram.find(
           (p) =>
             p.specs.DDR === m.DDR &&
-            memory(p) <= m.maxGB &&
+            memory(p) <= Math.min(m.maxGB,cpuMemory(cpus) ?? Infinity) &&
             p.specs.sticks <= m.slots,
         );
         if (!kit) continue;
         for (const box of cases) {
           if (!box.specs.formats.includes(m.format)) continue;
-          const cooler = coolers
+          const cooler = (stock ? [stock,...coolers] : coolers)
             .filter(
               (p) =>
                 p.specs.sockets.includes(c.socket) &&
                 (p.specs.radiator
-                  ? box.specs.topRadiators.includes(p.specs.radiator)
+                  ? (box.specs.sideRadiators ?? box.specs.topRadiators).includes(p.specs.radiator)
                   : p.specs.height! <= box.specs.coolerMM),
             )
             .sort(cheap)[0];
@@ -162,25 +217,32 @@ function findSeeds(request: Preferences) {
             });
         }
       }
-      cache.set(c.family, platforms);
+      cache.set(cacheKey, platforms);
     }
     const allowIntegrated = !q.locks.gpus && hasGraphics(cpus) && ["Any","Integrated"].includes(q.gpu) &&
       floor.vram === 0;
     for (const gpus of allowIntegrated ? [undefined,...cards] : cards) {
       let lowest = Infinity,
         seed: PC | undefined;
-      for (const platform of cache.get(c.family)!) {
+      for (const platform of cache.get(cacheKey)!) {
         if (gpus && platform.cases.specs.gpuMM < gpus.specs.length) continue;
+        const stockFans = factoryFans(platform.cases);
+        const fanChoice = stockFans && q.caseFans !== "Extra kit" &&
+          (!q.locks.fans || q.locks.fans === stockFans.id) ? stockFans : fans[0];
+        if (!fanChoice) continue;
         const parts = {
           ...platform,
+          ...(manual ? wireless(manual) : {}),
+          ...(manual?.desk ? {desk:manual.desk} : {}),
           cpus,
           ...(gpus ? {gpus} : {}),
           storage: storage[0],
-          fans: fans[0],
+          fans: fanChoice,
         };
         const watts = Object.values(parts).reduce((s, p) => s + p.watts, 0);
         const psus = power.find(
           (p) =>
+            supplyFits(platform.cases.specs,p,gpus) &&
             p.specs.output >= Math.max(gpus?.specs.recommendedPSU ?? 0, watts * 1.25),
         );
         if (!psus) continue;
@@ -200,6 +262,29 @@ function findSeeds(request: Preferences) {
     }
   }
   return {motherboards:pool.motherboards, q, bundles, reserve, base, minimum, ram, storage, fans, cases, coolers, power};
+}
+
+export function completeBuild(current:Build, limit:number) {
+  const report=check(current);
+  if(report.errors.length) return {error:report.errors[0]};
+  if(report.ok) return {error:"All required parts are already selected."};
+  const locks=Object.fromEntries(keys.filter(k=>current[k]).map(k=>[k,current[k]!.id]));
+  const {base,minimum}=findSeeds({
+    ...defaults,locks,use:"Office & school",budget:limit || Infinity,
+    gpu:!current.gpus && hasGraphics(current.cpus) ? "Integrated" : "Any"
+  },current);
+  if(!Number.isFinite(minimum))
+    return {error:"No compatible completion found with these parts and the recommended power headroom. Review compatibility or change a selection."};
+  if(limit && minimum>limit)
+    return {error:"The lowest compatible total found is ₱"+minimum.toLocaleString("en-PH")+
+      ". Increase the budget by ₱"+(minimum-limit).toLocaleString("en-PH")+" or choose cheaper parts."};
+  const candidates=base.map(pc=>({pc,report:check(pc)}))
+    .sort((a,b)=>a.report.total-b.report.total || a.report.warnings.length-b.report.warnings.length);
+  const best=candidates.find(({pc,report})=>report.ok && (!limit || report.total<=limit) &&
+    keys.every(k=>!current[k] || current[k]?.id===pc[k]?.id));
+  if(!best) return {error:"Could not preserve every selection. Your build is unchanged."};
+  return {pc:best.pc,added:keys.filter(k=>!current[k] && best.pc[k]),total:best.report.total,
+    extra:best.report.total-report.total,warnings:best.report.warnings};
 }
 
 export function minimumQuote(request: Preferences) {
@@ -237,7 +322,7 @@ function alternatives(request: Preferences, minimum: number, reserve: number) {
 export function upgradePotential(pc: PC) {
   const board = pc.motherboards.specs;
   const freeSlots = Math.max(0, board.slots - pc.ram.specs.sticks);
-  const capacityLeft = Math.max(0, board.maxGB - memory(pc.ram));
+  const capacityLeft = Math.max(0, Math.min(board.maxGB,cpuMemory(pc.cpus) ?? Infinity) - memory(pc.ram));
   const memoryPoints = capacityLeft === 0 ? 0 : Math.min(30, freeSlots * 15);
   const margin = pc.psus.specs.output - check(pc).recommended;
   const powerPoints = Math.min(30, Math.max(0, Math.floor(margin / 5)));
@@ -286,22 +371,23 @@ function explainParts(pc: PC, q: Preferences, report: ReturnType<typeof check>):
         ref + " reference FPS at " + q.resolution + " Ultra (" + q.render + ") contributes to its gaming rank. " :
         q.use === "Gaming" ? "No matching FPS benchmark, so the ranking uses GPU tier and memory. " :
         q.gpu !== "Any" ? "Matches your " + q.gpu + " graphics choice. " : "Provides dedicated graphics for " + q.use.toLowerCase() + ". ") +
+      (gpuFamily(gpu) === "Intel Arc" ? "Planning only. Verify Resizable BAR and application support. " : "") +
       gpu.specs.GB + " GB VRAM" + (floor.vram ? " meets the " + floor.vram + " GB minimum." : " provides dedicated space for textures and other graphics data."),
     motherboards: "Supports this CPU family on socket " + cpu.socket + " and DDR" + ram.DDR + " memory. " +
       (spare ? spare + " of " + board.slots + " memory slots remain free." : "All memory slots are occupied, so adding RAM requires replacing modules."),
     ram: memory(pc.ram) + " GB across " + ram.sticks + (ram.sticks === 1 ? " module" : " modules") +
       " for active applications. " + capacity(memory(pc.ram),ramTarget),
-    storage: pc.storage.specs.capacity + " NVMe for " + (q.use === "Gaming" ? "games and updates" : q.use === "Video editing" ? "footage and project files" : "applications and local files") +
+    storage: pc.storage.specs.capacity + " " + pc.storage.specs.interface + " for " + (q.use === "Gaming" ? "games and updates" : q.use === "Video editing" ? "footage and project files" : "applications and local files") +
       ". " + capacity(size(pc.storage),storageTarget),
     cases: "Fits the " + board.format + " board" + (gpu ? " with " +
-      Number((pc.cases.specs.gpuMM-gpu.specs.length).toFixed(1)) + " mm to spare along the GPU length" : " and the selected cooling layout") + "." +
+      Number((gpuLimit(pc.cases.specs,pc.psus)-gpu.specs.length).toFixed(1)) + " mm to spare along the GPU length" : " and the selected cooling layout") + "." +
       (q.finish === pc.cases.color ? " Matches your " + q.finish.toLowerCase() + " finish." : ""),
-    coolers: "Mounts on " + cpu.socket + (cooler.type === "Air" ? " without needing radiator space. " :
-      " and fits the case's top radiator mount. ") + report.plan.notes.coolers +
+    coolers: isIncluded(pc.coolers) ? "Included with this CPU at no extra cost for stock settings. " + report.plan.notes.coolers : "Mounts on " + cpu.socket + (cooler.type === "Air" ? " without needing radiator space. " :
+      pc.cases.specs.sideRadiators ? " and fits the side radiator mount. " : " and fits the case's top radiator mount. ") + report.plan.notes.coolers +
       (q.cooling !== "Any" ? ". Matches your cooling choice." : ""),
     psus: pc.psus.specs.output + " W " + (headroom ? "leaves " + headroom + " W above" : "matches") +
       " the " + report.recommended + " W recommendation for this configuration.",
-    fans: "Fits the case's airflow layout alongside the CPU cooler. " + report.plan.notes.fans + " · " + (pc.fans.specs.lighting === "None" ? "No fan lighting." : pc.fans.specs.lighting + " lighting."),
+    fans: isFactory(pc.fans) ? "No extra fan kit needed. " + report.plan.notes.fans : "Fits the case's airflow layout alongside the CPU cooler. " + report.plan.notes.fans + " · " + (pc.fans.specs.lighting === "None" ? "No fan lighting." : pc.fans.specs.lighting + " lighting."),
   };
   for (const key of keys) {
     const part = pc[key];
@@ -333,12 +419,13 @@ export function stretchOptions(q: Preferences, pc: PC, combined: number) {
       if (key==="ram") {
         before=memory(pc.ram); after=memory(next.ram); unit="GB RAM";
       } else if (key==="storage") {
+        if (next.storage.specs.interface === "SATA HDD") continue;
         before=size(pc.storage); after=size(next.storage); unit="GB SSD";
       } else if (key==="cpus") {
         if (q.cpu!=="Any" && part.brand!==q.cpu) continue;
         before=pc.cpus.specs.cores; after=next.cpus.specs.cores; unit="CPU cores";
       } else {
-        if (q.gpu!=="Any" && (part.name.includes("RX ")?"AMD":"NVIDIA")!==q.gpu) continue;
+        if (q.gpu!=="Any" && gpuFamily(part)!==q.gpu) continue;
         if (next.gpus!.specs.GB<pc.gpus!.specs.GB) continue;
         if (q.use==="Gaming") {
           before=fps(pc)??0; after=fps(next)??0;
@@ -408,8 +495,10 @@ export function recommend(request: Preferences) {
     const premium = index === 2;
     const penalty = q.priority==="Price" ? 0.002 : q.priority==="Performance" ? 0.00005 : index === 1 ? 0.00145 : premium ? 0.00009 : 0.00035;
     const score = new Map<string, number>();
+    // Include explicitly selected preview GPUs and composite storage lock IDs.
+    const scoring = { ...catalog, ram, fans:[...catalog.fans,...factoryOptions], coolers:[...catalog.coolers,...bundledCoolers], gpus: [...catalog.gpus, ...arcPreviews], storage };
     for (const key of keys)
-      for (const p of catalog[key]) {
+      for (const p of scoring[key]) {
         let points =
           (q.brand === p.brand ? 8 : 0) +
           (p.color === q.finish ? (key === "cases" ? 16 : 4) : 0);
@@ -435,7 +524,7 @@ export function recommend(request: Preferences) {
         if ("minimumPSU" in s) {
           const tier = p.name.startsWith("RTX 3050") && s.GB===6 ? 0.45 :
             tiers[
-              p.name.match(/\d{4}(?: Ti| XT)?/)?.[0] as keyof typeof tiers
+              p.name.match(/B5[78]0|\d{4}(?: Ti| XT)?/)?.[0] as keyof typeof tiers
             ] ?? 1;
           const fps = benchmark(p as PC["gpus"])?.[
             q.render === "Raster" ? "raster" : "rt"
@@ -450,7 +539,7 @@ export function recommend(request: Preferences) {
           points +=
             (q.use === "Gaming" ? 10 : 14) *
               Math.log2(
-                Math.min(s.GB * s.sticks, ramTarget * (premium ? 2 : 1)) / 8,
+                Math.min(memory(p as PC["ram"]), ramTarget * (premium ? 2 : 1)) / 8,
               ) +
             (s.sticks === 2 ? 3 : 0);
         if ("capacity" in s)
@@ -699,7 +788,7 @@ export function recommend(request: Preferences) {
           result.pc.gpus?.specs.GB !== results[0].pc.gpus?.specs.GB
           ? (result.pc.gpus ? (benchmark(result.pc.gpus)?.model ?? result.pc.gpus.name) + " " + result.pc.gpus.specs.GB + " GB" : "Integrated graphics") : false,
         memory(result.pc.ram) !== memory(results[0].pc.ram) && memory(result.pc.ram) + " GB RAM",
-        storageTier(result.pc.storage) !== storageTier(results[0].pc.storage) && result.pc.storage.specs.capacity + " SSD",
+        storageTier(result.pc.storage) !== storageTier(results[0].pc.storage) && result.pc.storage.specs.capacity + " " + result.pc.storage.specs.interface,
         result.pc.coolers.specs.type !== results[0].pc.coolers.specs.type && result.pc.coolers.specs.type + " cooling",
       ].filter(Boolean).join(" · "),
       cpuShare: Math.round(100 * result.pc.cpus.price /
@@ -767,12 +856,12 @@ function workloadFactors(pc: PC, q: Preferences) {
   const use=q.use;
   const [cpuWeight, gpuWeight, vramWeight, diskWeight, ramTarget, storageTarget] = activeProfile(q)?.weights ?? workloads[use];
   const cpuTarget = use === "Office & school" ? 6 : use === "Gaming" ? 8 : 16;
-  const model = pc.gpus?.name.match(/\d{4}(?: Ti| XT)?/)?.[0] as keyof typeof tiers;
+  const model = pc.gpus?.name.match(/B5[78]0|\d{4}(?: Ti| XT)?/)?.[0] as keyof typeof tiers;
   return [
     {label:"CPU cores",actual:pc.cpus.specs.cores,target:cpuTarget,weight:cpuWeight},
     {label:"GPU tier",actual:pc.gpus ? (model==="3050" && pc.gpus.specs.GB===6 ? 0.45 : tiers[model] ?? 1) : 0,target:7,weight:gpuWeight},
     {label:"VRAM (GB)",actual:pc.gpus?.specs.GB ?? 0,target:16,weight:vramWeight},
     {label:"RAM (GB)",actual:memory(pc.ram),target:ramTarget,weight:use === "Gaming" ? 10 : 14},
-    {label:"SSD (GB)",actual:size(pc.storage),target:storageTarget,weight:diskWeight},
+    {label:pc.storage.drives ? "Storage (GB)" : pc.storage.specs.interface === "SATA HDD" ? "HDD (GB)" : "SSD (GB)",actual:size(pc.storage),target:storageTarget,weight:diskWeight},
   ];
 }

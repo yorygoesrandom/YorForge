@@ -1,3 +1,4 @@
+import { supplyFits } from "./hardware.ts";
 import { availableCatalog as catalog, type Build } from "./catalog.ts";
 import { check } from "./check.ts";
 function shuffled<T>(items: readonly T[]) {
@@ -8,7 +9,7 @@ function shuffled<T>(items: readonly T[]) {
   }
   return copy;
 }
-export function randomBuild(previous?: Build): Required<Build> {
+export function randomBuild(previous?: Build): import("./catalog.ts").TowerBuild {
   const { cases, motherboards, cpus, ram, gpus, psus, fans, coolers, storage } =
     catalog;
   for (const box of shuffled(cases).filter(
@@ -43,11 +44,12 @@ export function randomBuild(previous?: Build): Required<Build> {
       const fit = check(partial);
       if (fit.errors.length || fit.warnings.length) continue;
       const supply = shuffled(psus).find(
-        (p) => p.specs.output >= fit.recommended,
+        (p) => p.specs.output >= fit.recommended && supplyFits(box.specs,p,gpu),
       );
       if (!supply) continue;
       const result = { ...partial, psus: supply };
-      if (check(result).ok) return result;
+      const final = check(result);
+      if (final.ok && !final.warnings.length) return result;
     }
   }
   throw new Error("No compatible demo in the current catalog");

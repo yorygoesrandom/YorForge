@@ -10,6 +10,8 @@
     "source": "https://dynaquestpc.com/products/msi-mpg-velox-100r-pc-case-mid-tower-hinged-tempered-glass-window-ventilated-tempered-glass-front-panel-black-4-120mm-argb-fan?variant=40097135460437",
     "model": "dq-40097135460437",
     "specs": {
+      "ssdBays": 2, "hddBays": 2, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 380,
       "coolerMM": 175,
@@ -28,6 +30,8 @@
     "source": "https://dynaquestpc.com/products/msi-mpg-velox-100r-airflow-white-pc-case-mid-tower-hinged-tempered-glass-window-ventilated-tempered-glass-front-panel-4-120mm-argb-fan?variant=46518113960229",
     "model": "dq-46518113960229",
     "specs": {
+      "ssdBays": 2, "hddBays": 2, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 380,
       "coolerMM": 175,
@@ -46,6 +50,8 @@
     "source": "https://dynaquestpc.com/products/montech-sky-two-morocco-blue-atxcase-4x120mm-pwm-fans?variant=44252080177445",
     "model": "dq-44252080177445",
     "specs": {
+      "ssdBays": 3, "hddBays": 2, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 400,
       "coolerMM": 168,
@@ -64,6 +70,8 @@
     "source": "https://dynaquestpc.com/products/msi-mpg-gungnir-300r-white-black-airflow-tg-atx-4-120mm-argb-pc-case?variant=47022504509733",
     "model": "dq-47022504509733",
     "specs": {
+      "ssdBays": 4, "hddBays": 0, "comboBays": 2,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 360,
       "coolerMM": 175,
@@ -82,6 +90,8 @@
     "source": "https://dynaquestpc.com/products/msi-mag-forge-120a-airflow-atx-tg-case-with-6x120mm-rainbow-fan?variant=47715549151525",
     "model": "dq-47715549151525",
     "specs": {
+      "ssdBays": 3, "hddBays": 2, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 330,
       "coolerMM": 160,
@@ -100,6 +110,8 @@
     "source": "https://dynaquestpc.com/products/corsair-6500d-airflow-white-dual-chamber-case-cc-9011260-ww?variant=48256143229221",
     "model": "dq-48256143229221",
     "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 2,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 400,
       "coolerMM": 190,
@@ -118,6 +130,8 @@
     "source": "https://dynaquestpc.com/products/corsair-6500d-airflow-black-dual-chamber-case-cc-9011259-ww?variant=49564160721189",
     "model": "dq-49564160721189",
     "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 2,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 400,
       "coolerMM": 190,
@@ -136,6 +150,8 @@
     "source": "https://dynaquestpc.com/products/corsair-3200d-rs-tg-atx-mid-tower-pc-case-w-3x-non-argb-fans-black-cc-9011334-ww-white-cc-9011335-ww?variant=52299054580005",
     "model": "dq-52299054580005",
     "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 1,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 375,
       "coolerMM": 165,
@@ -154,6 +170,8 @@
     "source": "https://dynaquestpc.com/products/corsair-3200d-rs-argb-tg-atx-mid-tower-pc-case-w-3x-rs120-r-argb-fans-black-cc-9011344-ww-white-cc-9011345-ww?variant=52310169452837",
     "model": "dq-52310169452837",
     "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 1,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["ATX", "Micro-ATX", "Mini-ITX"],
       "gpuMM": 375,
       "coolerMM": 165,
@@ -172,11 +190,170 @@
     "source": "https://dynaquestpc.com/products/lian-li-lancool-205m-black-mesh-matx-case-2x120mm?variant=54650406600997",
     "model": "dq-54650406600997",
     "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 2,
+      "driveBays": ["2.5-inch", "3.5-inch"],
       "formats": ["Micro-ATX", "Mini-ITX"],
       "gpuMM": 350,
       "coolerMM": 160,
       "topRadiators": [240]
     },
     "color": "Black"
+  },
+  {
+    "id": "rakk-2409",
+    "name": "Masid",
+    "brand": "RAKK",
+    "category": "PC Case",
+    "price": 1050,
+    "watts": 0,
+    "image": "/products/rakk-2409.webp",
+    "source": "https://rakk.ph/product/rakk-masid-matx-tempered-gaming-case-black/?attribute_color=Black",
+    "model": "rakk-2409",
+    "specs": {
+      "ssdBays": 1, "hddBays": 1, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
+      "formats": [
+        "Micro-ATX"
+      ],
+      "gpuMM": 270,
+      "coolerMM": 155,
+      "topRadiators": []
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50579751862565",
+    "name": "Neo M2 Steel",
+    "brand": "Tecware",
+    "category": "PC Case",
+    "price": 1790,
+    "watts": 0,
+    "image": "/products/dq-50579751862565.webp",
+    "source": "https://dynaquestpc.com/products/tecware-neo-m2-steel-black-mesh-matx-case-with-3x120mm-fans?variant=50579751862565",
+    "model": "dq-50579751862565",
+    "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 2,
+      "driveBays": ["2.5-inch", "3.5-inch"],
+      "formats": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "gpuMM": 330,
+      "coolerMM": 175,
+      "topRadiators": [
+        240
+      ]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-45471872090405",
+    "name": "Neo M2 Omni",
+    "brand": "Tecware",
+    "category": "PC Case",
+    "price": 2280,
+    "watts": 0,
+    "image": "/products/dq-45471872090405.webp",
+    "source": "https://dynaquestpc.com/products/tecware-neo-m2-black-whiite-tg-matx-case-with-3x120mm-fans?variant=45471872090405",
+    "model": "dq-45471872090405",
+    "specs": {
+      "ssdBays": 2, "hddBays": 0, "comboBays": 2,
+      "driveBays": ["2.5-inch", "3.5-inch"],
+      "formats": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "gpuMM": 330,
+      "coolerMM": 175,
+      "topRadiators": [
+        240
+      ]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53813737554213",
+    "name": "Timber M Ash",
+    "brand": "Tecware",
+    "category": "PC Case",
+    "price": 2430,
+    "watts": 0,
+    "image": "/products/dq-53813737554213.webp",
+    "source": "https://dynaquestpc.com/products/tecware-timber-m-ash-high-airflow-black-tg-matx-case-w-4x120mm-fan?variant=53813737554213",
+    "model": "dq-53813737554213",
+    "specs": {
+      "ssdBays": 1, "hddBays": 2, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
+      "formats": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "gpuMM": 320,
+      "coolerMM": 175,
+      "topRadiators": [
+        240
+      ]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-53689472745765",
+    "name": "Titan M",
+    "brand": "Tecware",
+    "category": "PC Case",
+    "price": 2460,
+    "watts": 0,
+    "image": "/products/dq-53689472745765.webp",
+    "source": "https://dynaquestpc.com/products/tecware-titan-m-black-tg-matx-case-4-120mm-fans?variant=53689472745765",
+    "model": "dq-53689472745765",
+    "specs": {
+      "ssdBays": 2, "hddBays": 1, "comboBays": 0,
+      "driveBays": ["2.5-inch", "3.5-inch"],
+      "formats": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "gpuMM": 430,
+      "coolerMM": 165,
+      "topRadiators": [
+        240,
+        360
+      ]
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50623749783845",
+    "name": "CH170 Digital",
+    "brand": "DeepCool",
+    "category": "PC Case",
+    "price": 3495,
+    "watts": 0,
+    "image": "/products/dq-50623749783845.webp",
+    "source": "https://dynaquestpc.com/products/deepcool-ch170-digital-vertical-mini-itx-case-r-ch170-bknpi0d-g-1-r-ch170-whnpi0d-g-1?variant=50623749783845",
+    "model": "dq-50623749783845",
+    "specs": {
+      "ssdBays": 0,
+      "hddBays": 0,
+      "comboBays": 1,
+      "driveBays": [
+        "2.5-inch",
+        "3.5-inch"
+      ],
+      "formats": [
+        "Mini-ITX"
+      ],
+      "gpuMM": 305,
+      "coolerMM": 172,
+      "topRadiators": [],
+      "sideRadiators": [
+        240
+      ],
+      "maxPsuMM": 140,
+      "atxGpuMM": 230,
+      "gpuWidthMM": 138,
+      "gpuThicknessMM": 65
+    },
+    "color": "White"
   }
 ]

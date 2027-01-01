@@ -1,10 +1,11 @@
+import { memoryGB } from "./memory.ts";
 import type { Build } from "./catalog.ts";
 import { benchmark } from "./benchmarks.ts";
 
 // Screening rules for planning. Never turn model names or core counts into FPS.
 export function balance(pc: Build, resolution = "1440p", use = "Gaming", render = "Raster") {
   const {cpus, gpus, ram} = pc;
-  const memory = ram ? ram.specs.sticks * ram.specs.GB : 0;
+  const memory = ram ? memoryGB(ram) : 0;
   const graphics = benchmark(gpus);
   const heavy = ["Video editing", "3D rendering", "AI & ML"].includes(use);
   const limit = heavy ? 32 : use === "Office & school" ? 8 : 16;

@@ -1,3 +1,8 @@
+import { memoryGB } from "./memory.ts";
+import { ManufacturerStatus } from "./ManufacturerStatus";
+import { accessoryId, manufacturerEvidence } from "./lifecycle";
+import { StorePrices } from "./StorePrices";
+import { resolvePart } from "./drives";
 import {profiles} from "./profiles";
 import {BuildComparison} from "./BuildComparison";
 import { balance } from "./balance";
@@ -15,6 +20,7 @@ import {
   Wallet,
 } from "lucide-react";
 import "./auto.css";
+
 const icons = {
   Gaming: Gamepad2,
   Programming: Code2,
@@ -26,8 +32,9 @@ const icons = {
 };
 import { benchmark, source, resolutions, modes } from "./benchmarks";
 import { useEffect, useState } from "react";
-import { catalog, keys, money, type Build } from "./catalog";
-import { activeProfile, minimumQuote, defaults, priorities, recommend, requirements, spendingPlan, workloads, type Preferences } from "./recommend";
+import { catalog, arcPreviews, keys, money, type Build } from "./catalog";
+import {withDesk} from "./deskSetup";
+import { accessoryOptions, type AccessoryType, activeProfile, minimumQuote, defaults, priorities, recommend, requirements, spendingPlan, workloads, type Preferences } from "./recommend";
 const brands = [
   ...new Set(keys.flatMap((k) => catalog[k].map((p) => p.brand))),
 ].sort();
@@ -35,9 +42,10 @@ const choices = [
   ["resolution", "Gaming resolution", resolutions],
   ["render", "Gaming mode", modes],
   ["cpu", "Processor", ["Any", "AMD", "Intel"]],
-  ["gpu", "Graphics", ["Any", "Integrated", "NVIDIA", "AMD"]],
-  ["size", "Case support", ["Any", "ATX", "Compact"]],
-  ["cooling", "CPU cooling", ["Any", "Air", "Liquid AIO"]],
+  ["gpu", "Graphics", ["Any", "Integrated", "NVIDIA", "AMD", "Intel Arc"]],
+  ["size", "Case support", ["Any", "ATX", "Compact", "Mini-ITX"]],
+  ["caseFans", "Case fans", ["Any", "Factory only", "Extra kit"]],
+  ["cooling", "CPU cooling", ["Any", "Included", "Air", "Liquid AIO"]],
   ["finish", "Preferred finish", ["Mixed", "White", "Black"]],
   ["lighting", "Lighting style", ["Any", "RGB", "Minimal"]],
   ["brand", "Preferred brand", ["Any", ...brands]],
@@ -90,8 +98,8 @@ export function AutoBuilder({
     return () => worker?.terminate();
   }, [busy, q]);
   const locked = keys.filter(k=>q.locks[k] !== undefined);
-  const lockTotal = locked.reduce((sum,k)=>sum+(catalog[k].find(p=>p.id===q.locks[k])?.price ?? 0),0);
-  function lockButton(k: keyof Build, pc: Build) {
+  const lockTotal = locked.reduce((sum,k)=>sum+(resolvePart(k,q.locks[k])?.price ?? 0),0);
+  function lockButton(k: keyof typeof catalog, pc: Build) {
     const part = pc[k];
     if (!part) return null;
     const pinned = q.locks[k] === part.id;
@@ -111,7 +119,7 @@ export function AutoBuilder({
   const plan = spendingPlan(q);
   const floor = requirements(q);
   // Only constraints that change eligibility affect the minimum.
-  const quoteKey=JSON.stringify([q.use,q.profile,q.render,q.cpu,q.gpu,q.cooling,q.size,q.peripherals,q.locks]);
+  const quoteKey=JSON.stringify([q.use,q.profile,q.render,q.cpu,q.gpu,q.cooling,q.caseFans,q.size,q.peripherals,q.separateInputs,q.accessories,q.locks]);
   const [quote,setQuote]=useState<{key:string;price:ReturnType<typeof minimumQuote>}>();
   const price=quote?.key===quoteKey ? quote.price : undefined;
   useEffect(()=>{
@@ -141,6 +149,28 @@ export function AutoBuilder({
   function change(next: Partial<Preferences>) {
     set({ ...q, ...next });
     show(undefined);
+  }
+  function accessory(type: AccessoryType) {
+    const selected = q.accessories[type] ?? "";
+    const options = accessoryOptions(type).filter(p =>
+      !q.accessories.Headset || !p.includesHeadset);
+    const item = options.find(p=>p.name===selected);
+    return <label className="desk-choice">
+      {type}
+      <select value={selected} onChange={e=>{
+        const accessories = {...q.accessories, [type]:e.target.value};
+        if (type==="Headset" && e.target.value &&
+          accessoryOptions("Keyboard + mouse").some(p=>p.includesHeadset && p.name===accessories["Keyboard + mouse"]))
+          delete accessories["Keyboard + mouse"];
+        change({accessories});
+      }}>
+        <option value="">{type==="Headset" ? "No extra headset" : options.length ? "Auto · from "+money(options[0].price) : "No eligible products"}</option>
+        {options.map(p=><option key={p.source} value={p.name}>{p.name} · {money(p.price)}</option>)}
+      </select>
+      {item && <a className="desk-product" href={item.source} target="_blank" rel="noreferrer">
+        <img src={item.image} alt={item.name}/>{item.detail} ↗
+      </a>}
+    </label>;
   }
   const sliderMax = Math.max(300000, Math.ceil(q.budget / 50000) * 50000);
   return (
@@ -205,7 +235,19 @@ export function AutoBuilder({
               <input type="checkbox" className="!w-4" checked={q.peripherals} onChange={e=>change({peripherals:e.target.checked})} />
               Include monitor, keyboard and mouse
             </label>
+            {q.peripherals && <div className="desk-options">
+              {accessory("Monitor")}
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" className="!w-4" checked={q.separateInputs} onChange={e=>change({separateInputs:e.target.checked})}/>
+                Choose keyboard and mouse separately
+              </label>
+              {q.separateInputs ? <>{accessory("Keyboard")}{accessory("Mouse")}</> : accessory("Keyboard + mouse")}
+              {accessory("Headset")}
+              <small>Auto picks within budget. Adding a headset excludes combos that already include one.</small>
+            </div>}
             <div className="minimum-quote" data-short={!!price && price.total>q.budget} aria-live="polite">
+              {(q.gpu === "Intel Arc" || arcPreviews.some(p => p.id === q.locks.gpus)) &&
+                <p className="text-amber-200">Intel Arc preview · Out of stock. These estimates use historical prices. Verify Resizable BAR support before buying.</p>}
               <b>Lowest qualifying price · {profile?.name ?? q.use}</b>
               {!price ? <p>Checking compatible parts…</p> : !Number.isFinite(price.total) ?
                 <p>No compatible combination found. Check your filters and locked parts.</p> :
@@ -249,7 +291,7 @@ export function AutoBuilder({
             </label>
             {profile && <div className="priority-help">
               {profile.note} <a className="underline text-sky-300" href={profile.source} target="_blank" rel="noreferrer">Publisher guide ↗</a>
-              <p>YorForge planning targets · {profile.weights[4]} GB RAM · {profile.weights[5]} GB SSD. Check publisher requirements separately.</p>
+              <p>YorForge planning targets · {profile.weights[4]} GB RAM · {profile.weights[5]} GB storage. Check publisher requirements separately.</p>
             </div>}
             <label className="build-priority">Build priority
               <select value={q.priority} onChange={e=>{
@@ -263,7 +305,7 @@ export function AutoBuilder({
             </label>
             <p className="priority-help">{priorities[q.priority]}</p>
             <p className="spend-guide" aria-live="polite">
-              <b>Minimum · {floor.cores} CPU cores · {floor.ram} GB RAM · {floor.storage} GB SSD</b><br/>
+              <b>Minimum · {floor.cores} CPU cores · {floor.ram} GB RAM · {floor.storage} GB storage</b><br/>
               {floor.vram ? "Dedicated GPU with at least " + floor.vram + " GB VRAM" :
                 q.use === "Gaming" ? "Integrated graphics allowed for light gaming only" : "Integrated graphics supported"}<br/>
               {conflict ? "Change Graphics to Any to find compatible builds." : plan.integrated
@@ -281,7 +323,7 @@ export function AutoBuilder({
                 together and show up to ten options.
               </p>
               <p>
-                Tick the accessories box to include a monitor, keyboard and mouse in the budget.
+                Tick the accessories box to include a monitor, keyboard, mouse and optional headset in the budget.
               </p>
               <button type="button" onClick={() => expand(true)}>
                 Show optional settings
@@ -309,27 +351,27 @@ export function AutoBuilder({
                         onChange={(e) => change({ [field]: e.target.value })}
                       >
                         {values.map((v) => (
-                          <option key={v}>{v}</option>
+                          <option key={v} value={v}>{v === "Intel Arc" ? "Intel Arc · Preview" : v}</option>
                         ))}
                       </select>
                     </label>
                   ))}
               </div>
               <p>
-                Keep Any to see more builds. Processor, graphics, case size and cooling are required filters. Compact excludes ATX boards. Finish, lighting and brand are preferences.
+                Keep Any to see more builds. Processor, graphics, case size and cooling are required filters. Compact excludes ATX boards. Mini-ITX selects a dedicated small case. Finish, lighting and brand are preferences.
               </p>
             </article>
           )}
         </fieldset>
         {existing && <details className="lock-panel">
           <summary>Lock parts from your current PC</summary>
-          {keys.map(k=>current[k] && <div key={k}><span>{current[k].category} · {current[k].name}</span>{lockButton(k,current)}</div>)}
+          {keys.map(k=>current[k] && <div key={k}><span>{current[k].category} · {current[k].name}{k === "storage" && current.storage?.drives && " · " + current.storage.drives.map(d=>d.name).join(" + ")}</span>{lockButton(k,current)}</div>)}
         </details>}
         {locked.length > 0 && <section id="locked-parts" className="lock-panel">
           <h4>Locked for the next search · {money(lockTotal)}</h4>
           <p>These parts count toward the budget. Only unlocked parts can change.</p>
           {locked.map(k=>{
-            const part = catalog[k].find(p=>p.id===q.locks[k]);
+            const part = resolvePart(k,q.locks[k]);
             return <div key={k}><span>{part?.category} · {part?.name} · {money(part?.price ?? 0)}</span>
               {lockButton(k,{[k]:part})}</div>;
           })}
@@ -416,7 +458,7 @@ export function AutoBuilder({
                     <summary>How was this chosen?</summary>
                     {q.priority!=="Balanced" && <p>{q.priority} comes first among these picks. {priorities[q.priority]} Ties use the balanced score below.</p>}
                     {q.priority==="Looks" && <p>Finish contributes 70 points, with the case counted twice. Matching lighting on RAM, cooling and fans contributes 30.</p>}
-                    <p>Performance counts for 50%, performance per peso for 30%, and workload fit for 20%. We compare these builds against the highest performance and value here. Fit considers RAM and SSD targets, plus CPU and graphics balance for gaming. Ties favor lower prices.</p>
+                    <p>Performance counts for 50%, performance per peso for 30%, and workload fit for 20%. We compare these builds against the highest performance and value here. Fit considers RAM and storage targets, plus CPU and graphics balance for gaming. Ties favor lower prices.</p>
                   </details>
                   <button type="button" onClick={() => document.getElementById("overall-build")?.scrollIntoView({block:"start"})}>View recommended parts ↓</button>
                 </article>
@@ -434,7 +476,7 @@ export function AutoBuilder({
                     <p>{old.name} → {next.name} (+{money(o.delta)})</p>
                     <p>New total · {money(o.total)}{o.key==="cpus" && " · More cores may help parallel tasks. CPU speed varies."}</p>
                     {stale ? <p>Regenerate to include your new locks.</p> :
-                      <button type="button" onClick={()=>install(o.next,false)}>{existing?"Replace & review":"Use & review"} at {money(o.total)}</button>}
+                      <button type="button" onClick={()=>install(withDesk(o.next,data.results[data.overall!.valueRank-1].extras),false)}>{existing?"Replace & review":"Use & review"} at {money(o.total)}</button>}
                   </div>;
                 })}
               </details>}
@@ -465,7 +507,7 @@ export function AutoBuilder({
                 on a Ryzen 7 9800X3D. Actual frame rates depend on your processor and games.</p> :
                 <p>These builds lack a shared workload benchmark. The estimate weights CPU cores, GPU tier, dedicated VRAM, RAM and storage against workload targets. It does not measure actual speed or integrated GPU performance.</p>}
                 <p>
-                Prices use DynaQuest PC and EasyPC snapshots. Each PC meets the recommended PSU rating. Integrated options use the CPU for display. Each pick differs in CPU, graphics, memory capacity, storage capacity or cooling type. Limited choices can yield fewer than ten.
+                Prices use DynaQuest PC, EasyPC and RAKK snapshots. Each PC meets the recommended PSU rating. Integrated options use the CPU for display. Each pick differs in CPU, graphics, memory capacity, storage capacity or cooling type. Limited choices can yield fewer than ten.
               </p></details>
               {results.length>1 && <div className="bc-bar">
                 <span aria-live="polite">{selected.length ? selected.length+" of 3 selected" : "Select two or three builds to compare"}</span>
@@ -503,8 +545,8 @@ export function AutoBuilder({
                         CPU: pc.cpus.name,
                         GPU: pc.gpus?.name ?? "Integrated · ₱0 extra",
                         Cooling: pc.coolers.specs.type,
-                        Memory: pc.ram.specs.sticks * pc.ram.specs.GB + " GB",
-                        SSD: pc.storage.specs.capacity,
+                        Memory: memoryGB(pc.ram) + " GB",
+                        Drive: pc.storage.specs.capacity + " " + pc.storage.specs.interface,
                       }).map(([key, v]) => (
                         <div key={key}>
                           <dt>{key}</dt>
@@ -549,7 +591,7 @@ export function AutoBuilder({
                         {upgrade.paths ? upgrade.paths + " higher-core CPU options pass the current fit and power checks (" + upgrade.families.join(", ") + ")." :
                           "No higher-core CPU in the catalog passed with the other parts unchanged."}
                         {" "}Verify BIOS and cooling. More cores do not guarantee higher performance.</p>
-                      <small>YorForge estimate · 15 points per free RAM slot if capacity remains, 1 per 5 W above recommended power and 20 per distinct CPU option, capped as shown. Spare M.2 and PCIe slots are unknown.</small>
+                      <small>YorForge estimate · 15 points per free RAM slot if capacity remains, 1 per 5 W above recommended power and 20 per distinct CPU option, capped as shown. Confirm lane sharing in the board manual.</small>
                     </details>
                     <details className="spend-detail"><summary>CPU and GPU spending</summary>
                       <div><span>CPU {money(pc.cpus.price)} · {cpuShare}%</span>
@@ -560,8 +602,11 @@ export function AutoBuilder({
                     </details>
                     {extras.length > 0 && <div className="my-3 rounded-lg border border-slate-700 p-3 text-sm">
                       <b>Tower · {money(report.total)}</b>
-                      {extras.map(p=><a key={p.source} className="block underline text-sky-200 my-1" href={p.source} target="_blank" rel="noreferrer">{p.name} · {money(p.price)}</a>)}
-                      <small>This monitor and input bundle fits the remaining budget. Check display resolution and ports before buying. Only the tower opens in the simulator and saves to your library.</small>
+                      {extras.map(p=><div key={p.source}><a className="desk-product" href={p.source} target="_blank" rel="noreferrer">
+                        <img loading="lazy" src={p.image} alt=""/>
+                        <span>{p.name} · {money(p.price)}<br/><small>{p.type} · {p.detail} ↗</small></span>
+                      </a>{manufacturerEvidence(accessoryId(p.source)) && <ManufacturerStatus id={accessoryId(p.source)} />}<StorePrices source={p.source} /></div>)}
+                      <small>Accessories · {money(combined-report.total)}. Check display resolution and ports before buying. Accessories save with the tower in your Build Library. The 3D view shows the tower.</small>
                     </div>}
                     <div className="auto-bar">
                       <i
@@ -627,13 +672,13 @@ export function AutoBuilder({
                     ))}
                     <button
                       className="primary w-full"
-                      onClick={() => install(pc, true)}
+                      onClick={() => install(withDesk(pc,extras), true)}
                     >
                       {existing ? "Replace & view in 3D" : "Use & view in 3D"}
                     </button>
                     <button
                       className="mt-2 w-full"
-                      onClick={() => install(pc, false)}
+                      onClick={() => install(withDesk(pc,extras), false)}
                     >
                       {existing ? "Replace & review" : "Use & review"}
                     </button>
@@ -653,6 +698,9 @@ export function AutoBuilder({
                           </div>
                           <div className="my-1">
                             {pc[k]!.brand} {pc[k]!.name} · {pc[k]!.color}
+                            {k === "storage" && pc.storage.drives?.map((d,i) => (
+                              <small className="block" key={i}>{i ? "Drive " + (i+1) : "System"} · {d.name} · {money(d.price)}</small>
+                            ))}
                           </div>
                           <div className="text-sm leading-relaxed text-slate-300">{why[k]}</div>
                           {lockButton(k,pc)}

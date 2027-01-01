@@ -1,3 +1,5 @@
+import {withDesk} from "./deskSetup";
+import { memoryGB } from "./memory.ts";
 import {useEffect,useRef,useState} from "react";
 import {keys,money,type Build} from "./catalog";
 import type {recommend, Preferences} from "./recommend";
@@ -30,8 +32,10 @@ export function BuildComparison({picks,data,q,close,choose,existing}:{
     [data.useFps?"FPS per watt":"Points per watt",p=>p.perWatt.toFixed(3)],
     ["Estimated draw",p=>p.report.watts+" W"],
     ["Recommended PSU",p=>p.report.recommended+" W"],
-    ["Memory",p=>p.pc.ram.specs.GB*p.pc.ram.specs.sticks+" GB"],
-    ["SSD capacity",p=>p.pc.storage.specs.capacity],
+    ["Memory",p=>memoryGB(p.pc.ram)+" GB"],
+    ["Drive models",p=>p.pc.storage.drives?.map(d=>d.name).join(" + ") ?? p.pc.storage.name],
+    ["Drive type",p=>p.pc.storage.specs.interface],
+    ["Drive capacity",p=>p.pc.storage.specs.capacity],
     ["Cooling",p=>p.pc.coolers.specs.type],
   ];
   for(const key of keys) {
@@ -65,7 +69,7 @@ export function BuildComparison({picks,data,q,close,choose,existing}:{
           {values.map((v,j)=><td key={j}>{v}</td>)}</tr>;
       })}
       <tr><th scope="row">Actions</th>{picks.map(p=><td key={p.title}>
-        <button onClick={()=>{dialog.current?.close();choose(p.pc)}}>{existing?"Replace & review":"Use & review"}</button>
+        <button onClick={()=>{dialog.current?.close();choose(withDesk(p.pc,p.extras))}}>{existing?"Replace & review":"Use & review"}</button>
       </td>)}</tr></tbody></table>
     </div>
   </dialog>

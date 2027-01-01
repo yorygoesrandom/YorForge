@@ -11,7 +11,8 @@
     "model": "dq-50258693816613",
     "specs": {
       "output": 750,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "Black"
   },
@@ -27,7 +28,8 @@
     "model": "dq-50102567633189",
     "specs": {
       "output": 650,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "Black"
   },
@@ -43,7 +45,8 @@
     "model": "dq-50327643848997",
     "specs": {
       "output": 850,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "Black"
   },
@@ -59,7 +62,8 @@
     "model": "dq-50610982977829",
     "specs": {
       "output": 1000,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "White"
   },
@@ -75,7 +79,8 @@
     "model": "dq-50611017449765",
     "specs": {
       "output": 850,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "White"
   },
@@ -91,7 +96,8 @@
     "model": "dq-51929731760421",
     "specs": {
       "output": 1000,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "Black"
   },
@@ -139,7 +145,8 @@
     "model": "dq-39523550265429",
     "specs": {
       "output": 650,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "Black"
   },
@@ -155,7 +162,8 @@
     "model": "dq-39523572613205",
     "specs": {
       "output": 550,
-      "format": "ATX"
+      "format": "ATX",
+      "depthMM": 140
     },
     "color": "Black"
   },
@@ -475,6 +483,89 @@
     "model": "dq-51521322385701",
     "specs": {
       "output": 650,
+      "format": "ATX"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-49548111937829",
+    "name": "SF850",
+    "brand": "Corsair",
+    "category": "Power Supply",
+    "price": 11245,
+    "watts": 0,
+    "image": "/products/dq-49548111937829.webp",
+    "source": "https://dynaquestpc.com/products/corsair-sf850-sfx-850w-80-platinum-fully-modular-power-supply-cp-9020256-na?variant=49548111937829",
+    "model": "dq-49548111937829",
+    "specs": {
+      "output": 850,
+      "format": "SFX",
+      "depthMM": 100
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-52256598130981",
+    "name": "SP750 V2",
+    "brand": "Lian Li",
+    "category": "Power Supply",
+    "price": 5895,
+    "watts": 0,
+    "image": "/products/dq-52256598130981.webp",
+    "source": "https://dynaquestpc.com/products/lian-li-sp-750-v2-gold-750w-80-atx-3-1-performance-sfx-form-factor-power-supply?variant=52256598130981",
+    "model": "dq-52256598130981",
+    "specs": {
+      "output": 750,
+      "format": "SFX",
+      "depthMM": 100
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-32742510100565",
+    "name": "SFX Pro 450",
+    "brand": "FSP",
+    "category": "Power Supply",
+    "price": 3290,
+    "watts": 0,
+    "image": "/products/dq-32742510100565.webp",
+    "source": "https://dynaquestpc.com/products/fsp-sfx-pro-450w-bronze-80-full-modular-psu?variant=32742510100565",
+    "model": "dq-32742510100565",
+    "specs": {
+      "output": 450,
+      "format": "SFX",
+      "depthMM": 100
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-52634789019941",
+    "name": "MAG A850GL PCIE5 850Watts",
+    "brand": "MSI",
+    "category": "Power Supply",
+    "price": 6850,
+    "watts": 0,
+    "image": "/products/dq-52634789019941.webp",
+    "source": "https://dynaquestpc.com/products/msi-mag-a850gl-850w-80-gold-pcie-5-0-gen-5-atx-3-0-full-modular-power-supply-white?variant=52634789019941",
+    "model": "dq-52634789019941",
+    "specs": {
+      "output": 850,
+      "format": "ATX"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50158259700005",
+    "name": "P550SS 550W ATX 3.0",
+    "brand": "Gigabyte",
+    "category": "Power Supply",
+    "price": 2570,
+    "watts": 0,
+    "image": "/products/dq-50158259700005.webp",
+    "source": "https://dynaquestpc.com/products/gigabyte-p550ss-silver-550w-atx-3-0-80-power-supply-gp-p550ss?variant=50158259700005",
+    "model": "dq-50158259700005",
+    "specs": {
+      "output": 550,
       "format": "ATX"
     },
     "color": "Black"

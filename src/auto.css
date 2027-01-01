@@ -413,3 +413,11 @@ dialog.build-compare {
 .auto-grid .priority-help {margin-top:6px;font-size:13px}
 .auto-grid .auto-wide p {margin-top:12px}
 .auto-foot {padding:15px;border:1px solid #2b4267;border-radius:14px;background:#0c162a}
+
+.desk-options {display:grid;gap:12px;margin:12px 0;padding:12px;border:1px solid #324567;border-radius:12px;background:#0b1529;font-size:13px}
+.desk-choice {display:grid;gap:5px;min-width:0}
+.desk-choice select {width:100%;min-width:0;text-overflow:ellipsis}
+.desk-product {display:flex;gap:10px;align-items:center;color:#bde4ff;margin:6px 0;line-height:1.4}
+.desk-product img {width:48px;height:48px;flex:none;object-fit:contain;background:white;border-radius:7px}
+.desk-product:hover {text-decoration:underline}
+.desk-options small,.desk-product small {color:#b5c6dd}

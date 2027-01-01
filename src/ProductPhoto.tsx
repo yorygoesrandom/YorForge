@@ -1,3 +1,10 @@
+import { kitsOf } from "./memory";
+import { ManufacturerStatus } from "./ManufacturerStatus";
+import { isFactory } from "./factoryFans";
+import { isIncluded } from "./includedCoolers";
+import { isCurrentCandidate } from "./lifecycle";
+import { StorePrices } from "./StorePrices";
+import { drivesOf, withPick } from "./drives";
 import { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -8,7 +15,7 @@ import {
   ShieldAlert,
   ScanSearch,
 } from "lucide-react";
-import { catalog, money, type Part, type Build, type Key } from "./catalog";
+import { availability, colorVariants, money, type Part, type Build, type Key } from "./catalog";
 import { check } from "./check";
 import "./product.css";
 
@@ -17,9 +24,13 @@ export function ProductPhoto({
   part,
   category,
   build,
+  blocked,
+  storageSlot,
   onPick,
 }: {
   part: Part;
+  blocked?: (p:Part)=>boolean;
+  storageSlot?: number;
   category: Key;
   build: Build;
   onPick?: (p: Part) => void;
@@ -32,17 +43,10 @@ export function ProductPhoto({
   }, [preview]);
   const title = (p: Part) => p.brand + " " + p.name + " · " + p.color;
   const p = preview;
-  const report = p ? check({ ...build, [category]: p }) : undefined;
-  const selected = build[category];
+  const report = p ? check(withPick(build, category, p, storageSlot)) : undefined;
+  const selected = storageSlot === undefined ? build[category] : category==="ram" ? kitsOf(build.ram)[storageSlot] : drivesOf(build.storage)[storageSlot];
   const same = selected?.id === p?.id;
-  const variants = p
-    ? catalog[category].filter(
-        (v) =>
-          v.brand === part.brand &&
-          v.name.trim() === part.name.trim() &&
-          (v.color !== part.color || v.id === part.id),
-      )
-    : [];
+  const variants = p ? colorVariants(category, part) : [];
   return (
     <div className="photo">
       <button
@@ -99,18 +103,18 @@ export function ProductPhoto({
                         }}
                       >
                         <img alt="" src={v.image} />
-                        {v.color}
+                        <span>{v.color}{variants.length > 1 && <small>{money(v.price)}</small>}</span>
                       </button>
                     ))}
                   </div>
-                  <a href={p.source} target="_blank" rel="noreferrer">
-                    Retail listing ↗
-                  </a>
+                  {isFactory(p) ? <a href={p.source} target="_blank" rel="noreferrer">Case listing ↗</a> : isIncluded(p) ? <a href={p.source} target="_blank" rel="noreferrer">CPU bundle listing ↗</a> : <StorePrices key={p.source} source={p.source} expanded />}
                 </div>
                 <div>
                   <small>{p.brand}</small>
                   <h3>{p.name}</h3>
                   <div className="part-price">{money(p.price)}</div>
+                  {isFactory(p) ? <p>{build.cases?.specs.includedFans}. Check temperatures under sustained load.</p> : isIncluded(p) ? <p>Included with {build.cpus?.name} for stock settings. Verify the bundle before ordering.</p> : <ManufacturerStatus id={p.id} />}
+                  {availability[p.id] && <p className="text-sm text-amber-200">Retailer · {availability[p.id]} · Historical price</p>}
                   <div
                     className={
                       "part-check " +
@@ -168,16 +172,16 @@ export function ProductPhoto({
                   {same ? "Current build" : "Preview total"} ·{" "}
                   {money(report.total)}
                 </span>
-                {onPick ? (
+                {onPick && isCurrentCandidate(p) ? (
                   <button
                     className="primary"
-                    disabled={same}
+                    disabled={same || blocked?.(p)}
                     onClick={() => {
                       ref.current?.close();
                       onPick(p);
                     }}
                   >
-                    {same ? "Selected" : selected ? "Replace" : "Select"} ·{" "}
+                    {blocked?.(p) ? "Over budget" : same ? "Selected" : selected ? "Replace" : "Select"} ·{" "}
                     {p.color}
                   </button>
                 ) : (

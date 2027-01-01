@@ -1,3 +1,10 @@
+import { purchaseTotals } from "./ownership.ts";
+import { adequateFans, factoryFans, isFactory } from "./factoryFans.ts";
+import { kitsOf, cpuMemory, memoryGB } from "./memory.ts";
+import { includedCooler, isIncluded } from "./includedCoolers.ts";
+import { lifecycleWarning } from "./lifecycle.ts";
+import { gpuLimit, supplyFits } from "./hardware.ts";
+import { driveCounts, drivesOf, maxDrives } from "./drives.ts";
 import { placement } from "./placement.ts";
 import { availableCatalog as catalog, availability, hasGraphics, keys } from "./catalog.ts";
 import type { Build } from "./catalog";
@@ -19,10 +26,10 @@ export function check(b: Build) {
       b.coolers?.specs.type === "Liquid AIO" ? "radiator" : "height",
     ],
     storage: ["interface"],
-    fans: ["count", "size"],
+    fans: isFactory(b.fans) ? ["size"] : ["count", "size"],
   };
   for (const [key, fields] of Object.entries(required)) {
-    const p = b[key as keyof Build];
+    const p = b[key as keyof typeof catalog];
     if (!p && key === "gpus" && hasGraphics(b.cpus)) continue;
     if (!p) missing.push(key);
     else
@@ -40,6 +47,8 @@ export function check(b: Build) {
     if (p && (!Number.isFinite(p.watts) || p.watts < 0))
       errors.push(p.name + " has unknown power draw.");
   }
+  if (isIncluded(b.coolers) && b.coolers?.id !== includedCooler(b.cpus)?.id)
+    errors.push("This included cooler belongs to another CPU listing. Choose a matching cooler.");
   const m = b.motherboards?.specs,
     c = b.cpus?.specs,
     r = b.ram?.specs,
@@ -54,6 +63,23 @@ export function check(b: Build) {
     else if (!m.families?.includes(c.family))
       errors.push("Board does not list CPU series " + c.family + ".");
   }
+  if (b.gpus?.name.startsWith("Arc ")) {
+    if (c?.family === "Ryzen 3000G")
+      errors.push("Intel excludes Ryzen 3000G from supported Arc platforms. Choose a newer CPU or another GPU.");
+    if (b.cpus?.name === "Ryzen 5 8500G")
+      warnings.push("Ryzen 5 8500G limits Arc to four PCIe lanes. Gaming performance may be lower.");
+  }
+  if (b.ram) {
+    const kits=kitsOf(b.ram), limit=cpuMemory(b.cpus);
+    if (new Set(kits.map(k=>k.specs.DDR)).size>1)
+      errors.push("Cannot mix DDR4 and DDR5. Use one generation throughout.");
+    if (limit && memoryGB(b.ram)>limit)
+      errors.push(b.cpus!.name+" supports up to "+limit+" GB of memory.");
+    if (kits.some(k=>c && (c.socket==="AM4" && k.specs.DDR!==4 ||
+        (c.socket==="AM5" || c.socket==="LGA1851") && k.specs.DDR!==5)))
+      errors.push("This processor requires DDR"+(c?.socket==="AM4"?4:5)+" memory.");
+    if(kits.length>1) warnings.push("Separate RAM kits may need lower speeds. Test stability before enabling XMP or EXPO.");
+  }
   if (r && m) {
     if (r.DDR !== m.DDR)
       errors.push(
@@ -63,7 +89,7 @@ export function check(b: Build) {
           m.DDR +
           ".",
       );
-    if (r.sticks > m.slots || r.sticks * r.GB > m.maxGB)
+    if (r.sticks > m.slots || memoryGB(b.ram!) > m.maxGB)
       errors.push(
         "Memory kit exceeds board limits of " +
           m.slots +
@@ -74,18 +100,21 @@ export function check(b: Build) {
   }
   if (h && m && !h.formats?.includes(m.format))
     errors.push("Case cannot mount a " + m.format + " board.");
-  if (g && h && g.length > h.gpuMM)
+  if (g && h && g.length > gpuLimit(h,b.psus))
     errors.push(
       "GPU exceeds clearance by " +
-        Number((g.length - h.gpuMM).toFixed(2)) +
-        " mm.",
+        Number((g.length - gpuLimit(h,b.psus)).toFixed(2)) +
+        (h.atxGpuMM && b.psus?.specs.format === "ATX" ? " mm with ATX power. Use SFX for up to 305 mm." : " mm."),
     );
   if (f && !["Liquid AIO", "Air"].includes(f.type))
     errors.push("Unknown cooler type.");
   if (f?.type === "Liquid AIO" && h) {
-    if (!h.topRadiators?.length)
+    if (h.sideRadiators?.length) {
+      if (!h.sideRadiators.includes(f.radiator!))
+        errors.push("CH170 Digital supports a side-mounted 240 mm radiator.");
+    } else if (!h.topRadiators?.length)
       errors.push("Top radiator support is unverified for this case.");
-    else if (f.radiator && !h.topRadiators.includes(f.radiator))
+    else if (f.radiator && !(h.topRadiators as readonly number[] | undefined)?.includes(f.radiator))
       errors.push(
         b.cases!.name +
           " cannot mount a " +
@@ -109,24 +138,47 @@ export function check(b: Build) {
       : "Verify the exact board revision and installed BIOS support this Ryzen 3000G processor.");
   errors.push(...plan.collisions);
   warnings.push(...plan.warnings);
-  if (b.storage && m && b.storage.specs.interface !== "M.2 NVMe")
-    errors.push("This board layout requires M.2 NVMe storage.");
-  if (b.psus && h && b.psus.specs.format !== "ATX")
-    errors.push("The modeled PSU mount requires ATX.");
+  if (b.storage) {
+    const list = drivesOf(b.storage);
+    const { sata, nvme, ssd, hdd } = driveCounts(list);
+    if (list.length > maxDrives) errors.push("Too many drives for the modeled hardware.");
+    if (m && nvme > m.m2Slots) errors.push(nvme + " NVMe drives need more than the board's " + m.m2Slots + " M.2 slots.");
+    if (m && sata > m.sataPorts) errors.push(sata + " SATA drives need more than the board's " + m.sataPorts + " SATA ports.");
+    if (h && Math.max(0, ssd - h.ssdBays) + Math.max(0, hdd - h.hddBays) > h.comboBays)
+      errors.push("Not enough case bays. This case has " + h.ssdBays + " SSD, " + h.hddBays + " HDD and " + h.comboBays + " shared bays.");
+    if (list[0]?.specs.interface === "SATA HDD")
+      warnings.push("An SSD starts the system and opens apps faster. Use a hard drive for extra storage.");
+    for (const { specs: drive } of list) {
+      if (drive.interface === "SATA SSD" || drive.interface === "SATA HDD") {
+        const bay = drive.interface === "SATA SSD" ? "2.5-inch" : "3.5-inch";
+        if (drive.bay !== bay || (h && !h.driveBays?.includes(bay)))
+          errors.push("Choose a case with a " + bay + " drive bay for this " + drive.interface + ".");
+      } else if (drive.interface !== "M.2 NVMe") errors.push("Unsupported storage interface.");
+    }
+  }
+  if (b.psus && h && !supplyFits(h, b.psus))
+    errors.push(h.maxPsuMM ? "Choose SFX or an ATX supply with verified depth up to 140 mm." : "Choose an ATX or SFX power supply.");
+  if (isFactory(b.fans) && (!b.cases || factoryFans(b.cases)?.id !== b.fans?.id ||
+      !adequateFans(b.cases.name,!!f?.radiator)))
+    errors.push("Choose extra fans for this case. Factory cooling needs two intakes and one exhaust.");
   if (
     h &&
-    b.fans &&
+    b.fans && !isFactory(b.fans) &&
     (b.fans.specs.count > plan.frontCount + 1 || b.fans.specs.size !== "120 mm")
   )
     errors.push("Fan kit exceeds the modeled 120 mm mounting positions.");
   if (f?.type === "Liquid AIO" && f.radiator !== 120 * f.fans)
     errors.push("Radiator span does not match the modeled fan array.");
   const parts = Object.values(b).filter(Boolean);
-  for (const part of parts) {
+  const individual = [...keys.filter(k => k !== "storage" && k !== "ram").map(k => b[k]), ...kitsOf(b.ram), ...drivesOf(b.storage)];
+  for (const part of new Set(individual)) {
+    if (!part) continue;
+    const notice = lifecycleWarning(part);
+    if (notice) warnings.push(notice);
     if (availability[part.id]) warnings.push(part.name + " · " + availability[part.id] + ". Price is historical.");
   }
   const watts = parts.reduce((s, p) => s + (p.watts || 0), 0),
-    total = parts.reduce((s, p) => s + p.price, 0);
+    cost = purchaseTotals(parts);
   const recommended = Math.max(Math.ceil(watts * 1.25), g?.recommendedPSU || 0),
     output = b.psus?.specs.output;
   if (output && output < watts)
@@ -147,7 +199,7 @@ export function check(b: Build) {
     warnings,
     missing,
     watts,
-    total,
+    ...cost,
     recommended,
     ok: !errors.length && !missing.length,
   };
@@ -159,6 +211,7 @@ export function fixes(build: Build) {
   if (!before.length && !powerOnly) return [];
   return keys
     .flatMap((key) => {
+      if (key === "storage" && build.storage?.drives) return [];
       const old = build[key];
       if (!old || (powerOnly && key !== "psus")) return [];
       const choices = catalog[key]

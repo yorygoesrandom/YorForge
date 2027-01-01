@@ -661,5 +661,107 @@
       "lighting": "ARGB"
     },
     "color": "White"
+  },
+  {
+    "id": "dq-50916273520933",
+    "name": "TL-M12Q ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 470,
+    "watts": 5,
+    "image": "/products/dq-50916273520933.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-m12qw-white-argb-block-splicing-fan?variant=50916273520933",
+    "model": "dq-50916273520933",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50916273553701",
+    "name": "TL-M12Q ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 470,
+    "watts": 5,
+    "image": "/products/dq-50916273553701.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-tl-m12qw-white-argb-block-splicing-fan?variant=50916273553701",
+    "model": "dq-50916273553701",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-50174642323749",
+    "name": "TL-M12R-S Reverse ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 450,
+    "watts": 5,
+    "image": "/products/dq-50174642323749.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-argb-reverse-fan-tl-m12r-s-black-tl-m12w-s-white?variant=50174642323749",
+    "model": "dq-50174642323749",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-50174642356517",
+    "name": "TL-M12R-S Reverse ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 450,
+    "watts": 5,
+    "image": "/products/dq-50174642356517.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-argb-reverse-fan-tl-m12r-s-black-tl-m12w-s-white?variant=50174642356517",
+    "model": "dq-50174642356517",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
+  },
+  {
+    "id": "dq-49968967221541",
+    "name": "TL-M12-S ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 450,
+    "watts": 5,
+    "image": "/products/dq-49968967221541.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-black-tl-m12-s-white-tl-m12w-s-argb-fan?variant=49968967221541",
+    "model": "dq-49968967221541",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "Black"
+  },
+  {
+    "id": "dq-49968967254309",
+    "name": "TL-M12-S ARGB ×1",
+    "brand": "Thermalright",
+    "category": "Case Fans",
+    "price": 450,
+    "watts": 5,
+    "image": "/products/dq-49968967254309.webp",
+    "source": "https://dynaquestpc.com/products/thermalright-black-tl-m12-s-white-tl-m12w-s-argb-fan?variant=49968967254309",
+    "model": "dq-49968967254309",
+    "specs": {
+      "count": 1,
+      "size": "120 mm",
+      "lighting": "ARGB"
+    },
+    "color": "White"
   }
 ]

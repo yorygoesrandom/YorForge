@@ -12,7 +12,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -29,7 +32,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 12th Gen",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -46,7 +52,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -63,7 +72,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Boxed",
+      "stockCooler": "Includes Wraith Prism",
+      "boxedCooler": "Wraith Prism"
     },
     "color": "Silver"
   },
@@ -80,7 +92,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -97,7 +112,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -114,7 +132,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 16
+      "cores": 16,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -131,7 +152,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 16
+      "cores": 16,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -148,7 +172,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 12
+      "cores": 12,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -165,7 +192,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 12
+      "cores": 12,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -182,7 +212,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -199,7 +232,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 12
+      "cores": 12,
+      "packageType": "Boxed",
+      "stockCooler": "Not included",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -216,7 +252,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Boxed",
+      "stockCooler": "Not included",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -233,7 +272,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Fan listed, verify heatsink",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -250,7 +292,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -267,7 +312,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 8000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Includes Wraith Stealth",
+      "boxedCooler": "Wraith Spire"
     },
     "color": "Silver"
   },
@@ -284,7 +332,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 8000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "MPK",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -301,7 +352,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 8000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "MPK",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -318,7 +372,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 9000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Fan listed, verify heatsink",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -335,7 +392,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -352,7 +412,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -369,7 +432,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Boxed",
+      "stockCooler": "Includes Wraith Stealth",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -386,7 +452,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Boxed",
+      "stockCooler": "Includes Wraith Stealth",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -403,7 +472,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "MPK",
+      "stockCooler": "Seller mentions Wraith Stealth, verify bundle",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -420,7 +492,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -437,7 +512,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -454,7 +532,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 5000",
-      "cores": 8
+      "cores": 8,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Prism"
     },
     "color": "Silver"
   },
@@ -471,7 +552,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 20
+      "cores": 20,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -488,7 +572,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 24
+      "cores": 24,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -505,7 +592,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 14
+      "cores": 14,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -522,7 +612,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 14
+      "cores": 14,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "None"
     },
     "color": "Silver"
   },
@@ -539,7 +632,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 24
+      "cores": 24,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RH2"
     },
     "color": "Silver"
   },
@@ -556,7 +652,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 10
+      "cores": 10,
+      "packageType": "Unspecified",
+      "stockCooler": "Includes Laminar RM2",
+      "boxedCooler": "Laminar RM2"
     },
     "color": "Silver"
   },
@@ -573,7 +672,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 10
+      "cores": 10,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM2"
     },
     "color": "Silver"
   },
@@ -590,7 +692,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 20
+      "cores": 20,
+      "packageType": "Unspecified",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM2"
     },
     "color": "Silver"
   },
@@ -607,7 +712,10 @@
     "specs": {
       "socket": "LGA1851",
       "family": "Core Ultra 200S",
-      "cores": 20
+      "cores": 20,
+      "packageType": "Unspecified",
+      "stockCooler": "Includes Laminar RM2",
+      "boxedCooler": "Laminar RM2"
     },
     "color": "Silver"
   },
@@ -624,7 +732,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 14th Gen",
-      "cores": 10
+      "cores": 10,
+      "packageType": "Tray",
+      "stockCooler": "Seller mentions Laminar RM1, verify bundle",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -641,7 +752,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 12th Gen",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -658,7 +772,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 14th Gen",
-      "cores": 20
+      "cores": 20,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -675,7 +792,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 14th Gen",
-      "cores": 4
+      "cores": 4,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -692,7 +812,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 13th Gen",
-      "cores": 10
+      "cores": 10,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -709,7 +832,10 @@
     "specs": {
       "socket": "LGA1700",
       "family": "Core 14th Gen",
-      "cores": 20
+      "cores": 20,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Laminar RM1"
     },
     "color": "Silver"
   },
@@ -726,7 +852,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 3000G",
-      "cores": 4
+      "cores": 4,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -743,7 +872,10 @@
     "specs": {
       "socket": "AM4",
       "family": "Ryzen 3000G",
-      "cores": 4
+      "cores": 4,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Spire"
     },
     "color": "Silver"
   },
@@ -760,7 +892,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 7000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "Tray",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   },
@@ -777,7 +912,10 @@
     "specs": {
       "socket": "AM5",
       "family": "Ryzen 8000",
-      "cores": 6
+      "cores": 6,
+      "packageType": "MPK",
+      "stockCooler": "Unconfirmed",
+      "boxedCooler": "Wraith Stealth"
     },
     "color": "Silver"
   }

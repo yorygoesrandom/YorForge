@@ -5,7 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { Box3, Raycaster, Vector3 } from "three";
 import { catalog, showroom } from "../src/catalog.ts";
 import { check } from "../src/check.ts";
-import { rearY, roofZ, roofX, roofSpan, chassisProfiles } from "../src/chassis.ts";
+import { sceneMM, rearY, roofZ, roofX, roofSpan, chassisProfiles } from "../src/chassis.ts";
 import models from "../src/three/models.json" with { type: "json" };
 test("showroom parts pass compatibility", () => assert(check(showroom).ok));
 test("all SKU references resolve to readable meshes with finite bounds", async () => {
@@ -37,7 +37,12 @@ test("all SKU references resolve to readable meshes with finite bounds", async (
         }
         assert(clear > 144, p.name + " blocked " + label + " (" + clear + "/289 clear)");
       }
-      const left = -(asset.mm[0] / 100 - 0.46) / 2;
+      if (chassisProfiles[p.name].vertical) {
+        checkVent("bottom", [-1.77,1.07,0.07], [1,0,0], "y","z",0.24);
+        for (const x of [-0.75,0.50])
+          checkVent("rear", [x,2.21,-0.16], [0,-1,0], "x","z",0.32);
+      } else {
+      const left = -(sceneMM(chassisProfiles[p.name])[0] / 100 - 0.46) / 2;
       checkVent("rear", [left - 0.2, rearY, 0.304], [1,0,0], "y", "z", 0.4);
       const profile = chassisProfiles[p.name];
       const span = roofSpan(profile);
@@ -53,6 +58,7 @@ test("all SKU references resolve to readable meshes with finite bounds", async (
         checkVent("lower front", [2.6, -1.74, 0], [-1,0,0], "y", "z", 1.8);
         checkVent("shroud", [0.78, -1.5, 0.22], [0,1,0], "x", "z", 0.5);
       }
+      }
     }
     assert(
       !bounds.isEmpty() &&
@@ -64,7 +70,7 @@ test("all SKU references resolve to readable meshes with finite bounds", async (
     seen.add(asset.file);
   }
 });
-test("case envelopes cover all seven chassis families", () => {
+test("case envelopes cover all twelve chassis families", () => {
   const sizes = new Set(catalog.cases.map((p) => models[p.model].mm.join("x")));
-  assert.equal(sizes.size, 7);
+  assert.equal(sizes.size, 12);
 });

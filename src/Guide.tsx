@@ -33,9 +33,9 @@ const steps = [
   ],
   [
     "storage",
-    "SSD",
+    "Drive",
     "Fit the M.2 drive",
-    "A solid-state drive (SSD) stores your apps, games and files even when the PC is off.",
+    "A solid-state drive (SSD) or hard disk drive (HDD) stores your files when the PC is off.",
     "Locate the M.2 slot and align the notch on the drive with the connector. Match the retaining clip or screw to the drive length.",
   ],
   [
@@ -92,6 +92,8 @@ export default function Guide({
   const [i, set] = useState(0);
   const [key, label, title, role, hint] = steps[i];
   const part = build[key] ?? showroom[key]!;
+  const multiple = key === "storage" && build.storage?.drives;
+  const bay = key === "storage" && build.storage?.specs.bay;
   const last = i === steps.length - 1;
   return (
     <section id="how">
@@ -173,14 +175,14 @@ export default function Guide({
             <small>
               Step {i + 1} of 9 · {label}
             </small>
-            <h3>{title}</h3>
+            <h3>{multiple ? "Install each drive" : bay ? "Mount the SATA drive" : title}</h3>
             <p>{role}</p>
             <div className="guide-tip">
               <Box size={19} />
-              {key === "coolers" &&
+              {multiple ? "Install each NVMe SSD in a separate M.2 slot. Mount SATA drives in case trays and connect data and power to each. Choose the system drive when installing your OS." : bay ? "Secure the drive in a " + bay + " tray. Connect SATA data to the motherboard and SATA power to the power supply." : key === "coolers" &&
               "type" in part.specs &&
               part.specs.type === "Liquid AIO"
-                ? "Align the pump block over the processor. Check that the case supports the radiator size at the top and that the tubes reach without tight bends."
+                ? build.cases?.specs.sideRadiators ? "Attach the 240 mm radiator to the side bracket and align the pump over the processor." : "Align the pump block over the processor. Check that the case supports the radiator size at the top and that the tubes reach without tight bends."
                 : hint}
             </div>
             <button className="guide-pick" onClick={() => edit(key)}>

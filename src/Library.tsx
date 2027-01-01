@@ -1,24 +1,37 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import { X, Copy, Pencil, Trash2, FolderOpen, Save, Scale } from "lucide-react";
 import { requiredKeys, keys, catalog, money, type Build, type Key } from "./catalog";
+import {restoreDesk} from "./deskSetup";
+import {owned} from "./ownership";
+import {adapters,adapterIds,adapterKeys,readAdapter,restoreAdapter} from "./adapters";
+import { localPart, localId } from "./ownership";
+import { drivesOf } from "./drives";
 import { check } from "./check";
 import "./library.css";
 
 const store = "yorforge.library.v1";
-type Item = { id: string; name: string; parts: Partial<Record<Key, string>> };
-function ids(pc: Build) {
-  return Object.fromEntries(
-    keys.filter((k) => pc[k]).map((k) => [k, pc[k]!.id]),
-  );
+const savedKeys=[...keys,...adapterKeys,"desk"] as const;
+type Item = { id: string; name: string; parts: Partial<Record<typeof savedKeys[number], string>> };
+function ids(pc: Build):Item["parts"] {
+  return {...Object.fromEntries(keys.filter(k=>pc[k]).map(k=>[k,localId(pc[k]!)])),...adapterIds(pc,true),...(pc.desk?{desk:pc.desk.id}:{})};
 }
 function restore(item: Item) {
   const pc: Build = {};
   const missing: string[] = [];
   for (const k of keys) {
     if (!item.parts[k]) continue;
-    const part = catalog[k].find((p) => p.id === item.parts[k]);
+    const part = localPart(k, item.parts[k]);
     if (part) Object.assign(pc, { [k]: part });
     else missing.push(catalog[k][0].category);
+  }
+  for(const k of adapterKeys){
+    const id=item.parts[k];
+    if(id && readAdapter(id,true)===k) pc[k]=restoreAdapter(k,id);
+  }
+  if(item.parts.desk){
+    const setup=restoreDesk(item.parts.desk);
+    if(setup) pc.desk=setup;
+    else missing.push("Accessories");
   }
   return { ...item, pc, missing, report: check(pc) };
 }
@@ -60,8 +73,9 @@ export function useBuildCount(build: Build) {
         .filter((x) => x.report.ok)
         .map((x) => signature(x.pc)),
     );
+    const current=ids(build);
     const savedCurrent = saved?.find((x) =>
-      keys.every((k) => x.parts[k] === build[k]?.id),
+      savedKeys.every(k=>x.parts[k]===current[k]),
     );
     if (check(build).ok) complete.add(signature(build));
     return { completed: complete.size, savedCurrent };
@@ -131,7 +145,7 @@ export default function Library({
   const current = ids(build);
   const count = Object.keys(current).length;
   const list = useMemo(() => (items ?? []).map(restore), [items]);
-  const match = list.find((x) => keys.every((k) => x.parts[k] === current[k]));
+  const match = list.find((x) => savedKeys.every(k=>x.parts[k]===current[k]));
   const compared = list.filter((x) => pair.includes(x.id));
   const group = (x: (typeof list)[number]) =>
     x.missing.length || x.report.errors.length ? "Needs review"
@@ -140,7 +154,7 @@ export default function Library({
   function open(item: ReturnType<typeof restore>) {
     if (
       count &&
-      !list.some((x) => keys.every((k) => x.parts[k] === current[k]))
+      !list.some((x) => savedKeys.every(k=>x.parts[k]===current[k]))
     ) {
       if (
         !commit(
@@ -181,7 +195,7 @@ export default function Library({
         <section className="library-current">
           <small>Current PC {count > 0 && (match ? "· Saved" : "· Unsaved")}</small>
           <h3>
-            {count ? count + " of " + requiredKeys(build).length + " parts selected" : "No parts selected yet"}
+            {count ? keys.filter(k=>build[k]).length + " of " + requiredKeys(build).length + " parts selected" + (build.wifi || build.bluetooth ? " + USB adapters" : "") + (build.desk ? " + "+build.desk.items.length+" accessories" : "") : "No parts selected yet"}
           </h3>
           <p>
             {match
@@ -295,7 +309,7 @@ export default function Library({
                 <div>
                   {compared.map((x) => (
                     <span key={x.id}>
-                      {money(x.report.total)} · {x.report.watts} W
+                      {x.report.ownedValue>0 && "To buy · "}{money(x.report.total)} · {x.report.watts} W
                     </span>
                   ))}
                 </div>
@@ -307,6 +321,15 @@ export default function Library({
                     ),
                   )}
                 </p>
+                {compared.some(x=>x.pc.desk) && <section className={compared[0].parts.desk!==compared[1].parts.desk?"diff":""}>
+                  <small>Accessories</small>
+                  <div>{compared.map(x=><span key={x.id}>{x.pc.desk ? x.pc.desk.items.map(p=>p.name).join(" + ")+" · "+money(x.pc.desk.price) : "—"}</span>)}</div>
+                </section>}
+                {adapterKeys.filter(k=>compared.some(x=>x.pc[k])).map(k=>
+                  <section key={k} className={compared[0].parts[k]!==compared[1].parts[k]?"diff":""}>
+                    <small>{adapters[k].category}</small>
+                    <div>{compared.map(x=><span key={x.id}>{x.pc[k] ? x.pc[k].name+" · "+(owned(x.pc[k])?"Owned":money(x.pc[k].price)) : "—"}</span>)}</div>
+                  </section>)}
                 {keys.map((k) => (
                   <section
                     key={k}
@@ -320,7 +343,7 @@ export default function Library({
                     <div>
                       {compared.map((x) => (
                         <span key={x.id}>
-                          {x.pc[k]
+                          {k === "storage" && x.pc.storage ? drivesOf(x.pc.storage).map(d => d.brand + " " + d.name).join(" + ") : x.pc[k]
                             ? x.pc[k].brand +
                               " " +
                               x.pc[k].name +
@@ -338,17 +361,18 @@ export default function Library({
             )}
             {visible.map((x) => {
               const { pc, report, id } = x;
-              const image = pc.cases ?? pc.gpus ?? Object.values(pc)[0];
+              const image = pc.cases ?? pc.gpus ?? keys.map(k=>pc[k]).find(Boolean);
               return (
                 <section className="vault-item" key={id}>
                   {image && <img alt={image.name} src={image.image} />}
                   <div>
                     <h3>{x.name}</h3>
-                    <b>{money(report.total)}</b> ·{" "}
+                    {pc.desk && <details><summary>{pc.desk.items.length} accessories · {money(pc.desk.price)}</summary>{pc.desk.items.map(p=><p key={p.source}>{p.type} · {p.name} · {money(p.price)}</p>)}</details>}
+                    <b>{report.ownedValue>0 && "To buy · "}{money(report.total)}</b> ·{" "}
                     {requiredKeys(pc).length - report.missing.length}/{requiredKeys(pc).length} parts ·{" "}
                     {report.watts} W
                     <div>
-                      {[pc.cpus?.name, pc.gpus?.name]
+                      {[pc.cpus?.name, pc.gpus?.name,pc.wifi?.name,pc.bluetooth?.name]
                         .filter(Boolean)
                         .join(" · ")}
                     </div>

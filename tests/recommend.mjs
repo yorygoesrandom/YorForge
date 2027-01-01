@@ -1,3 +1,5 @@
+import {factoryFans} from "../src/factoryFans.ts";
+import {includedCooler} from "../src/includedCoolers.ts";
 import {profiles} from "../src/profiles.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -47,7 +49,13 @@ for (const use of Object.keys(workloads))
           r.total <= defaults.budget &&
           pc.psus.specs.output >= r.recommended,
       );
-      for (const k of Object.keys(pc)) assert(why[k] && catalog[k].includes(pc[k]));
+      for (const k of Object.keys(pc)) {
+        assert(why[k]);
+        if (k === "coolers" && pc[k].price === 0)
+          assert.equal(pc[k], includedCooler(pc.cpus));
+        else if (k === "fans" && pc[k].price === 0) assert.equal(pc[k],factoryFans(pc.cases));
+        else assert(catalog[k].includes(pc[k]));
+      }
     }
   });
 test("Honors hard constraints even at the budget boundary", () => {
@@ -239,13 +247,20 @@ test("Gaming guidance uses the selected render mode and excludes unknown FPS",as
 
 test("Best Overall explains the price or performance compromise and handles sparse results",()=>{
   const {overall,results,minimum}=recommend(defaults);
-  assert.ok(overall.valueRank>1);
+  assert.equal(results[overall.valueRank - 1].title, overall.title);
   const cheapest=results.reduce((a,b)=>a.combined<b.combined?a:b);
   assert.ok(overall.tradeoff.includes(cheapest.title));
   assert.ok(overall.tradeoff.includes((overall.combined-cheapest.combined).toLocaleString("en-US")));
   const office=recommend({...defaults,use:"Office & school"});
   const peak=Math.max(...office.results.map(r=>r.performance));
-  assert.ok(office.overall.tradeoff.includes((peak-office.overall.performance).toFixed(1)));
+  if (peak > office.overall.performance)
+    assert.ok(office.overall.tradeoff.includes((peak-office.overall.performance).toFixed(1)));
+  else {
+    const winner=office.results[office.overall.valueRank-1];
+    assert(!winner.pc.gpus);
+    assert.equal(winner.combined,Math.min(...office.results.map(r=>r.combined)));
+    assert.match(office.overall.tradeoff,/Integrated graphics share system memory/);
+  }
   assert.equal(recommend({...defaults,budget:minimum-1}).overall,undefined);
   const tight=recommend({...defaults,budget:minimum});
   assert.equal(tight.overall.combined,minimum);

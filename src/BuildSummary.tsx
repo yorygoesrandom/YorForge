@@ -1,3 +1,8 @@
+import { kitsOf } from "./memory";
+import {DeskList} from "./DeskList";
+import { WirelessList } from "./WirelessOptions";
+import { ownershipLabel } from "./ownership";
+import { StorePrices } from "./StorePrices";
 import { useState } from "react";
 import {
   FileDown,
@@ -9,13 +14,14 @@ import {
   TriangleAlert,
   ArrowUpRight,
 } from "lucide-react";
+import { drivesOf } from "./drives";
 import { keys, money, specs, type Build, type Key } from "./catalog";
 import { check } from "./check";
 import { ProductPhoto } from "./ProductPhoto";
 import "./summary.css";
 
 type Props = {
-  pc: Required<Build>;
+  pc: import("./catalog").TowerBuild;
   shot: string;
   name: string;
   rename: (name: string) => void;
@@ -32,7 +38,7 @@ export function BuildSummary({
   revisit,
   review,
 }: Props) {
-  const { watts, total, recommended, warnings, plan } = check(pc);
+  const { watts, total, ownedValue, catalogTotal, recommended, warnings, plan } = check(pc);
   const [sort, order] = useState("Component"),
     [busy, wait] = useState(false),
     [failed, error] = useState(false);
@@ -43,9 +49,11 @@ export function BuildSummary({
     ["Processor", pc.cpus.price, "#817bff"],
     ["Other parts", total - (pc.gpus?.price ?? 0) - pc.cpus.price, "#cc8eff"],
   ] as const;
-  const parts = keys.filter(k => pc[k]);
-  if (sort === "Price") parts.sort((a, b) => pc[b].price - pc[a].price);
-  if (sort === "Power") parts.sort((a, b) => pc[b].watts - pc[a].watts);
+  const parts = keys.filter(k => pc[k]).flatMap(k =>
+    (k === "storage" ? drivesOf(pc.storage) : k==="ram" ? kitsOf(pc.ram) : [pc[k]]).map((p, index) => ({ k, p, index }))
+  );
+  if (sort === "Price") parts.sort((a, b) => b.p.price - a.p.price);
+  if (sort === "Power") parts.sort((a, b) => b.p.watts - a.p.watts);
   async function exportPdf() {
     wait(true);
     error(false);
@@ -112,15 +120,16 @@ export function BuildSummary({
           <article>
             <small>
               <Layers size={16} />
-              Parts total · {parts.length} items
+              {ownedValue ? "Purchase total" : "Parts total"} · {parts.length+(pc.desk?.items.length??0)+Number(!!pc.wifi)+Number(!!pc.bluetooth)} items
             </small>
             <div className="recap-price">{money(total)}</div>
+            {ownedValue>0 && <p>Parts value {money(catalogTotal)} · Already owned −{money(ownedValue)}</p>}
             <div className="cost-bar">
               {groups.map(([title, value, color]) => (
                 <span
                   key={title}
                   style={{
-                    width: (value / total) * 100 + "%",
+                    width: total ? (value / total) * 100 + "%" : "0%",
                     background: color,
                   }}
                 />
@@ -135,7 +144,7 @@ export function BuildSummary({
               ))}
             </div>
             <p>
-              DynaQuest PC and EasyPC · Price snapshot. Prices and stock may
+              DynaQuest PC, EasyPC and RAKK · Price snapshot. Prices and stock may
               change.
             </p>
           </article>
@@ -192,22 +201,22 @@ export function BuildSummary({
             </select>
           </label>
         </div>
-        {parts.map((k) => {
-          const p = pc[k];
+        {parts.map(({k,p,index}) => {
           return (
-            <div className="recap-item" key={k}>
+            <div className="recap-item" key={k + index}>
               <ProductPhoto part={p} category={k} build={pc} />
               <div>
                 <span>
-                  {p.category} · {p.color}
+                  {k === "storage" ? (index ? "Drive " + (index+1) : "System drive") : p.category} · {p.color}
                 </span>
                 <h4>
                   {p.brand} {p.name}
                 </h4>
+                {ownershipLabel(p)!=="Owned" && !p.id.startsWith("included-") && <StorePrices source={p.source} />}
                 <details>
                   <summary>Specs & placement</summary>
                   <p>{specs(p)}</p>
-                  <p>{plan.notes[k]}</p>
+                  <p>{k === "storage" ? check({...pc, storage: drivesOf(pc.storage)[index]}).plan.notes.storage : plan.notes[k]}</p>
                 </details>
               </div>
               <span>
@@ -215,7 +224,7 @@ export function BuildSummary({
                   ? pc.psus.specs.output + " W PSU"
                   : p.watts + " W"}
               </span>
-              <b>{money(p.price)}</b>
+              <b>{ownershipLabel(p)} {money(p.price)}</b>
               <button
                 aria-label={"Edit " + p.category}
                 title={"Edit " + p.category}
@@ -226,8 +235,10 @@ export function BuildSummary({
             </div>
           );
         })}
+        <WirelessList pc={pc}/>
+        <DeskList pc={pc}/>
         <div className="list-title">
-          <span>Parts total</span>
+          <span>{ownedValue ? "Purchase total" : "Parts total"}</span>
           <b>{money(total)}</b>
         </div>
       </article>

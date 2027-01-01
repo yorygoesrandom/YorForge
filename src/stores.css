@@ -1,0 +1,31 @@
+.store-prices {
+  min-width: 0;
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #dbeafe;
+  overflow-wrap: anywhere;
+}
+.store-prices[open] {
+  padding: 10px;
+  border: 1px solid #344c74;
+  background: #091327;
+  border-radius: 12px;
+}
+.store-prices > summary { color: #91cdff; cursor: pointer; font-weight: 600; }
+.store-prices > a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 0;
+  border-top: 1px solid #263853;
+  color: #e0efff;
+  font-variant-numeric: tabular-nums;
+}
+.store-prices > a:hover {color: #8dd7ff; text-decoration: underline}
+.store-prices > a span:last-child { text-align: right; }
+.store-prices small, .store-prices strong { display: block; font-size: 12px; color: #aebfd7; }
+.store-prices > small { margin: 6px 0; }
+.store-prices strong { color: #77ecd2; }

@@ -31,7 +31,8 @@ test("all case pairs enforce listed GPU lengths and cooling limits", () => {
     for (const gpus of catalog.gpus)
       assert.equal(
         check({ cases, gpus }).errors.length === 0,
-        gpus.specs.length <= cases.specs.gpuMM,
+        gpus.specs.length <= cases.specs.gpuMM &&
+          (cases.name !== "CH170 Digital" || (gpus.specs.width <= 138 && gpus.specs.thickness <= 65)),
         gpus.name + " / " + cases.name,
       );
     for (const coolers of catalog.coolers) {
@@ -40,7 +41,7 @@ test("all case pairs enforce listed GPU lengths and cooling limits", () => {
         check({ cases, coolers }).errors.length === 0,
         f.type === "Air"
           ? f.height <= cases.specs.coolerMM
-          : cases.specs.topRadiators.includes(f.radiator),
+          : (cases.specs.sideRadiators ?? cases.specs.topRadiators).includes(f.radiator),
         cases.name + " / " + coolers.name,
       );
     }

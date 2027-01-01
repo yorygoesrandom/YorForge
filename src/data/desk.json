@@ -3,48 +3,241 @@
     "name": "Philips 22E2N1100L",
     "type": "Monitor",
     "price": 3580,
-    "source": "https://dynaquestpc.com/products/philips-22e2n1100l-21-5-va-fhd-1920x1080-100hz-120hz-oc-4ms-gtg-lcd-adaptive-sync-gaming-monitor-with-tilt-adjustment?variant=52263263797541"
+    "source": "https://dynaquestpc.com/products/philips-22e2n1100l-21-5-va-fhd-1920x1080-100hz-120hz-oc-4ms-gtg-lcd-adaptive-sync-gaming-monitor-with-tilt-adjustment?variant=52263263797541",
+    "detail": "21.5″ VA · 1080p · 100 Hz",
+    "image": "/products/dq-52263263797541.webp"
   },
   {
     "name": "AOC 22B40HM/71",
     "type": "Monitor",
     "price": 3790,
-    "source": "https://dynaquestpc.com/products/aoc-22b40hm-71-21-5-va-120hz-fhd-1ms-vga-hdmi-monitor-wall-vesa-mountable?variant=52893343940901"
+    "source": "https://dynaquestpc.com/products/aoc-22b40hm-71-21-5-va-120hz-fhd-1ms-vga-hdmi-monitor-wall-vesa-mountable?variant=52893343940901",
+    "detail": "21.5″ VA · 1080p · 120 Hz",
+    "image": "/products/dq-52893343940901.webp"
   },
   {
     "name": "MSI Pro MP225 E12VL",
     "type": "Monitor",
     "price": 3895,
-    "source": "https://dynaquestpc.com/products/msi-pro-mp225-e12vl-21-45-va-120hz-fhd-1920x1080-1ms-mprt-4ms-gtg-adaptive-sync-business-productivity-monitor-with-tilt-adjustment?variant=52375795040549"
+    "source": "https://dynaquestpc.com/products/msi-pro-mp225-e12vl-21-45-va-120hz-fhd-1920x1080-1ms-mprt-4ms-gtg-adaptive-sync-business-productivity-monitor-with-tilt-adjustment?variant=52375795040549",
+    "detail": "21.45″ VA · 1080p · 120 Hz",
+    "image": "/products/dq-52375795040549.webp"
   },
   {
     "name": "Aula AC101",
     "type": "Keyboard + mouse",
     "price": 320,
-    "source": "https://dynaquestpc.com/products/aula-ac101-usb-black-wired-keyboard-and-mouse-combo?variant=51490827141413"
+    "source": "https://dynaquestpc.com/products/aula-ac101-usb-black-wired-keyboard-and-mouse-combo?variant=51490827141413",
+    "detail": "Wired USB",
+    "image": "/products/dq-51490827141413.webp"
   },
   {
     "name": "Havit KB376 + MS1034",
     "type": "Keyboard + mouse",
     "price": 450,
-    "source": "https://dynaquestpc.com/products/havit-gamenote-hv-kb376-and-hv-ms1034-white-rgb-backlit-keyboard-and-mouse-combo?variant=52488224899365"
+    "source": "https://dynaquestpc.com/products/havit-gamenote-hv-kb376-and-hv-ms1034-white-rgb-backlit-keyboard-and-mouse-combo?variant=52488224899365",
+    "detail": "White · RGB",
+    "image": "/products/dq-52488224899365.webp"
   },
   {
     "name": "Rapoo NX1600",
     "type": "Keyboard + mouse",
     "price": 450,
-    "source": "https://dynaquestpc.com/products/rapoo-nx1600-wired-optical-keyboard-mouse?variant=45846354428197"
+    "source": "https://dynaquestpc.com/products/rapoo-nx1600-wired-optical-keyboard-mouse?variant=45846354428197",
+    "detail": "Wired optical",
+    "image": "/products/dq-45846354428197.webp"
   },
   {
     "name": "Havit KB501CM + mousepad",
     "type": "Keyboard + mouse",
     "price": 790,
-    "source": "https://dynaquestpc.com/products/havit-gamenote-kb501cm-3-in-1-gaming-combo-mouse-keyboard-mousepad?variant=54376855535909"
+    "source": "https://dynaquestpc.com/products/havit-gamenote-kb501cm-3-in-1-gaming-combo-mouse-keyboard-mousepad?variant=54376855535909",
+    "detail": "Includes mousepad",
+    "image": "/products/dq-54376855535909.webp"
   },
   {
     "name": "Havit KB501CM + headset",
     "type": "Keyboard + mouse",
     "price": 995,
-    "source": "https://dynaquestpc.com/products/havit-gamenote-kb501cm-4-in-1-gaming-combo?variant=46733279068453"
+    "source": "https://dynaquestpc.com/products/havit-gamenote-kb501cm-4-in-1-gaming-combo?variant=46733279068453",
+    "includesHeadset": true,
+    "detail": "Includes headset",
+    "image": "/products/dq-46733279068453.webp"
+  },
+  {
+    "name": "Philips 24E2G2200/71",
+    "type": "Monitor",
+    "price": 4695,
+    "detail": "24″ IPS · 1080p · 180 Hz",
+    "source": "https://dynaquestpc.com/products/philips-24e2g2200-71-24-fhd-1920x1080-144hz-0-5ms-ips-monitor-with-tilt-adjustment-black?variant=53726138794277",
+    "image": "/products/dq-53726138794277.webp"
+  },
+  {
+    "name": "MSI MAG 245F X24",
+    "type": "Monitor",
+    "price": 6670,
+    "detail": "23.8″ IPS · 1080p · 240 Hz",
+    "source": "https://dynaquestpc.com/products/msi-mag-245f-x24-23-8-ips-240hz-fhd-1920x1080-0-5ms-gtg-min-rapid-flat-gaming-monitor-with-tilt-adjustment?variant=51773499080997",
+    "image": "/products/dq-51773499080997.webp"
+  },
+  {
+    "name": "AOC Q27B36X",
+    "type": "Monitor",
+    "price": 8370,
+    "detail": "27″ IPS · 1440p · 144 Hz",
+    "source": "https://dynaquestpc.com/products/aoc-q27b36x-27-ips-144hz-qhd-2560-x-1440-0-5ms-hdr10-adaptive-sync-gaming-monitor-tilt?variant=51929934201125",
+    "image": "/products/dq-51929934201125.webp"
+  },
+  {
+    "name": "MSI MAG 275QF E20",
+    "type": "Monitor",
+    "price": 11540,
+    "detail": "27″ IPS · 1440p · up to 200 Hz",
+    "source": "https://dynaquestpc.com/products/msi-mag-275qf-e20-27-ips-200hz-wqhd-2560x1440-0-5ms-gtg-rapid-gaming-monitor-with-tilt-adjustment?variant=52271453798693",
+    "image": "/products/dq-52271453798693.webp"
+  },
+  {
+    "name": "LG UltraFine 27U711B-B",
+    "type": "Monitor",
+    "price": 13450,
+    "detail": "27″ IPS · 4K · 60 Hz",
+    "source": "https://dynaquestpc.com/products/lg-ultrafine-27u711b-b-27-ips-60hz-4k-3840x2160-5ms-gtg-monitor-with-tilt-adjustment?variant=52511954600229",
+    "image": "/products/dq-52511954600229.webp"
+  },
+  {
+    "name": "AOC U27G4",
+    "type": "Monitor",
+    "price": 16985,
+    "detail": "27″ IPS · 4K 160 Hz / 1080p 320 Hz",
+    "source": "https://dynaquestpc.com/products/aoc-u27g4-27-ips-fhd-320hz-uhd-160hz-dual-mode-3840x2160-pivot-monitor?variant=52749194297637",
+    "image": "/products/dq-52749194297637.webp"
+  },
+  {
+    "name": "Logitech K120",
+    "type": "Keyboard",
+    "price": 445,
+    "detail": "Wired USB",
+    "source": "https://dynaquestpc.com/products/logitech-k120-usb-keyboard?variant=1070907457541",
+    "image": "/products/dq-1070907457541.webp"
+  },
+  {
+    "name": "Logitech K270",
+    "type": "Keyboard",
+    "price": 1075,
+    "detail": "Wireless",
+    "source": "https://dynaquestpc.com/products/logitech-k270-wireless-keyboard?variant=1070914928645",
+    "image": "/products/dq-1070914928645.webp"
+  },
+  {
+    "name": "Logitech Pebble Keys 2 K380s",
+    "type": "Keyboard",
+    "price": 1975,
+    "detail": "White · Multi-device",
+    "source": "https://dynaquestpc.com/products/logitech-k380s-pebble-keys-2-multi-device-keyboard-graphite?variant=51974141542693",
+    "image": "/products/dq-51974141542693.webp"
+  },
+  {
+    "name": "Aula F75",
+    "type": "Keyboard",
+    "price": 2275,
+    "detail": "Gradient Gray · Mechanical · Reaper",
+    "source": "https://dynaquestpc.com/products/aula-f75-mechanical-keyboard-75-80-key-rgb-tri-mode-wired-bluetooth-2-4g-gasket-structure-hot-swap-gaming-keyboard?variant=51346609766693",
+    "image": "/products/dq-51346609766693.webp"
+  },
+  {
+    "name": "Aula F75 HE",
+    "type": "Keyboard",
+    "price": 2570,
+    "detail": "White Contour · Magnetic switches",
+    "source": "https://dynaquestpc.com/products/aula-f75-he-3in1-gaming-magnetic-switch-black-king-magnetic-switch-dragon-king-magnetic-switch?variant=52843175608613",
+    "image": "/products/dq-52843175608613.webp"
+  },
+  {
+    "name": "Logitech M100R",
+    "type": "Mouse",
+    "price": 317,
+    "detail": "Wired USB",
+    "source": "https://dynaquestpc.com/products/logitech-m100r-optical-usb-wired-mouse?variant=1075788152837",
+    "image": "/products/dq-1075788152837.webp"
+  },
+  {
+    "name": "Logitech M221",
+    "type": "Mouse",
+    "price": 630,
+    "detail": "Charcoal · Silent wireless",
+    "source": "https://dynaquestpc.com/products/logitech-m221-silent-charcoal-blue-red?variant=39373844578389",
+    "image": "/products/dq-39373844578389.webp"
+  },
+  {
+    "name": "Logitech M331",
+    "type": "Mouse",
+    "price": 895,
+    "detail": "Black · Silent wireless",
+    "source": "https://dynaquestpc.com/products/logitech-m331-silent-plus-black-blue-red?variant=39482513784917",
+    "image": "/products/dq-39482513784917.webp"
+  },
+  {
+    "name": "Logitech G102 Lightsync",
+    "type": "Mouse",
+    "price": 940,
+    "detail": "Black · Wired gaming",
+    "source": "https://dynaquestpc.com/products/logitech-g102-lightsync-gaming-mouse-black-white?variant=32706116649045",
+    "image": "/products/dq-32706116649045.webp"
+  },
+  {
+    "name": "Logitech G304 Lightspeed",
+    "type": "Mouse",
+    "price": 1610,
+    "detail": "White · Wireless gaming",
+    "source": "https://dynaquestpc.com/products/logitech-g304-lightspeed-wireless-gaming-mouse?variant=32706112946261",
+    "image": "/products/dq-32706112946261.webp"
+  },
+  {
+    "name": "Logitech H111",
+    "type": "Headset",
+    "price": 445,
+    "detail": "Stereo · Microphone",
+    "source": "https://dynaquestpc.com/products/logitech-h111-stereo-headset?variant=8500512227381",
+    "image": "/products/dq-8500512227381.webp"
+  },
+  {
+    "name": "Edifier K800",
+    "type": "Headset",
+    "price": 825,
+    "detail": "Black · USB",
+    "source": "https://dynaquestpc.com/products/edifier-k800-usb-headset?variant=32623653978197",
+    "image": "/products/dq-32623653978197.webp"
+  },
+  {
+    "name": "Rapoo VH360",
+    "type": "Headset",
+    "price": 850,
+    "detail": "Black · Wired RGB",
+    "source": "https://dynaquestpc.com/products/rapoo-vh360-rgb-wired-black-gaming-headset-11920?variant=50695584743717",
+    "image": "/products/dq-50695584743717.webp"
+  },
+  {
+    "name": "Aula Mountain S6",
+    "type": "Headset",
+    "price": 995,
+    "detail": "Black · Wireless",
+    "source": "https://dynaquestpc.com/products/aula-mountain-s6-wireless-gaming-headset?variant=52969587999013",
+    "image": "/products/dq-52969587999013.webp"
+  },
+  {
+    "name": "Logitech H390",
+    "type": "Headset",
+    "price": 1590,
+    "detail": "USB · Noise-cancelling microphone",
+    "source": "https://dynaquestpc.com/products/logitech-h390-usb-computer-headset-w-noise-cancelling-mic?variant=32232736260181",
+    "image": "/products/dq-32232736260181.webp"
+  },
+  {
+    "name": "Logitech G335",
+    "type": "Headset",
+    "price": 3045,
+    "detail": "Black · Wired gaming",
+    "source": "https://dynaquestpc.com/products/logitech-g335-black-gaming-headset?variant=39490985656405",
+    "image": "/products/dq-39490985656405.webp"
   }
 ]

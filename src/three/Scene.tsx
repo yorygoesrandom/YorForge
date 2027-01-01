@@ -1,3 +1,5 @@
+import { kitsOf } from "../memory";
+import { drivesOf } from "../drives";
 import { Loading, Tip } from "../Yory";
 import { useAssemblyAudio } from "./useAssemblyAudio";
 import "./studio.css";
@@ -68,6 +70,8 @@ export default function Scene({
   finish: (img: string) => void;
   demoMode: boolean;
 }) {
+  const drives = drivesOf(build.storage);
+  const [driveIndex, selectDrive] = useState(0);
   const [focus, pick] = useState<Key | null>(null),
     [reset, resetView] = useState(0),
     dragging = useRef(false),
@@ -123,7 +127,7 @@ export default function Scene({
       ? build.coolers?.name.includes("ARGB") ||
         build.coolers?.specs.lighting === "ARGB"
       : zone === "Memory"
-        ? build.ram?.name.includes("RGB")
+        ? kitsOf(build.ram).some(k=>k.name.includes("RGB"))
         : zone === "Case"
           ? build.fans?.specs.lighting === "ARGB" ||
             build.cases?.name.includes("Velox") ||
@@ -216,14 +220,14 @@ export default function Scene({
     }
   };
   const [lab, configure] = useState(initial),
-    standard = sequence(lab).filter(k => build[k]),
+    standard = sequence(lab).filter(k => build[k] && (k !== "fans" || build.fans?.specs.count)).flatMap(k => k === "storage" ? drives.map(() => k) : [k]),
     loop = lab.mode === "Loop",
     tank = lab.mode === "Tank",
     experimental = loop || tank;
   const cooling = coolingEstimate(build as Required<Build>, fanLayout.start, fanLayout.reverse,
     tune(s,"Case").speed, tune(s,"CPU").speed, loop);
   const allowed =
-    build.cases?.specs.topRadiators?.includes(360) &&
+    (build.cases?.specs.topRadiators as readonly number[] | undefined)?.includes(360) &&
     ["AM4", "AM5", "LGA1700"].includes(build.cpus!.specs.socket);
   function change(v: Partial<Lab>) {
     configure({ ...lab, ...v });
@@ -263,32 +267,34 @@ export default function Scene({
   const [prepared, prepare] = useState(false);
   const [waiting, promptAction] = useState(false);
   const [missed, setMissed] = useState(false);
+  const order = custom ?? standard;
+  const slot = order.slice(0, Math.max(0, step)).filter(k => k === "storage").length;
+  const bay = drives[slot]?.specs.bay;
   const lessons: Record<Key, string> = {
     cpus: "If the CPU rocks, stop. Line up the corner triangle and socket notches before lowering it.",
     motherboards: "Check the rear ports and each screw hole. Remove any extra standoff under the board before fastening it.",
     ram: "If a clip stays open, compare the notch with the slot divider. Press evenly at both ends.",
     gpus: "If the card sits crooked, check the rear slot covers and the PCIe latch before reseating it.",
-    storage: "Insert the drive at an angle, then lower the free end onto the matching standoff.",
+    storage: bay ? "Secure the drive. Connect the narrow SATA data cable to the motherboard and the wide power plug to the PSU." : "Insert the drive at an angle, then lower the free end onto the matching standoff.",
     fans: "Look for the airflow arrow on the frame. Leave the intake and exhaust clear of cables.",
     coolers: "Check the mounting kit and remove protective film. Tighten opposite screws in small turns.",
     psus: "Check that the fan faces a vent and use the modular cables supplied for this power supply.",
     cases: "Check the panel tabs before sliding the cover into place.",
   };
-  const order = custom ?? standard;
   const guided = step >= 0,
     current = order[step],
-    part = current && build[current];
+    part = current === "storage" ? drives[slot] : current && build[current];
   const hints: Record<(typeof order)[number], string> = {
-    psus: "Slide the power supply into the rear opening.",
+    psus: build.cases?.specs.maxPsuMM ? "Attach the power supply to the upper bracket and leave space for the GPU." : "Slide the power supply into the rear opening.",
     motherboards: tank
       ? "Position the board on the tank mounting rails."
       : "Align the rear ports and standoff holes with the case tray.",
     cpus: "Match the corner marker and lower the CPU into the socket.",
-    storage: "Align the keyed edge with the M.2 connector.",
+    storage: bay ? (tank ? "Keep the SATA drive outside the tank." : "Seat the drive in the " + bay + " tray, then connect SATA data and power.") : "Align the keyed edge with the M.2 connector.",
     ram: "Line up the notches with the listed DIMM positions.",
     fans: "Fit the selected fans to the case mounts.",
     coolers: build.coolers?.specs.radiator
-      ? "Align the pump over the CPU and the radiator with the top mounts."
+      ? build.cases?.specs.sideRadiators ? "Secure the radiator to the side bracket and seat the pump." : "Align the pump over the CPU and the radiator with the top mounts."
       : "Center the heatsink base on the CPU.",
     gpus: tank
       ? "Seat the graphics card on the primary PCIe connector inside the tank."
@@ -301,7 +307,7 @@ export default function Scene({
         ? "Open memory clips"
         : current === "coolers"
           ? "Apply thermal paste"
-          : current === "motherboards" || current === "storage"
+          : current === "motherboards" || (current === "storage" && !bay)
             ? "Turn screwdriver"
             : null;
   function manualDrop() {
@@ -317,7 +323,7 @@ export default function Scene({
   }
   function canPick(key: (typeof order)[number]) {
     const placed = order.slice(0, step);
-    if (key === "psus" || key === "motherboards" || key === "fans") return true;
+    if (key === "psus" || key === "motherboards" || key === "fans" || (key === "storage" && bay)) return true;
     if (!placed.includes("motherboards")) return false;
     if (key === "coolers")
       return (
@@ -344,7 +350,8 @@ export default function Scene({
     );
     if (panel.current) panel.current.scrollTop = 0;
   }
-  const p = focus && build[focus];
+  const inspected = drives[driveIndex] ?? drives[0];
+  const p = focus === "storage" ? inspected : focus && build[focus];
   return (
     <div
       ref={workspace}
@@ -398,7 +405,7 @@ export default function Scene({
                   >
                     <Tower
                       lab={lab}
-                      build={build as Required<Build>}
+                      build={(focus === "storage" ? {...build, storage: inspected} : build) as Required<Build>}
                       settings={guided ? { ...s, on: false } : s}
                       assembly={
                         guided
@@ -611,7 +618,7 @@ export default function Scene({
             <div className="flex gap-1 my-4">
               {[...order, "cables"].map((k, i) => (
                 <span
-                  key={k}
+                  key={i}
                   className={
                     "h-1 flex-1 rounded " +
                     (i < step
@@ -634,12 +641,12 @@ export default function Scene({
                     arrange([
                       ...order.slice(0, step),
                       k,
-                      ...order.slice(step).filter((v) => v !== k),
+                      ...order.slice(step).filter((_,i,rest) => i !== rest.indexOf(k)),
                     ]);
                     prepare(false);
                   }}
                 >
-                  {order.slice(step).map((k) => (
+                  {[...new Set(order.slice(step))].map((k) => (
                     <option key={k} value={k} disabled={!canPick(k)}>
                       {build[k]?.category}
                       {canPick(k) ? "" : " (locked)"}
@@ -660,8 +667,8 @@ export default function Scene({
                 </>
               ) : part ? (
                 <>
-                  <h3>{part.category}</h3>
-                  <ProductPhoto part={part} category={current} build={build} />
+                  <h3>{part.category}{current === "storage" && drives.length > 1 && " · " + (slot + 1) + " of " + drives.length}</h3>
+                  <ProductPhoto storageSlot={current === "storage" ? slot : undefined} part={part} category={current} build={build} />
                   <strong>
                     {part.brand} {part.name} · {part.color}
                   </strong>
@@ -715,7 +722,7 @@ export default function Scene({
                         ? build.motherboards?.specs.format
                         : current === "fans" && fanLayout.start
                           ? "Kit begins at " + mounts[fanLayout.start].face.toLowerCase() + " mount"
-                          : placement(build).notes[current]}
+                          : current === "storage" ? placement({...build, storage: drives[slot]}).notes.storage : placement(build).notes[current]}
                   </p>
                 </>
               ) : (
@@ -830,20 +837,25 @@ export default function Scene({
                 </label>
                 {p && (
                   <>
-                    <ProductPhoto part={p} category={focus!} build={build} />
+                    {focus === "storage" && drives.length > 1 && (
+                      <select aria-label="Inspect drive" value={driveIndex} onChange={e=>selectDrive(Number(e.target.value))}>
+                        {drives.map((d,i)=><option key={i} value={i}>{i ? "Drive " + (i+1) : "System"} · {d.name}</option>)}
+                      </select>
+                    )}
+                    <ProductPhoto storageSlot={focus === "storage" ? driveIndex : undefined} part={p} category={focus!} build={build} />
                     <h3>
                       {p.brand} {p.name} · {p.color}
                     </h3>
                     <p>
                       {focus && (
                         <strong className="block text-sky-300">
-                          {focus === "fans" ? fanCount + " mounted case fans" : placement(build).notes[focus]}
+                          {focus === "fans" ? fanCount + " mounted case fans" : focus === "storage" ? placement({...build, storage: inspected}).notes.storage : placement(build).notes[focus]}
                         </strong>
                       )}
                       {specs(p)}{" "}
                       {focus === "gpus" && " · Card rotated for inspection"}{" "}
                       {focus === "cpus" && " · Cooler hidden for inspection"}
-                      {focus === "fans" && " · Kit replaces factory fans at the selected mounts."}
+                      {focus === "fans" && " · " + mounts.filter(m => m.stock).length + " factory fans retained, " + mounts.filter(m => !m.stock).length + " from your kit."}
                       {focus === "psus" &&
                         build.cases?.name.includes("6500D") &&
                         " · PSU moved out of the rear chamber for inspection"}

@@ -894,5 +894,125 @@
       1,
       1
     ]
+  },
+  {
+    "id": "nc-b570-cl-10go",
+    "name": "Arc B570 Challenger OC 10GB",
+    "brand": "ASRock",
+    "category": "GPU",
+    "price": 14600,
+    "watts": 150,
+    "image": "/products/nc-b570-cl-10go.webp",
+    "source": "https://netcodex.ph/product/asrock-intel-arc-b570-challenger-oc-graphics-card-10gb-gddr6-displayport-2-1-hdmi-b570-cl-10go/",
+    "model": "nc-b570-cl-10go",
+    "specs": {
+      "length": 249,
+      "GB": 10,
+      "width": 132,
+      "thickness": 41,
+      "fans": 2,
+      "minimumPSU": 600,
+      "recommendedPSU": 600,
+      "pcie8Pin": 1
+    },
+    "color": "Black",
+    "texture": "/products/nc-b570-cl-10go-face.webp",
+    "uv": [
+      0.09,
+      0.31,
+      0.86,
+      0.5
+    ],
+    "previewOnly": true
+  },
+  {
+    "id": "db-52534643097971",
+    "name": "Arc B580 Challenger OC 12GB",
+    "brand": "ASRock",
+    "category": "GPU",
+    "price": 17995,
+    "watts": 190,
+    "image": "/products/db-52534643097971.webp",
+    "source": "https://ecommerce.datablitz.com.ph/products/asrock-intel-arc-b580-challenger-12gb-oc-gddr6-graphics-card?variant=52534643097971",
+    "model": "db-52534643097971",
+    "specs": {
+      "length": 249,
+      "GB": 12,
+      "width": 132,
+      "thickness": 41,
+      "fans": 2,
+      "minimumPSU": 650,
+      "recommendedPSU": 650,
+      "pcie8Pin": 1
+    },
+    "color": "Black",
+    "texture": "/products/db-52534643097971-face.webp",
+    "uv": [
+      0.1,
+      0.39,
+      0.78,
+      0.39
+    ],
+    "previewOnly": true
+  },
+  {
+    "id": "db-52356639457651",
+    "name": "Arc B580 Limited Edition 12GB",
+    "brand": "Intel",
+    "category": "GPU",
+    "price": 16750,
+    "watts": 190,
+    "image": "/products/db-52356639457651.webp",
+    "source": "https://ecommerce.datablitz.com.ph/products/intel-arc-b580-12gb-gddr6-graphics-card?variant=52356639457651",
+    "model": "db-52356639457651",
+    "specs": {
+      "length": 272,
+      "GB": 12,
+      "width": 115,
+      "thickness": 39,
+      "fans": 2,
+      "minimumPSU": 600,
+      "recommendedPSU": 600,
+      "pcie8Pin": 1
+    },
+    "color": "Black",
+    "texture": "/products/db-52356639457651-face.webp",
+    "uv": [
+      0.09,
+      0.43,
+      0.85,
+      0.29
+    ],
+    "previewOnly": true
+  },
+  {
+    "id": "db-52362865803635",
+    "name": "Arc B580 Steel Legend OC 12GB",
+    "brand": "ASRock",
+    "category": "GPU",
+    "price": 18995,
+    "watts": 190,
+    "image": "/products/db-52362865803635.webp",
+    "source": "https://ecommerce.datablitz.com.ph/products/asrock-intel-arc-b580-steel-legend-12gb-oc-gddr6-graphics-card?variant=52362865803635",
+    "model": "db-52362865803635",
+    "specs": {
+      "length": 298,
+      "GB": 12,
+      "width": 131,
+      "thickness": 51,
+      "fans": 3,
+      "minimumPSU": 650,
+      "recommendedPSU": 650,
+      "pcie8Pin": 2
+    },
+    "color": "White",
+    "texture": "/products/db-52362865803635-face.webp",
+    "uv": [
+      0.095,
+      0.37,
+      0.83,
+      0.34
+    ],
+    "previewOnly": true
   }
 ]
